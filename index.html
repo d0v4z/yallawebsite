@@ -112,8 +112,8 @@ try { if (localStorage.getItem('yw-lang') === 'ar') { document.documentElement.l
 <section class="sec" id="clients" style="padding-top:0">
   <div class="wrap">
     <div class="sh"><div><h2 class="sp" data-arh="أعمال بتشتغل<br><span class='mu'>معنا.</span>">Businesses that<br><span class="mu">work with us.</span></h2></div><p class="lead rv" data-ar="من براند أحذية فاخرة لسوبرماركت بالحي. مواقع، تطبيقات وفيديوهات.">From a luxury shoe brand to a neighbourhood supermarket. Websites, web apps and videos.</p></div>
-    <div class="ctiles" id="ctiles"></div>
-    <div class="ctas rv" style="justify-content:center;margin-top:36px"><a class="btn or mag" href="clients/index.html"><span data-ar="شوف كل الزبائن">See all our clients</span><svg class="ar flip"><use href="#ar"/></svg></a></div>
+    <div class="lmq rv" dir="ltr" aria-label="Our clients"><div class="lmq-t" id="lmq"></div></div>
+    <div class="ctas rv" style="justify-content:center;margin-top:36px"><a class="btn or mag" href="clients/index.html"><span data-ar="شوف الكل">View all</span><svg class="ar flip"><use href="#ar"/></svg></a></div>
   </div>
 </section>
 
@@ -251,12 +251,8 @@ const KPI = [
 ];
 const XI = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-opacity=".5"/><path d="M9 9l6 6M15 9l-6 6"/></svg>';
 const CI = '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11"/><path d="M7.5 12.3l3 3 6-6.3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const CLIENTS = [
-  ['sottile', 'Sottile Tigra', 'Shoe brand · Website', 'براند أحذية · موقع', 'tile-sottile.jpg'],
-  ['darresni', 'Darresni AI', 'Study web app · Videos', 'تطبيق دراسة · فيديوهات', 'tile-darresni.jpg'],
-  ['techlab', 'TechLab', 'PS5 upgrades · Website', 'ترقية PS5 · موقع', 'techlab-phone.jpg'],
-  ['karim', 'Karim Catering', 'Supermarket · Website', 'سوبرماركت · موقع', 'karim-phone.jpg'],
-  ['hmforex', 'HM Forex', 'Trading · Reel', 'تداول · ريل', 'hmforex.jpg']
+const CLIENTS = [ /* id, name, logo height (px) */
+  ['sottile', 'Sottile Tigra', 66], ['darresni', 'Darresni AI', 48], ['techlab', 'TechLab', 50], ['karim', 'Karim Catering', 78], ['hmforex', 'HM Forex', 56]
 ];
 const MQ = [['Websites', 'مواقع'], ['Online stores', 'متاجر أونلاين'], ['Reels', 'ريلز'], ['WhatsApp orders', 'طلبات واتساب'], ['Promo videos', 'فيديوهات إعلانية'], ['QR menus', 'منيو QR'], ['Bookings', 'حجوزات'], ['Arabic + English', 'عربي + إنكليزي']];
 const TOPIC = { web: ['a website', 'موقع'], store: ['an online store', 'متجر أونلاين'], video: ['video editing', 'مونتاج فيديو'], promo: ['a promo video', 'فيديو إعلاني'] };
@@ -287,7 +283,7 @@ function render() {
   $('#bad').innerHTML = BAD.map((x, k) => `<li style="--i:${k}">${XI}<div><b>${x[i]}</b><span>${x[2 + i]}</span></div></li>`).join('');
   $('#good').innerHTML = GOOD.map((x, k) => `<li style="--i:${k}">${CI}<div><b>${x[i]}</b><span>${x[2 + i]}</span></div></li>`).join('');
   $('#kpis').innerHTML = KPI.map((x, k) => `<div class="kpi rv" style="--dl:${k * .08}s"><b>${i ? x[1] : x[0]}</b><span>${x[2 + i]}</span></div>`).join('');
-  $('#ctiles').innerHTML = CLIENTS.map((c, k) => `<a class="ct rv" style="--dl:${k * .07}s" href="clients/#${c[0]}"><img src="assets/work/${c[4]}" alt="${c[1]}" loading="lazy"><span class="ctx"><b>${c[1]}</b><small>${c[2 + i]}</small></span></a>`).join('');
+  if (!$('#lmq').children.length) { const one = CLIENTS.map(c => `<a class="lg" href="clients/index.html#${c[0]}" aria-label="${c[1]}"><img src="assets/logos/${c[0]}.png" alt="${c[1]}" style="height:${c[2]}px" loading="lazy"></a>`).join(''); const half = `<div class="lmq-h">${one + one + one}</div>`; $('#lmq').innerHTML = half + half; }
   const m = MQ.map(x => `<span>${x[i]}</span>`).join(''); $('#mq').innerHTML = m + m;
   if (!$('#slides').children.length) $('#slides').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => `<figure class="slide"><img src="assets/work/c${n}.webp" alt="Our story, slide ${n} of 7"></figure>`).join('');
   $$('.sp').forEach(split);

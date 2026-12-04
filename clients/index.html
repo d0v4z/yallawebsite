@@ -63,6 +63,22 @@ html[dir=rtl] .vpair .cap{left:auto;right:12px}
 .dmix .vv{position:absolute;inset-inline-end:0;bottom:0;width:26%;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 80px -20px rgba(0,0,0,.95)}
 .dmix .vv video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#111}
 .cap{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:99px;background:rgba(10,10,11,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px var(--line2);font-size:12px;font-weight:500;white-space:nowrap}
+.clogo{display:block;width:auto;max-width:100%;margin-top:22px}
+.cinfo h2{font-size:clamp(34px,4vw,60px)!important;margin:16px 0 8px!important}
+.conv{margin-top:clamp(40px,5vw,64px)}
+.conv h3{font-size:clamp(22px,2vw,28px);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.conv h3:before{content:"";width:28px;height:2px;background:var(--or)}
+.cv4,.g8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cv{background:var(--s1);border-radius:22px;padding:22px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .4s,transform .5s var(--e)}
+@media (hover:hover){.cv:hover{box-shadow:inset 0 0 0 1px rgba(255,90,31,.45);transform:translateY(-3px)}}
+.cv b{display:block;font:500 13px/1 var(--d);color:var(--or);margin-bottom:16px}
+.cv svg{width:24px;height:24px;margin-bottom:16px}
+.cv h4{font:600 17px/1.3 var(--d);letter-spacing:-.02em;margin-bottom:8px}
+html[lang=ar] .cv h4{font-family:"IBM Plex Sans Arabic"}
+.cv p{color:var(--mu);font-size:14.5px;line-height:1.55}
+.gets{border-top:1px solid var(--line)}
+@media (max-width:1000px){.cv4,.g8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.cv4,.g8{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}.case.flip .cinfo{order:0}.cmed .phone{width:25%;padding:5px;border-radius:22px}.cmed .phone video{border-radius:18px}.cmed .browser,.dmix .browser{width:92%}}
 </style>
 </head>
@@ -106,6 +122,13 @@ html[dir=rtl] .vpair .cap{left:auto;right:12px}
 
 <div id="cases"></div>
 
+<section class="sec gets" id="gets">
+  <div class="wrap">
+    <div class="sh"><div><h2 class="sp" data-arh="كل زبون بياخد<br><span class='mu'>هيدا، دايماً.</span>">What every client<br><span class="mu">gets, always.</span></h2></div><p class="lead rv" data-ar="مش بس تصميم حلو. كل شي منبنيه معمول ليجيبلك طلبات ورسائل، ومنضل نحسّنه.">Not just a nice design. Everything we build is made to bring you orders and messages, and we keep improving it.</p></div>
+    <div class="g8" id="g8"></div>
+  </div>
+</section>
+
 <section class="end" id="end">
   <div class="wrap">
     <h2 class="sp" data-arh="الدور الجاي<br><em>إلك.</em>">Your business<br><em>could be next.</em></h2>
@@ -132,30 +155,71 @@ const v = (f, p) => `<video data-src="${W}${f}.mp4" poster="${W}${p || f}.jpg" m
 const site = (f, name) => `<div class="cmed"><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>${name}</span></div>${v(f + '-desktop')}</div><div class="phone" data-par="-60">${v(f + '-phone')}</div></div>`;
 
 /* the clients: only real work */
+const LOGO = { sottile: 46, darresni: 36, techlab: 38, karim: 62, hmforex: 42 };
 const CASES = [
   { id: 'sottile', name: 'Sottile Tigra', type: ['Shoe brand · Website & online store', 'براند أحذية · موقع ومتجر أونلاين'],
     d: ['A luxury shoe brand’s Fall–Winter 26 store, built to feel premium without slowing anyone down on the way to ordering.', 'متجر مجموعة خريف وشتاء ٢٦ لبراند أحذية فاخرة، بإحساس فخم بس بلا ما يبطّئ حدا عن الطلب.'],
     did: [['Cinematic 3D views of every shoe', 'عرض ثلاثي الأبعاد لكل حذاء'], ['Size helper so people order the right fit', 'مساعد مقاسات ليطلب الزبون المقاس الصح'], ['Cart that sends the order to WhatsApp', 'سلة بتبعت الطلب على واتساب'], ['Admin panel for products, prices and stock', 'لوحة تحكم للمنتجات والأسعار والمخزون'], ['English + Arabic', 'عربي + إنكليزي']],
+    conv: [
+      ['Luxury that still sells', 'فخامة بس بتبيع', 'The 3D intro never hides the button. “Shop the collection” is on screen from the first second.', 'المقدّمة الثلاثية الأبعاد ما بتخبّي الزر. «تسوّق المجموعة» موجود من أول ثانية.'],
+      ['Size doubt, removed', 'شكّ المقاس، انحلّ', 'The biggest worry when buying shoes online is the size. The size helper picks it for them before they add to cart.', 'أكبر همّ وقت تشتري حذاء أونلاين هو المقاس. مساعد المقاسات بيختارلهن قبل ما يزيدوا عالسلة.'],
+      ['Checkout = WhatsApp', 'الدفع = واتساب', 'No account, no long form. The cart sends a ready-written order with cash on delivery.', 'بلا حساب وبلا فورم طويل. السلة بتبعت طلب مكتوب جاهز، والدفع عند الاستلام.'],
+      ['Trust next to the button', 'الثقة حدّ الزر', 'Delivery across Lebanon and cash on delivery, said in plain words right where people decide.', 'توصيل لكل لبنان والدفع عند الاستلام، مكتوبين بوضوح وين الناس بتقرّر.']
+    ],
     media: () => site('sottile', 'Sottile Tigra'), wa: 'store' },
   { id: 'darresni', name: 'Darresni AI', type: ['Study web app · Product, website & launch videos', 'تطبيق دراسة · المنتج، الموقع وفيديوهات الإطلاق'],
     d: ['An AI study web app for school and university students in Lebanon. We built the app itself, then the promo and launch videos that bring students in.', 'تطبيق دراسة بالذكاء الاصطناعي لطلاب المدارس والجامعات بلبنان. بنينا التطبيق نفسه، وبعدها الفيديوهات الإعلانية وفيديوهات الإطلاق.'],
     did: [['Turns your notes into a full lesson', 'بيحوّل ملاحظاتك لدرس كامل'], ['Quizzes, flashcards and “explain it simpler”', 'اختبارات، بطاقات و«اشرحلي أبسط»'], ['Official exams solved step by step', 'امتحانات رسمية محلولة خطوة بخطوة'], ['English, Français, عربي', 'English، Français، عربي'], ['Promo and launch videos for Instagram', 'فيديوهات إعلانية وإطلاق لإنستغرام']],
+    conv: [
+      ['One box, one button', 'خانة وحدة، زر واحد', 'The first screen asks one thing: what do you want to learn? Students get value before they think about paying.', 'أول شاشة بتسأل شي واحد: شو بدّك تتعلّم؟ الطالب بيستفيد قبل ما يفكّر بالدفع.'],
+      ['Try Pro free for 7 days', 'جرّب Pro ببلاش ٧ أيام', 'A free trial lets students feel the full app first, so upgrading is an easy yes.', 'التجربة المجانية بتخلّي الطالب يجرّب كل التطبيق، فالترقية بتصير قرار سهل.'],
+      ['Their exams, their language', 'امتحاناتهن، بلغتهن', 'Lebanese official exams, in English, French or Arabic. It feels made for them, because it is.', 'امتحانات رسمية لبنانية، بالإنكليزي أو الفرنسي أو العربي. بيحسّوه معمول إلهن، لأنّه هيك.'],
+      ['Videos show the real app', 'الفيديوهات بتوري التطبيق الحقيقي', 'Every launch video uses real screens, so students know exactly what they get before they sign up.', 'كل فيديو إطلاق فيه شاشات حقيقية، فالطالب بيعرف شو رح ياخد قبل ما يسجّل.']
+    ],
     media: () => `<div class="dmix"><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>Darresni AI</span></div>${v('darresni-app')}</div><div class="vv" data-par="-70">${v('darresni')}</div></div>`, wa: 'web' },
   { id: 'techlab', name: 'TechLab', type: ['PS5 storage upgrades · Website', 'ترقية ذاكرة PS5 · موقع'],
     d: ['PS5 SSD upgrades at your door. The site sells one service, so everything points to one action: book on WhatsApp in 30 seconds.', 'ترقية SSD للـ PS5 لباب البيت. الموقع بيبيع خدمة وحدة، فكل شي بيوصّل لخطوة وحدة: احجز عالواتساب بـ٣٠ ثانية.'],
     did: [['Scroll story that explains the upgrade', 'قصة بالسكرول بتشرح الترقية'], ['30-second booking with the message pre-written', 'حجز بـ٣٠ ثانية والرسالة مكتوبة جاهزة'], ['All-in prices shown upfront ($230 / $430)', 'أسعار كاملة واضحة من الأول (٢٣٠$ / ٤٣٠$)'], ['Guarantee: pay only when it works', 'ضمان: بتدفع بس لمّا يشتغل'], ['English + Arabic', 'عربي + إنكليزي']],
+    conv: [
+      ['One service, one button', 'خدمة وحدة، زر واحد', 'Every section ends with “Book your upgrade”. Nothing on the page pulls people anywhere else.', 'كل قسم بيخلص بـ«احجز الترقية». ولا شي بالصفحة بيشدّ الزائر لمكان تاني.'],
+      ['The price, all-in, upfront', 'السعر كامل ومن الأول', '$230 or $430 including pickup, install and delivery. No “DM for price”, so people decide on their own.', '٢٣٠$ أو ٤٣٠$ مع الاستلام والتركيب والتوصيل. بلا «راسلنا للسعر»، فالناس بتقرّر لحالها.'],
+      ['Risk taken away', 'الخوف انشال', 'Handing over a PS5 is scary. Pay only when it works, no deposit, damage covered, two warranties.', 'تسليم الـ PS5 بيخوّف. بتدفع بس لمّا يشتغل، بلا عربون، الضرر مضمون، وضمانتين.'],
+      ['Booked in 30 seconds', 'حجز بـ٣٠ ثانية', 'Three taps (model, size, area) open WhatsApp with the message already written. A sticky “Book now” bar follows on phones.', 'تلات كبسات (الموديل، الحجم، المنطقة) بتفتح واتساب والرسالة جاهزة. وزر «احجز» ثابت عالتلفون.']
+    ],
     media: () => site('techlab', 'TechLab'), link: 'https://d0v4z.github.io/techlab/', wa: 'web' },
   { id: 'karim', name: 'Karim Catering', type: ['Supermarket · Website', 'سوبرماركت · موقع'],
     d: ['A neighbourhood supermarket in Tariq el Jdideh, wholesale and retail. Built Arabic-first for its customers, with one-tap ordering by call or WhatsApp.', 'سوبرماركت بطريق الجديدة، جملة ومفرّق. معمول بالعربي أولاً لزباينه، وطلب بكبسة وحدة بالتلفون أو الواتساب.'],
     did: [['One-tap delivery orders, call or WhatsApp', 'طلب ديليفري بكبسة، اتصال أو واتساب'], ['Weekly offer videos page', 'صفحة فيديوهات العروض الأسبوعية'], ['Page for their chicken shop, Tatbileh Karim', 'صفحة لمحل الدجاج، تتبيلة كريم'], ['Live customer reviews', 'آراء الزباين مباشرة'], ['Admin panel for offers', 'لوحة تحكم للعروض']],
+    conv: [
+      ['Built for how his customers buy', 'معمول متل ما زباينه بيشتروا', 'Arabic first, big call and WhatsApp buttons, and a bar that stays at the bottom of the phone.', 'بالعربي أولاً، أزرار اتصال وواتساب كبار، وشريط ثابت تحت عالتلفون.'],
+      ['Two customers, two paths', 'نوعين زباين، طريقين', 'Families order for home, shops ask for wholesale prices. Each gets its own button and its own ready message.', 'العيلة بتطلب للبيت، والمحلات بتسأل عن الجملة. كل واحد إلو زرّه ورسالته الجاهزة.'],
+      ['Offers that bring people back', 'عروض بترجّع الناس', 'A weekly offers video page the owner updates himself from his admin panel.', 'صفحة فيديوهات عروض أسبوعية، صاحب المحل بيحدّثها بنفسه من لوحة التحكم.'],
+      ['Reviews that build trust', 'آراء بتبني ثقة', 'Customers rate the shop on the site, and their reviews show up live.', 'الزباين بيقيّموا المحل عالموقع، وآراءهن بتطلع مباشرة.']
+    ],
     media: () => site('karim', 'Karim Catering'), link: 'https://d0v4z.github.io/karimcatering/', wa: 'web' },
   { id: 'hmforex', name: 'HM Forex', type: ['Forex & gold trading · Reel', 'تداول فوركس وذهب · ريل'],
     d: ['A talking-head reel for a trading company, edited to hold attention from the first second: Arabic captions, trading UI on screen and clean sound.', 'ريل لشركة تداول، مونتاجه بيشدّ من أول ثانية: ترجمة عربي، واجهات تداول عالشاشة وصوت نضيف.'],
     did: [['Hook in the first 2 seconds', 'جذب بأول ثانيتين'], ['Animated Arabic captions', 'ترجمة عربي متحركة'], ['Motion graphics: live charts and trade cards', 'موشن غرافيكس: رسوم وأسعار تداول'], ['Before / after edit of the same clip', 'قبل وبعد المونتاج لنفس الكليب']],
+    conv: [
+      ['Hook in 2 seconds', 'جذب بأول ثانيتين', 'It opens on the viewer’s fear of trading, before the company is even named.', 'بيبلّش بخوف المشاهد من التداول، قبل ما ينذكر اسم الشركة.'],
+      ['Made for mute', 'معمول للصوت المسكّر', 'Most people scroll with the sound off. Big animated Arabic captions carry the whole message.', 'أغلب الناس بيسكرلوا والصوت مسكّر. الترجمة العربية الكبيرة والمتحركة بتوصّل الرسالة كلها.'],
+      ['Show, don’t tell', 'فرجي، ما تحكي', 'Trading screens animate in as he talks, so viewers see what he means.', 'شاشات التداول بتطلع وهوي عم يحكي، فالمشاهد بيشوف شو قصده.'],
+      ['One clear next step', 'خطوة وحدة واضحة', 'It ends on one action: open your account.', 'بيخلص بخطوة وحدة: افتح حسابك.']
+    ],
     media: () => `<div class="vpair"><div class="vv">${v('hmforex')}<span class="cap" data-ar="الريل">The reel</span></div><div class="vv" data-par="-60">${v('edit')}<span class="cap" data-ar="قبل / بعد">Before / after</span></div></div>`,
     risk: ['Trading forex and gold involves risk. This is our video work, not financial advice.', 'تداول الفوركس والذهب فيه مخاطر. هيدا شغلنا بالفيديو، مش نصيحة مالية.'], wa: 'video' }
 ];
 
+const GETS = [
+  ['A clear offer in 5 seconds', 'عرض واضح بـ٥ ثواني', 'What you sell, where, and why you, before anyone scrolls.', 'شو بتبيع، وين، وليش إنت، قبل ما حدا ينزل.'],
+  ['WhatsApp orders, pre-written', 'طلبات واتساب مكتوبة جاهزة', 'Every button opens WhatsApp with the order already typed.', 'كل زر بيفتح واتساب والطلب مكتوب.'],
+  ['Arabic + English', 'عربي + إنكليزي', 'Both written properly, right to left included.', 'اللغتين مكتوبين صح، مع الكتابة من اليمين لليسار.'],
+  ['Built for phones first', 'للتلفون أولاً', 'Fast on mobile data, easy with one thumb.', 'سريع على الداتا وسهل بإصبع واحد.'],
+  ['We see what works', 'منشوف شو عم ينجح', 'We track which buttons get tapped and improve the weak spots.', 'منتابع أي زر عم ينكبس، ومنحسّن الأماكن الضعيفة.'],
+  ['Your domain + hosting', 'دومينك واستضافتك', 'Set up for you, on your own name.', 'منجهّزهن إلك، باسمك.'],
+  ['Live in under 7 days', 'جاهز بأقل من ٧ أيام', 'From your first message to a live site.', 'من أول رسالة لموقع شغّال.'],
+  ['Unlimited small changes', 'تعديلات صغيرة بلا حدود', 'New price, new photo, new offer: just message us.', 'سعر جديد، صورة جديدة، عرض جديد: بس راسلنا.']
+];
 const TOPIC = { web: ['a website', 'موقع'], store: ['an online store', 'متجر أونلاين'], video: ['video editing', 'مونتاج فيديو'] };
 const waMsg = k => { const t = TOPIC[k] || TOPIC.web;
   return L(`Hi Yalla Website! I saw your clients page and I'm interested in ${t[0]} for my business.\nBusiness name: \nType of business: \nInstagram: `, `مرحبا يالا وبسايت! شفت صفحة زبائنكم ومهتم بـ${t[1]} لشغلي.\nاسم الشغل: \nنوع الشغل: \nحساب إنستغرام: `); };
@@ -177,11 +241,13 @@ function render() {
   const i = AR() ? 1 : 0;
   $('#jump').innerHTML = CASES.map((c, k) => `<a href="#${c.id}"><small>0${k + 1}</small>${c.name}</a>`).join('');
   $('#cases').innerHTML = CASES.map((c, k) => `<section class="case${k % 2 ? ' flip' : ''}" id="${c.id}"><div class="wrap cgrid">
-    <div class="cinfo rv"><span class="cnum">0${k + 1} / 0${CASES.length}</span><h2>${c.name}</h2><span class="type">${c.type[i]}</span><p class="d">${c.d[i]}</p>
+    <div class="cinfo rv"><span class="cnum">0${k + 1} / 0${CASES.length}</span><img class="clogo" src="../assets/logos/${c.id}.png" alt="${c.name} logo" style="height:${LOGO[c.id]}px"><h2>${c.name}</h2><span class="type">${c.type[i]}</span><p class="d">${c.d[i]}</p>
       <ul class="did">${c.did.map((x, j) => `<li style="--i:${j}"><svg><use href="#ck"/></svg>${x[i]}</li>`).join('')}</ul>
       <div class="cbtns">${c.link ? `<a class="btn gh mag visit" data-c="${c.id}" href="${c.link}" target="_blank" rel="noopener"><span>${L('Visit the site', 'زور الموقع')}</span><svg class="ar flip"><use href="#ar"/></svg></a>` : ''}<a class="btn or mag" data-wa="${c.wa}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>${L('I want one like this', 'بدّي متله')}</span></a></div>
       ${c.risk ? `<small class="risk">${c.risk[i]}</small>` : ''}</div>
-    <div class="rv" style="--dl:.12s">${c.media()}</div></div></section>`).join('');
+    <div class="rv" style="--dl:.12s">${c.media()}</div></div>
+    <div class="wrap conv"><h3 class="rv">${c.id === 'hmforex' ? L('How we made it hold attention', 'كيف خلّيناه يشدّ') : L('How we made it sell', 'كيف خلّيناه يبيع')}</h3><div class="cv4">${c.conv.map((x, j) => `<div class="cv rv" style="--dl:${j * .08}s"><b>0${j + 1}</b><h4>${x[i]}</h4><p>${x[2 + i]}</p></div>`).join('')}</div></div></section>`).join('');
+  $('#g8').innerHTML = GETS.map((g, k) => `<div class="cv rv" style="--dl:${(k % 4) * .07}s"><svg><use href="#ck"/></svg><h4>${g[i]}</h4><p>${g[2 + i]}</p></div>`).join('');
   $$('.sp').forEach(split);
   links(); observe();
   vio && vio.disconnect();

@@ -323,14 +323,12 @@ footer a:hover{color:var(--tx)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv,.fi,.chips li,.qa{opacity:1;transform:none}.hero h1 .l>span,.sp .w>span{transform:none}}
 
-/* clients teaser */
-.ctiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.ct{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5.4;background:#151517;box-shadow:inset 0 0 0 1px var(--line);isolation:isolate}
-.ct img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;z-index:-2;transition:transform 1.2s var(--e)}
-.ct:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 45%,rgba(10,10,11,.92) 88%)}
-.ctx{position:absolute;inset:auto 16px 16px}
-.ctx b{display:block;font:600 19px/1.15 var(--d);letter-spacing:-.03em}
-.ctx small{display:block;font-size:13px;color:var(--mu);margin-top:4px}
-@media (hover:hover){.ct:hover img{transform:scale(1.06)}}
-@media (max-width:900px){.ctiles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scrollbar-width:none}.ctiles::-webkit-scrollbar{display:none}.ct{flex:0 0 46%;scroll-snap-align:start}}
-@media (max-width:520px){.ct{flex-basis:62%}}
+/* clients: logos sliding left to right, non stop */
+.lmq{overflow:hidden;padding:28px 0;border-block:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.lmq-t{display:flex;width:max-content;animation:lmq 40s linear infinite}
+.lmq-h{display:flex;align-items:center;flex:none}
+.lg{flex:none;display:flex;align-items:center;justify-content:center;height:100px;padding:0 clamp(34px,4.5vw,64px);opacity:.92;transition:opacity .3s}
+.lg img{width:auto;max-width:none;display:block}
+@media (hover:hover){.lg:hover{opacity:1}}
+@keyframes lmq{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (max-width:600px){.lg{height:76px;padding:0 26px}.lg img{transform:scale(.72)}}
