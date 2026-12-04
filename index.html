@@ -3,402 +3,327 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Yalla Website · Websites that bring Lebanese businesses more orders</title>
-<meta name="description" content="Yalla Website builds websites for restaurants, cafés, shops and brands in Lebanon: orders straight to WhatsApp, your own admin panel, Arabic + English, Google ready. Live in under 7 days, hosting included.">
-<meta name="theme-color" content="#f5f1ea">
+<title>Yalla Website · Websites that sell, videos that stop the scroll</title>
+<meta name="description" content="Yalla Website designs websites, online stores and videos for businesses in Lebanon. Orders straight to WhatsApp, Arabic + English, live in under 7 days.">
+<meta name="theme-color" content="#0a0a0b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yalla Website">
-<meta property="og:title" content="Yalla Website · Websites that bring you orders">
-<meta property="og:description" content="For restaurants, cafés, shops and brands in Lebanon. Orders on WhatsApp, Arabic + English, live in under 7 days.">
+<meta property="og:title" content="Yalla Website · Websites that sell">
+<meta property="og:description" content="Websites, online stores and videos for businesses in Lebanon. Arabic + English, live in under 7 days.">
 <meta property="og:image" content="https://d0v4z.github.io/yallawebsite/assets/img/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="preload" href="assets/fonts/display.woff" as="font" type="font/woff" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/disp-sb.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/in-r.woff" as="font" type="font/woff" crossorigin>
 <script>
 /* ===== settings ===== */
 window.YW = {
   wa: '96171127767',            // WhatsApp, international format without +
   phone: '+961 71 127 767',
   insta: 'yallawebsite.lb',
-  clarity: '',                  // Microsoft Clarity project ID (free heatmaps + recordings)
-  clients: [],                  // REAL clients only: { name, type, url, img }  (img = screenshot path)
-  reviews: []                   // REAL client words only: { name, business, text }
+  clarity: ''                   // Microsoft Clarity project ID (free heatmaps + recordings)
 };
 try { if (localStorage.getItem('yw-lang') === 'ar') { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; } } catch (e) {}
 (function (c) { if (!c) return; (function (w, d, t, i) { w.clarity = w.clarity || function () { (w.clarity.q = w.clarity.q || []).push(arguments); }; var s = d.createElement(t); s.async = 1; s.src = 'https://www.clarity.ms/tag/' + i; var y = d.getElementsByTagName(t)[0]; y.parentNode.insertBefore(s, y); })(window, document, 'script', c); })(window.YW.clarity);
 </script>
 <style>
-@font-face{font-family:"Disp";src:url(assets/fonts/display.woff) format("woff");font-weight:900;font-display:swap}
-@font-face{font-family:"Body";src:url(assets/fonts/body.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:"Body";src:url(assets/fonts/body-b.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"Disp";src:url(assets/fonts/disp-sb.woff) format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:"Disp";src:url(assets/fonts/disp-m.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"Txt";src:url(assets/fonts/in-r.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Txt";src:url(assets/fonts/in-m.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"Ser";src:url(assets/fonts/serif-i.woff) format("woff");font-style:italic;font-weight:400;font-display:swap}
 :root{
-  --bg:#f5f1ea;--bg2:#ece6dc;--card:#fffdf9;--ink:#0f0d0c;--ink2:#1a1715;--mut:#6d665f;--line:rgba(15,13,12,.1);
-  --or:#ff5a1f;--or2:#ff7a45;--orl:#ffe6db;--cream:#f5f1ea;--dmut:rgba(245,241,234,.62);--dline:rgba(245,241,234,.12);
-  --d:"Disp","Cairo","Arial Black",system-ui,sans-serif;--b:"Body","Cairo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --e:cubic-bezier(.16,1,.3,1);--pad:clamp(18px,4.5vw,56px)}
+  --bg:#0a0a0b;--s1:#121214;--s2:#18181b;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
+  --tx:#f3f1ee;--mu:rgba(243,241,238,.55);--mu2:rgba(243,241,238,.36);
+  --or:#ff5a1f;--or2:#ff8a3d;
+  --d:"Disp","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --t:"Txt","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --e:cubic-bezier(.16,1,.3,1);--pad:clamp(18px,4.4vw,56px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip}
-body{color:var(--ink);font:400 16px/1.6 var(--b);-webkit-font-smoothing:antialiased;overflow-x:clip}
-html[lang=ar] body{font-family:"Cairo",var(--b)}
+body{color:var(--tx);font:400 16px/1.6 var(--t);-webkit-font-smoothing:antialiased;overflow-x:clip}
+html[lang=ar] body{font-family:"IBM Plex Sans Arabic",var(--t)}
 html[lang=ar] *{letter-spacing:0!important}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img,video,svg{display:block;max-width:100%}
 ::selection{background:var(--or);color:#fff}
-:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:8px}
-.wrap{width:min(1200px,100% - 2*var(--pad));margin-inline:auto}
-h1,h2,h3{font-family:var(--d);font-weight:900;letter-spacing:-.045em;line-height:.98}
-html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-family:"Cairo";line-height:1.25}
-h1{font-size:clamp(50px,8.2vw,124px)}
-h2{font-size:clamp(40px,6vw,88px)}
-h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.03em;line-height:1.08}
-.o{color:var(--or)}.g{color:#b9b0a6}
-.dark .g{color:rgba(245,241,234,.32)}
-.lead{font-size:clamp(16px,1.3vw,19px);color:var(--mut);max-width:46ch}
-.dark .lead{color:var(--dmut)}
-.tag{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font:700 13px/1 var(--b)}
-.tag i{width:7px;height:7px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px rgba(255,90,31,.18)}
-.dark .tag{background:var(--ink2);box-shadow:inset 0 0 0 1px var(--dline);color:var(--cream)}
-.sec{padding:clamp(90px,11vw,150px) 0}
-.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:clamp(40px,5vw,64px)}
-.sh h2{margin-top:18px}
-@media (max-width:820px){.sh{flex-direction:column;align-items:flex-start;gap:16px}}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:10px}
+.wrap{width:min(1240px,100% - 2*var(--pad));margin-inline:auto}
+h1,h2,h3{font-family:var(--d);font-weight:600;letter-spacing:-.045em;line-height:.98}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-family:"IBM Plex Sans Arabic";font-weight:600;line-height:1.22}
+h1{font-size:clamp(46px,7.4vw,116px)}
+h2{font-size:clamp(38px,5.4vw,82px)}
+h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.03em;line-height:1.1}
+.mu{color:var(--mu2)}
+em{font-family:"Ser",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--or);padding-inline-end:.04em}
+html[lang=ar] em{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:600}
+.lead{font-size:clamp(16px,1.3vw,18.5px);color:var(--mu);max-width:46ch;line-height:1.55}
+.tag{display:inline-flex;align-items:center;gap:9px;height:32px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);font:500 13px/1 var(--t);color:var(--mu)}
+.tag i{width:6px;height:6px;border-radius:50%;background:var(--or);box-shadow:0 0 12px var(--or)}
+.sec{padding:clamp(96px,12vw,170px) 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:clamp(40px,5vw,68px)}
+.sh h2{margin-top:20px}
+@media (max-width:860px){.sh{flex-direction:column;align-items:flex-start;gap:18px}}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 26px;border-radius:999px;background:var(--ink);color:#fff;font:700 16px/1 var(--b);transition:transform .3s var(--e),background .2s,box-shadow .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 24px;border-radius:999px;background:var(--tx);color:#0a0a0b;font:500 15.5px/1 var(--t);transition:transform .35s var(--e),background .25s,box-shadow .35s;white-space:nowrap}
 .btn:hover{transform:translateY(-2px)}
-.btn.or{background:var(--or);box-shadow:0 14px 34px -14px rgba(255,90,31,.8)}
-.btn.or:hover{background:var(--or2)}
-.btn.ln{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.dark .btn.ln{color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(245,241,234,.4)}
-.btn svg{width:20px;height:20px;flex:none}
-.btn.sm{height:44px;padding:0 18px;font-size:14px}
-html[lang=ar] .btn{font-family:"Cairo"}
+.btn.or{background:var(--or);color:#fff;box-shadow:0 12px 34px -12px rgba(255,90,31,.75),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.or:hover{background:#ff6a32}
+.btn.gh{background:rgba(255,255,255,.06);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.gh:hover{background:rgba(255,255,255,.1)}
+.btn svg{width:19px;height:19px;flex:none}
+html[lang=ar] .btn{font-family:"IBM Plex Sans Arabic"}
 html[dir=rtl] .flip{transform:scaleX(-1)}
 
 /* nav */
-.nav{position:fixed;inset:12px 0 auto;z-index:60;pointer-events:none}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.pillbar{pointer-events:auto;display:flex;align-items:center;gap:6px;height:56px;padding:0 8px 0 16px;border-radius:99px;background:rgba(255,253,249,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 30px -14px rgba(15,13,12,.25),0 0 0 1px var(--line)}
-html[dir=rtl] .pillbar{padding:0 16px 0 8px}
-.brand{display:flex;align-items:center;gap:10px;font:900 17px/1 var(--d);letter-spacing:-.03em;margin-inline-end:10px}
-.brand svg{width:30px;height:30px}
-.brand b{color:var(--or)}
-.nav .lk{display:flex;gap:2px}
-.nav .lk a{height:40px;padding:0 14px;border-radius:99px;display:inline-flex;align-items:center;font-size:14px;font-weight:700;color:var(--mut);transition:background .2s,color .2s}
-.nav .lk a:hover{background:var(--bg2);color:var(--ink)}
-.lng{pointer-events:auto;height:56px;width:56px;border-radius:50%;background:rgba(255,253,249,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 0 0 1px var(--line),0 10px 30px -14px rgba(15,13,12,.25);font:700 14px/1 "Cairo",var(--b)}
-.nav .r{display:flex;gap:8px;pointer-events:auto}
-.nav .r .btn{height:56px}
-@media (max-width:980px){.nav .lk{display:none}}
-@media (max-width:640px){.nav .r .btn{display:none}.pillbar{flex:1}}
+.nav{position:fixed;inset:14px 0 auto;z-index:60}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;font:600 16.5px/1 var(--d);letter-spacing:-.03em;height:48px;padding:0 16px 0 6px;border-radius:99px;background:rgba(18,18,20,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px var(--line)}
+html[dir=rtl] .logo{padding:0 6px 0 16px}
+.logo img{width:36px;height:36px;border-radius:50%}
+.links{display:flex;gap:2px;height:48px;padding:5px;border-radius:99px;background:rgba(18,18,20,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px var(--line)}
+.links a{display:inline-flex;align-items:center;padding:0 15px;border-radius:99px;font-size:14px;font-weight:500;color:var(--mu);transition:background .2s,color .2s}
+.links a:hover{background:rgba(255,255,255,.07);color:var(--tx)}
+.nav .r{display:flex;gap:8px}
+.lng{height:48px;min-width:48px;padding:0 14px;border-radius:99px;background:rgba(18,18,20,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px var(--line);font:500 14px/1 "IBM Plex Sans Arabic",var(--t)}
+.nav .btn{height:48px;padding:0 20px;font-size:14.5px}
+@media (max-width:1000px){.links{display:none}}
+@media (max-width:600px){.nav .btn span{display:none}.nav .btn{width:48px;padding:0}}
 
 /* hero */
-.hero{padding:clamp(120px,15vh,160px) 0 clamp(60px,7vw,90px);position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,5vw,70px);align-items:center}
-.hero h1{margin:22px 0 24px;font-size:clamp(48px,6.3vw,100px)}
-html[lang=ar] .hero h1{font-size:clamp(42px,5.4vw,84px)}
-.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.05em}
-.hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:up 1s var(--e) forwards}
-.hero h1 .ln:nth-child(2)>span{animation-delay:.07s}.hero h1 .ln:nth-child(3)>span{animation-delay:.14s}
+.hero{position:relative;padding:clamp(128px,17vh,176px) 0 clamp(70px,7vw,110px);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:auto -20% -10% -20%;height:70%;background:radial-gradient(50% 60% at 50% 70%,rgba(255,90,31,.34),rgba(255,90,31,.08) 45%,transparent 70%);pointer-events:none}
+.hero h1{margin:24px 0 0}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .l>span{display:inline-block;transform:translateY(108%);animation:up 1.1s var(--e) forwards}
+.hero h1 .l:nth-child(2)>span{animation-delay:.08s}
 @keyframes up{to{transform:none}}
-.fi{opacity:0;transform:translateY(14px);animation:fi .9s var(--e) forwards;animation-delay:var(--dl,.3s)}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:28px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.note{margin-top:14px;font-size:13.5px;color:var(--mu2);display:flex;gap:16px;flex-wrap:wrap}
+.note span{display:inline-flex;align-items:center;gap:7px}
+.note span:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--or)}
+.fi{opacity:0;transform:translateY(16px);animation:fi 1s var(--e) forwards;animation-delay:var(--dl,.35s)}
 @keyframes fi{to{opacity:1;transform:none}}
-.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
-.deal{display:flex;align-items:center;gap:14px;margin-top:20px;font-size:14.5px;color:var(--mut)}
-.deal b{display:inline-grid;place-items:center;height:30px;padding:0 12px;border-radius:99px;background:var(--orl);color:var(--or);font:900 14px/1 var(--d);letter-spacing:-.02em;flex:none}
-html[lang=ar] .deal b{font-family:"Cairo"}
-.ticks{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:10px 26px;margin-top:30px;font-size:14.5px;font-weight:700}
-.ticks span{display:flex;align-items:center;gap:9px}
-.ticks svg{width:20px;height:20px;flex:none}
-@media (max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.ctas .btn{flex:1 1 230px}}
+@media (max-width:900px){.hrow{flex-direction:column;align-items:flex-start}.ctas .btn{flex:1 1 200px}}
 
-/* the live demo phone */
-.demo{position:relative;justify-self:center;width:min(360px,100%)}
-.dtabs{display:flex;gap:6px;justify-content:center;margin-bottom:16px}
-@media (max-width:480px){.dtabs{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad)}.dtabs button{flex:none}}
-.dtabs button{height:38px;padding:0 14px;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font:700 13.5px/1 var(--b);color:var(--mut);display:inline-flex;align-items:center;gap:7px;transition:all .25s}
-html[lang=ar] .dtabs button{font-family:"Cairo"}
-.dtabs button svg{width:16px;height:16px}
-.dtabs button.on{background:var(--ink);color:#fff;box-shadow:none}
-.phone{position:relative;width:min(320px,82vw);margin:0 auto;aspect-ratio:9/18.6;border-radius:48px;padding:10px;background:#111;box-shadow:0 0 0 1px #000,0 40px 80px -30px rgba(15,13,12,.55),0 0 0 6px #e3ddd3}
-.scr{position:relative;height:100%;border-radius:39px;overflow:hidden;background:var(--dbg,#fff);color:var(--dink,#111);transition:background .5s}
-.scr .isl{position:absolute;z-index:5;top:9px;left:50%;transform:translateX(-50%);width:92px;height:26px;border-radius:20px;background:#000}
-.app{position:absolute;inset:0;display:flex;flex-direction:column;padding:46px 14px 14px;transition:opacity .35s,transform .45s var(--e)}
-.app.out{opacity:0;transform:translateY(10px)}
-.ahd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.alogo{width:38px;height:38px;border-radius:12px;background:var(--dacc,#ff5a1f);color:#fff;display:grid;place-items:center;font:900 17px/1 var(--d)}
-.ahd b{display:block;font:900 17px/1.1 var(--d);letter-spacing:-.03em}
-html[lang=ar] .ahd b{font-family:"Cairo"}
-.ahd small{font-size:11px;opacity:.6}
-.ahd .lg{margin-inline-start:auto;font:700 10px/1 var(--b);opacity:.6;border:1px solid currentColor;border-radius:99px;padding:5px 8px}
-.ahero{border-radius:20px;padding:16px;background:var(--dacc,#ff5a1f);color:#fff;margin-bottom:12px;position:relative;overflow:hidden}
-.ahero b{display:block;font:900 20px/1.05 var(--d);letter-spacing:-.03em;max-width:14ch}
-html[lang=ar] .ahero b{font-family:"Cairo";font-size:18px}
-.ahero small{display:block;font-size:11.5px;opacity:.85;margin-top:6px}
-.ahero svg{position:absolute;right:-10px;bottom:-14px;width:92px;height:92px;opacity:.22}
-html[dir=rtl] .ahero svg{right:auto;left:-10px}
-.achips{display:flex;gap:6px;margin-bottom:10px;overflow:hidden}
-.achips span{font-size:11px;font-weight:700;padding:6px 10px;border-radius:99px;background:var(--dsoft,#f2f2f2);white-space:nowrap}
-.achips span:first-child{background:var(--dink,#111);color:var(--dbg,#fff)}
-.items{display:grid;gap:8px;overflow:hidden}
-.it{display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center;padding:8px;border-radius:16px;background:var(--dsoft,#f4f4f4)}
-.it .pic{width:46px;height:46px;border-radius:12px;background:var(--dacc,#ff5a1f);display:grid;place-items:center;color:#fff}
-.it .pic svg{width:24px;height:24px}
-.it b{display:block;font-size:13px;line-height:1.2}
-.it small{font-size:11.5px;opacity:.65}
-.it button{width:32px;height:32px;border-radius:50%;background:var(--dink,#111);color:var(--dbg,#fff);font:700 18px/1 var(--b);display:grid;place-items:center;transition:transform .2s}
-.it button:active{transform:scale(.85)}
-.it button.ok{background:var(--dacc,#ff5a1f);color:#fff}
-.abar{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;height:52px;padding:0 8px 0 16px;border-radius:99px;background:#25d366;color:#05361a;font:700 13.5px/1 var(--b);transform:translateY(130%);transition:transform .5s var(--e);cursor:pointer}
-html[dir=rtl] .abar{padding:0 16px 0 8px}
-html[lang=ar] .abar{font-family:"Cairo"}
-.abar.on{transform:none}
-.abar span{display:flex;align-items:center;gap:8px}
-.abar svg{width:20px;height:20px}
-.abar i{font-style:normal;height:38px;padding:0 14px;border-radius:99px;background:#05361a;color:#fff;display:inline-flex;align-items:center}
-.wa-scr{position:absolute;inset:0;z-index:4;background:#efeae2;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .55s var(--e)}
-html[dir=rtl] .wa-scr{transform:translateX(-100%)}
-.wa-scr.on{transform:none!important}
-.wa-top{height:84px;padding:38px 14px 0;background:#075e54;color:#fff;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
-.wa-top i{width:30px;height:30px;border-radius:50%;background:var(--dacc,#ff5a1f);display:grid;place-items:center;font-style:normal;font:900 13px/1 var(--d)}
-.wa-top button{color:#fff;font-size:22px;width:24px}
-.wa-body{flex:1;padding:16px 12px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
-.msg{align-self:flex-end;max-width:86%;background:#d9fdd3;color:#111;border-radius:12px 12px 4px 12px;padding:9px 11px;font-size:12.5px;line-height:1.5;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.08);opacity:0;transform:translateY(8px);transition:all .4s var(--e) .3s}
-html[dir=rtl] .msg{align-self:flex-start;border-radius:12px 12px 12px 4px}
-.wa-scr.on .msg{opacity:1;transform:none}
-.msg small{display:block;text-align:end;font-size:10px;color:#667;margin-top:2px}
-.msg.r{align-self:flex-start;background:#fff;border-radius:12px 12px 12px 4px;transition-delay:1.4s}
-html[dir=rtl] .msg.r{align-self:flex-end;border-radius:12px 12px 4px 12px}
-.wa-in{height:56px;margin:0 8px 10px;border-radius:99px;background:#fff;display:flex;align-items:center;padding:0 16px;font-size:12.5px;color:#888}
-.dnote{text-align:center;font-size:13px;color:var(--mut);margin-top:16px}
-.dnote b{color:var(--ink)}
+/* stage: real work, framed */
+.stage{position:relative;margin-top:clamp(50px,6vw,80px);height:clamp(300px,48vw,640px)}
+.browser{position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(78%,900px);border-radius:16px;background:#1a1a1d;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 120px -30px rgba(0,0,0,.9);overflow:hidden}
+.bbar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#1f1f22;border-bottom:1px solid rgba(255,255,255,.06)}
+.bbar i{width:10px;height:10px;border-radius:50%;background:#3a3a3e}
+.bbar span{margin-inline:auto;height:22px;padding:0 40px;border-radius:7px;background:#2a2a2e;font-size:11.5px;color:var(--mu);display:flex;align-items:center}
+.browser video{width:100%;aspect-ratio:1120/700;object-fit:cover;background:#111}
+.phone{position:absolute;border-radius:34px;padding:7px;background:#111;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 80px -20px rgba(0,0,0,.95)}
+.phone video{border-radius:28px;width:100%;aspect-ratio:390/844;object-fit:cover;background:#111}
+.stage .phone{width:clamp(110px,15vw,200px);inset-inline-start:max(0px,calc(11% - 40px));bottom:clamp(-60px,-4vw,-20px)}
+.reel{position:absolute;width:clamp(110px,14vw,186px);inset-inline-end:max(0px,calc(11% - 40px));top:18%;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 80px -20px rgba(0,0,0,.95)}
+.reel video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#111}
+.chip{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:99px;background:rgba(10,10,11,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px var(--line2);font-size:12px;font-weight:500;white-space:nowrap}
+.chip i{width:6px;height:6px;border-radius:50%;background:#3ddc84}
+.browser .chip{left:14px;bottom:14px}
+html[dir=rtl] .browser .chip{left:auto;right:14px}
+.phone .chip{left:50%;transform:translateX(-50%);bottom:-40px}
+.reel .chip{left:10px;bottom:10px}
+html[dir=rtl] .reel .chip{left:auto;right:10px}
+.flt{animation:flt 7s ease-in-out infinite alternate}
+.flt2{animation:flt 8s ease-in-out -3s infinite alternate}
+@keyframes flt{to{translate:0 -12px}}
+@media (max-width:760px){.browser{width:100%}.stage{height:auto;padding-bottom:140px}.browser{position:relative;left:0;transform:none}.stage .phone{width:34%;inset-inline-end:4%;inset-inline-start:auto;bottom:0}.reel{display:none}.phone .chip{display:none}}
 
-/* marquee */
-.mq{background:var(--ink);color:var(--cream);overflow:hidden;white-space:nowrap;padding:22px 0}
-.mq div{display:inline-flex;gap:40px;animation:mq 38s linear infinite;padding-inline-end:40px}
-.mq span{font:900 clamp(26px,3vw,40px)/1 var(--d);letter-spacing:-.04em;display:inline-flex;align-items:center;gap:40px}
-html[lang=ar] .mq span{font-family:"Cairo"}
-.mq span:after{content:"";width:12px;height:12px;border-radius:50%;background:var(--or)}
-@keyframes mq{to{transform:translateX(-50%)}}
-html[dir=rtl] .mq div{animation-name:mqr}@keyframes mqr{to{transform:translateX(50%)}}
+/* work */
+.feat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,60px);align-items:center;background:var(--s1);border-radius:32px;padding:clamp(24px,3.4vw,48px);box-shadow:inset 0 0 0 1px var(--line);position:relative;overflow:hidden}
+.feat:after{content:"";position:absolute;inset:auto -10% -40% 30%;height:80%;background:radial-gradient(closest-side,rgba(190,30,45,.22),transparent);pointer-events:none}
+.kind{font-size:13px;font-weight:500;color:var(--or);display:block;margin-bottom:12px}
+.feat h3{font-size:clamp(34px,3.6vw,54px);letter-spacing:-.045em;line-height:1}
+.feat p{color:var(--mu);margin:16px 0 22px;max-width:42ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+.chips li{font-size:12.5px;font-weight:500;padding:7px 11px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--tx)}
+.fmed{position:relative;z-index:1;padding-bottom:30px}
+.fmed .browser{position:relative;left:0;transform:none;width:88%}
+.fmed .phone{width:26%;inset-inline-end:0;bottom:0}
+@media (max-width:900px){.feat{grid-template-columns:minmax(0,1fr)}}
 
-/* problem → result */
-.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.pcard{background:var(--card);border-radius:28px;padding:clamp(24px,2.6vw,34px);box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;gap:14px;min-height:360px}
-.pcard .bf{font-size:13.5px;color:var(--mut);text-decoration:line-through;text-decoration-color:rgba(255,90,31,.6)}
-.pcard p{color:var(--mut)}
-.pcard .vis{margin-top:auto;border-radius:18px;background:var(--bg);padding:14px;font-size:13px}
-.bub{max-width:88%;padding:8px 11px;border-radius:12px;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.06);margin-bottom:6px}
-.bub.me{margin-inline-start:auto;background:#d9fdd3}
-.row{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px dashed var(--line)}.row:last-child{border:0}
-.row b{color:var(--or)}
-.goo b{display:block;color:#1a0dab;font-size:15px}.goo span{color:#4d5156;font-size:12.5px}
-@media (max-width:960px){.pr{grid-template-columns:minmax(0,1fr)}.pcard{min-height:0}}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.card{background:var(--s1);border-radius:28px;padding:10px 10px 26px;box-shadow:inset 0 0 0 1px var(--line);transition:transform .5s var(--e),box-shadow .4s}
+.card:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--line2)}
+.card video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:20px;background:#111}
+.card .tx{padding:20px 14px 0}
+.card p{color:var(--mu);font-size:15px;margin-top:8px}
+@media (max-width:900px){.trio{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scrollbar-width:none}.trio::-webkit-scrollbar{display:none}.card{flex:0 0 78%;scroll-snap-align:center}}
 
-/* services (dark) */
-.dark{background:var(--ink);color:var(--cream)}
-.sv{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
-.sc{grid-column:span 4;background:var(--ink2);border-radius:28px;padding:clamp(24px,2.6vw,34px);box-shadow:inset 0 0 0 1px var(--dline);display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;transition:transform .5s var(--e),box-shadow .4s}
-.sc:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,90,31,.5)}
-.sc.w{grid-column:span 8}
-.sc .n{font:900 14px/1 var(--d);color:var(--or)}
-.sc p{color:var(--dmut);font-size:15px;max-width:44ch}
-.sc .ic{width:52px;height:52px;border-radius:16px;background:rgba(255,90,31,.14);display:grid;place-items:center}
-.sc .ic svg{width:26px;height:26px;stroke:var(--or);fill:none;stroke-width:1.6}
-.sc ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
-.sc li{font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:99px;background:rgba(245,241,234,.07);color:var(--cream)}
-@media (max-width:960px){.sc,.sc.w{grid-column:span 12}}
+.posts{margin-top:14px;background:var(--s1);border-radius:32px;padding:clamp(24px,3.4vw,44px) 0 clamp(24px,3.4vw,44px) clamp(24px,3.4vw,44px);box-shadow:inset 0 0 0 1px var(--line);display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:clamp(24px,3vw,44px);align-items:center;overflow:hidden}
+html[dir=rtl] .posts{padding:clamp(24px,3.4vw,44px) clamp(24px,3.4vw,44px) clamp(24px,3.4vw,44px) 0}
+.posts p{color:var(--mu);margin-top:12px;font-size:15px}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline-end:clamp(24px,3.4vw,44px)}
+.strip::-webkit-scrollbar{display:none}
+.strip img{flex:none;width:clamp(180px,19vw,250px);height:auto;min-width:0;aspect-ratio:4/5;object-fit:cover;border-radius:14px;scroll-snap-align:start;background:#1b1b1e}
+@media (max-width:900px){.posts{grid-template-columns:minmax(0,1fr);padding-inline-end:0}.posts .tx{padding-inline-end:24px}}
 
-/* 7 days */
-.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
-.day{background:var(--card);border-radius:24px;padding:26px;box-shadow:0 0 0 1px var(--line);position:relative}
-.day .k{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:99px;background:var(--ink);color:#fff;font:900 13px/1 var(--d);margin-bottom:22px}
-html[lang=ar] .day .k{font-family:"Cairo"}
-.day:last-child .k{background:var(--or)}
-.day p{color:var(--mut);margin-top:8px;font-size:15px}
-.track{height:4px;border-radius:4px;background:var(--bg2);margin:0 0 22px;overflow:hidden}
-.track i{display:block;height:100%;width:0;background:var(--or);transition:width 2.2s var(--e)}
-.track.in i{width:100%}
-@media (max-width:960px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.days{grid-template-columns:minmax(0,1fr)}}
+/* services */
+.sv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sc{background:var(--s1);border-radius:28px;padding:clamp(26px,3vw,40px);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:14px;min-height:330px;position:relative;overflow:hidden;transition:box-shadow .4s}
+.sc:hover{box-shadow:inset 0 0 0 1px rgba(255,90,31,.45)}
+.sc .n{font:500 14px/1 var(--d);color:var(--mu2)}
+.sc .ic{width:50px;height:50px;border-radius:15px;background:rgba(255,90,31,.12);display:grid;place-items:center;margin-bottom:auto}
+.sc .ic svg{width:24px;height:24px;stroke:var(--or);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sc h3{font-size:clamp(26px,2.4vw,34px)}
+.sc p{color:var(--mu);max-width:46ch}
+.sc .top{display:flex;justify-content:space-between;align-items:flex-start}
+.extra{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.extra span{height:40px;padding:0 16px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line2);display:inline-flex;align-items:center;font-size:14px;color:var(--mu)}
+@media (max-width:860px){.sv{grid-template-columns:minmax(0,1fr)}.sc{min-height:0}}
 
-/* packages */
-.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.pc{background:var(--card);border-radius:28px;padding:clamp(26px,2.8vw,36px);box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column}
-.pc.hl{background:var(--ink);color:var(--cream);box-shadow:none}
-.pc .tg{align-self:flex-start;height:28px;padding:0 12px;border-radius:99px;background:var(--or);color:#fff;font:700 12px/28px var(--b);margin-bottom:16px}
-.pc h3{font-size:clamp(28px,2.4vw,34px)}
-.pc>p{color:var(--mut);margin:10px 0 22px}
-.pc.hl>p{color:var(--dmut)}
-.pc ul{list-style:none;display:grid;gap:11px;margin-bottom:28px;font-size:15px}
-.pc li{display:flex;gap:10px;align-items:flex-start}
-.pc li svg{width:20px;height:20px;flex:none;margin-top:1px}
-.pc .btn{margin-top:auto;width:100%}
-.pc.hl .btn{background:var(--or)}
-@media (max-width:980px){.pk{grid-template-columns:minmax(0,1fr)}}
-
-/* clients (real only) */
-.cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.cl a{background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px var(--line);display:block;transition:transform .4s var(--e)}
-.cl a:hover{transform:translateY(-4px)}
-.cl img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.cl div{padding:18px 20px}.cl small{color:var(--mut)}
-.rq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
-.rq figure{background:var(--card);border-radius:24px;padding:26px;box-shadow:0 0 0 1px var(--line)}
-.rq blockquote{font-size:17px;font-weight:700;line-height:1.45}
-.rq figcaption{color:var(--mut);font-size:14px;margin-top:14px}
-@media (max-width:900px){.cl,.rq{grid-template-columns:minmax(0,1fr)}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.st{border-top:1px solid var(--line2);padding-top:24px}
+.st b{display:block;font:500 clamp(48px,5vw,72px)/1 var(--d);letter-spacing:-.05em;color:var(--mu2);margin-bottom:26px}
+.st:last-child b{color:var(--or)}
+.st small{display:block;font-size:13px;color:var(--or);font-weight:500;margin-bottom:8px}
+.st p{color:var(--mu);margin-top:8px;font-size:15px}
+@media (max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}}
+@media (max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
 
 /* offer */
-.offer{background:var(--or);color:#fff;border-radius:36px;padding:clamp(36px,6vw,80px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center;overflow:hidden;position:relative}
-.offer .big{font:900 clamp(110px,17vw,240px)/.78 var(--d);letter-spacing:-.06em}
-html[lang=ar] .offer .big{font-family:"Cairo";line-height:1}
-.offer .big small{display:block;font-size:.2em;letter-spacing:-.02em;margin-top:.35em}
-.offer h2{color:#fff}
-.offer p{color:rgba(255,255,255,.85);max-width:44ch;margin:14px 0 24px;font-size:17px}
-.offer ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.offer li{height:34px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.18);display:inline-flex;align-items:center;font-size:14px;font-weight:700}
-.offer .btn{background:#fff;color:var(--ink)}
+.offer{border-radius:36px;padding:clamp(34px,6vw,84px);background:radial-gradient(120% 140% at 100% 100%,#ff8a3d 0%,#ff5a1f 40%,#d8400f 100%);color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;overflow:hidden}
+.offer .big{font:600 clamp(96px,15vw,220px)/.8 var(--d);letter-spacing:-.07em}
+.offer h2{font-size:clamp(34px,4.2vw,62px)}
+.offer p{color:rgba(255,255,255,.86);max-width:44ch;margin:16px 0 26px;font-size:17px}
+.offer .btn{background:#0a0a0b;color:#fff}
 @media (max-width:820px){.offer{grid-template-columns:minmax(0,1fr)}}
 
 /* faq */
 .fq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,90px)}
-.fq details{background:var(--card);border-radius:20px;box-shadow:0 0 0 1px var(--line);margin-bottom:10px;padding:0 22px}
-.fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-weight:700;font-size:17px}
+.fq details{border-bottom:1px solid var(--line2)}
+.fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font:500 clamp(17px,1.5vw,20px)/1.35 var(--d);letter-spacing:-.02em}
+html[lang=ar] .fq summary{font-family:"IBM Plex Sans Arabic"}
 .fq summary::-webkit-details-marker{display:none}
-.fq summary i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg);position:relative;transition:background .3s}
-.fq summary i:before,.fq summary i:after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2px;border-radius:2px;background:var(--ink);transform:translate(-50%,-50%)}
+.fq summary i{flex:none;width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line2);position:relative;transition:background .3s,box-shadow .3s}
+.fq summary i:before,.fq summary i:after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.6px;border-radius:2px;background:var(--tx);transform:translate(-50%,-50%)}
 .fq summary i:after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .35s var(--e)}
-.fq details[open] summary i{background:var(--or)}.fq details[open] summary i:before,.fq details[open] summary i:after{background:#fff}
+.fq details[open] summary i{background:var(--or);box-shadow:none}
 .fq details[open] summary i:after{transform:translate(-50%,-50%)}
-.fq details p{color:var(--mut);padding:0 0 22px;max-width:62ch}
+.fq details p{color:var(--mu);padding:0 0 26px;max-width:62ch}
 @media (max-width:900px){.fq{grid-template-columns:minmax(0,1fr)}}
 
 /* end */
-.end{padding:clamp(100px,13vw,170px) 0 70px;text-align:center}
-.end h2{font-size:clamp(56px,10vw,160px)}
-.end .lead{margin:22px auto 0}
-.end .ctas{justify-content:center}
-.contact{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:34px}
-.contact a{height:46px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--dline);display:inline-flex;align-items:center;gap:10px;font-size:14.5px;color:var(--dmut);transition:color .2s,box-shadow .2s}
-.contact a:hover{color:var(--cream);box-shadow:inset 0 0 0 1px rgba(245,241,234,.4)}
-.contact svg{width:18px;height:18px;stroke:var(--or);fill:none;stroke-width:1.7}
-footer{background:var(--ink);color:rgba(245,241,234,.45);border-top:1px solid var(--dline);padding:28px 0 110px;font-size:13.5px}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.end{position:relative;overflow:hidden;padding:clamp(110px,14vw,190px) 0 0;text-align:center}
+.end:before{content:"";position:absolute;inset:30% -20% -10%;background:radial-gradient(45% 55% at 50% 60%,rgba(255,90,31,.32),transparent 70%);pointer-events:none}
+.end h2{font-size:clamp(54px,9.6vw,150px);position:relative}
+.end .lead{margin:24px auto 0}
+.end .ctas{justify-content:center;margin-top:32px}
+.contact{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative}
+.contact a{height:44px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line2);display:inline-flex;align-items:center;gap:9px;font-size:14.5px;color:var(--mu);transition:color .2s,box-shadow .2s}
+.contact a:hover{color:var(--tx);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.contact svg{width:17px;height:17px;stroke:var(--or);fill:none;stroke-width:1.7}
+.word{font:600 clamp(110px,27vw,400px)/.78 var(--d);letter-spacing:-.07em;margin-top:clamp(60px,8vw,110px);background:linear-gradient(180deg,rgba(243,241,238,.16),rgba(243,241,238,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;position:relative;white-space:nowrap}
+.word b{background:linear-gradient(180deg,#ff5a1f,rgba(255,90,31,.05) 85%);-webkit-background-clip:text;background-clip:text;font-weight:600}
+footer{border-top:1px solid var(--line);padding:26px 0 110px;font-size:13.5px;color:var(--mu2)}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
 footer nav{display:flex;gap:20px;flex-wrap:wrap}
-footer a:hover{color:var(--cream)}
-footer .brand{color:var(--cream)}
+footer a:hover{color:var(--tx)}
 @media (min-width:901px){footer{padding-bottom:28px}}
 
 /* sticky whatsapp */
-.waf{position:fixed;z-index:55;bottom:20px;inset-inline-end:20px;height:58px;padding:0 22px 0 18px;border-radius:99px;background:#25d366;color:#05361a;display:inline-flex;align-items:center;gap:10px;font:700 15px/1 var(--b);box-shadow:0 14px 40px -12px rgba(37,211,102,.7);transform:translateY(150%);transition:transform .6s var(--e)}
-html[lang=ar] .waf{font-family:"Cairo"}
-.waf.on{transform:none}
-.waf svg{width:24px;height:24px}
-@media (max-width:900px){.waf{left:12px;right:12px;bottom:12px;justify-content:center}}
+.waf{position:fixed;z-index:55;bottom:18px;left:50%;height:54px;padding:0 22px 0 18px;border-radius:99px;background:#25d366;color:#052e16;display:inline-flex;align-items:center;gap:10px;font:500 15px/1 var(--t);box-shadow:0 14px 40px -12px rgba(37,211,102,.6);transform:translate(-50%,160%);transition:transform .6s var(--e);white-space:nowrap}
+html[lang=ar] .waf{font-family:"IBM Plex Sans Arabic"}
+.waf.on{transform:translate(-50%,0)}
+.waf svg{width:22px;height:22px}
 
-.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--e),transform 1.1s var(--e);transition-delay:var(--dl,0s)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--e),transform 1.1s var(--e);transition-delay:var(--dl,0s)}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv,.fi{opacity:1;transform:none}.hero h1 .ln>span{transform:none}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv,.fi{opacity:1;transform:none}.hero h1 .l>span{transform:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3a7.5 7.5 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4.3-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.2z"/></symbol>
   <symbol id="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ff5a1f"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="logo" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 16V4h12M48 4h12v12M60 48v12H48M16 60H4V48"/></g><g stroke="#ff5a1f" stroke-width="7" stroke-linecap="round" fill="none"><path d="M20 17 31 31"/><path d="M44 15 28 49"/></g><circle cx="43" cy="45" r="5" fill="#ff5a1f"/></symbol>
 </svg>
 
 <header class="nav">
   <div class="wrap">
-    <div class="pillbar">
-      <a class="brand" href="#top" aria-label="Yalla Website"><svg><use href="#logo"/></svg><span>yalla<b>.</b>website</span></a>
-      <nav class="lk"><a href="#results" data-ar="النتيجة">Results</a><a href="#services" data-ar="ماذا نبني">What we build</a><a href="#days" data-ar="٧ أيام">7 days</a><a href="#faq" data-ar="أسئلة">FAQ</a></nav>
-    </div>
-    <div class="r"><button class="lng" id="lng">عربي</button><a class="btn or" data-wa="nav" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span data-ar="ابدأ على واتساب">Start on WhatsApp</span></a></div>
+    <a class="logo" href="#top" aria-label="Yalla Website"><img src="assets/img/mark.svg" alt=""><span>Yalla Website</span></a>
+    <nav class="links"><a href="#work" data-ar="أعمالنا">Work</a><a href="#services" data-ar="خدماتنا">Services</a><a href="#process" data-ar="كيف نعمل">Process</a><a href="#faq" data-ar="أسئلة">FAQ</a></nav>
+    <div class="r"><button class="lng" id="lng">عربي</button><a class="btn or" data-wa="nav" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span data-ar="راسلنا">Message us</span></a></div>
   </div>
 </header>
 
 <main id="top">
 <section class="hero">
   <div class="wrap">
-    <div>
-      <span class="tag fi" style="--dl:.05s"><i></i><span data-ar="مواقع لعمل لبناني · جاهزة خلال ٧ أيام">Websites for Lebanese businesses · live in 7 days</span></span>
-      <h1 data-arh="موقع <span class='o'>يجيب</span><br>لك طلبات.<br><span class='g'>مش بس لايكات.</span>"><span class="ln"><span>A website that</span></span><span class="ln"><span>brings <span class="o">orders.</span></span></span><span class="ln"><span class="g">Not just likes.</span></span></h1>
-      <p class="lead fi" style="--dl:.3s" data-ar="لمطاعم ومقاهي ومحلات وبراندات في لبنان: الزبون يختار ويطلب، والطلب يصلك جاهزاً على واتساب. عربي وإنكليزي، لوحة تحكم لك، والاستضافة علينا.">For restaurants, cafés, shops and brands in Lebanon: customers pick, order, and it lands on your WhatsApp, written out. Arabic + English, your own admin panel, hosting included.</p>
-      <div class="ctas fi" style="--dl:.45s">
-        <a class="btn or" data-wa="hero" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span data-ar="ابدأ موقعك على واتساب">Start your site on WhatsApp</span></a>
-        <a class="btn ln" href="#demo"><span data-ar="جرّب العرض">Try the demo</span><svg class="flip"><use href="#ar"/></svg></a>
-      </div>
-      <div class="deal fi" style="--dl:.55s"><b data-ar="خصم ٢٠٠$">$200 off</b><span data-ar="انشر موقعك الجديد واذكر ‎@yallawebsite.lb">Post your new site and mention @yallawebsite.lb</span></div>
-      <div class="ticks fi" style="--dl:.65s">
-        <span><svg><use href="#ck"/></svg><em style="font-style:normal" data-ar="جاهز خلال أقل من ٧ أيام">Live in under 7 days</em></span>
-        <span><svg><use href="#ck"/></svg><em style="font-style:normal" data-ar="الاستضافة والدومين علينا">Hosting & domain set up</em></span>
-        <span><svg><use href="#ck"/></svg><em style="font-style:normal" data-ar="عربي + إنكليزي">Arabic + English</em></span>
-        <span><svg><use href="#ck"/></svg><em style="font-style:normal" data-ar="تعديلات صغيرة بلا حدود">Unlimited small changes</em></span>
+    <span class="tag fi" style="--dl:.05s"><i></i><span data-ar="مواقع وفيديوهات للأعمال في لبنان">Websites & videos for businesses in Lebanon</span></span>
+    <h1 data-arh="مواقع <em>بتبيع.</em><br><span class='mu'>وفيديوهات بتوقّف السكرول.</span>"><span class="l"><span>Websites that <em>sell.</em></span></span><span class="l"><span class="mu">Videos that stop the scroll.</span></span></h1>
+    <div class="hrow">
+      <p class="lead fi" style="--dl:.3s" data-ar="نصمّم ونبني موقعك، ونعمل الفيديوهات اللي بتجيب الناس عليه. الطلبات توصل على واتساب، عربي وإنكليزي، وجاهز بأقل من ٧ أيام.">We design and build your website, and make the videos that bring people to it. Orders land on your WhatsApp, Arabic + English, live in under 7 days.</p>
+      <div class="fi" style="--dl:.42s">
+        <div class="ctas"><a class="btn or" data-wa="hero" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span data-ar="ابدأ على واتساب">Start on WhatsApp</span></a><a class="btn gh" href="#work"><span data-ar="شوف شغلنا">See our work</span><svg class="flip"><use href="#ar"/></svg></a></div>
+        <div class="note"><span data-ar="نرد بنفس اليوم">We reply the same day</span><span data-ar="خصم ٢٠٠$ إذا نشرت عنا">$200 off when you post about us</span></div>
       </div>
     </div>
-    <div class="demo fi" id="demo" style="--dl:.35s">
-      <div class="dtabs" id="dtabs"></div>
-      <div class="phone"><div class="scr" id="scr"><div class="isl"></div><div class="app" id="app"></div>
-        <div class="wa-scr" id="waScr"><div class="wa-top"><button id="waBack" aria-label="Back">‹</button><i id="waAv">B</i><span id="waName"></span></div><div class="wa-body"><div class="msg" id="waMsg"></div><div class="msg r" id="waRep"></div></div><div class="wa-in" data-ar="رسالة">Message</div></div>
-      </div></div>
-      <p class="dnote" data-arh="<b>جرّبها:</b> اضغط + ثم «اطلب عبر واتساب».">↑ <b>Try it:</b> tap + then “Order on WhatsApp”.</p>
-    </div>
+  </div>
+  <div class="wrap stage fi" style="--dl:.55s" aria-label="Our work">
+    <div class="browser"><div class="bbar"><i></i><i></i><i></i><span>Sottile Tigra</span></div><video data-src="assets/work/sottile-desktop.mp4" poster="assets/work/sottile-desktop.jpg" muted loop playsinline preload="none"></video><span class="chip"><i></i><span data-ar="موقع · سوتيلي تيغرا">Website · Sottile Tigra</span></span></div>
+    <div class="reel flt2"><video data-src="assets/work/edit.mp4" poster="assets/work/edit.jpg" muted loop playsinline preload="none"></video><span class="chip" data-ar="مونتاج ريلز">Reel edit</span></div>
+    <div class="phone flt"><video data-src="assets/work/sottile-phone.mp4" poster="assets/work/sottile-phone.jpg" muted loop playsinline preload="none"></video><span class="chip" data-ar="على الهاتف">On the phone</span></div>
   </div>
 </section>
 
-<div class="mq" aria-hidden="true"><div id="mq"></div></div>
-
-<section class="sec" id="results">
+<section class="sec" id="work">
   <div class="wrap">
-    <div class="sh rv"><div><span class="tag"><i></i><span data-ar="ماذا يتغيّر">What changes</span></span><h2 data-arh="أقل «قديش؟»<br><span class='o'>أكثر طلبات.</span>">Fewer “how much?”<br><span class="o">More orders.</span></h2></div><p class="lead" data-ar="إنستغرام يجيب لك الناس. الموقع يحوّلهم لزبائن، حتى وأنت نايم.">Instagram brings people to you. Your website turns them into customers, even while you sleep.</p></div>
-    <div class="pr" id="pr"></div>
+    <div class="sh rv"><div><span class="tag"><i></i><span data-ar="أعمالنا">Our work</span></span><h2 data-arh="شغل حقيقي.<br><span class='mu'>لأعمال حقيقية.</span>">Real work.<br><span class="mu">For real businesses.</span></h2></div><p class="lead" data-ar="بلا قوالب وبلا صور جاهزة. كل شي هون صمّمناه أو بنيناه أو عملنا له مونتاج بإيدنا.">No templates, no stock mockups. Everything here we designed, built or edited ourselves.</p></div>
+
+    <article class="feat rv">
+      <div>
+        <span class="kind" data-ar="موقع · متجر أونلاين">Website · Online store</span>
+        <h3>Sottile Tigra</h3>
+        <p data-ar="متجر لبراند أحذية فاخرة: عرض ثلاثي الأبعاد للمنتجات، مساعد للمقاس، سلة وطلبات على واتساب، ولوحة تحكم لإدارة المنتجات. عربي وإنكليزي.">A luxury shoe brand’s store: cinematic 3D product views, a size helper, a cart with orders on WhatsApp, and an admin panel to manage products. Arabic + English.</p>
+        <ul class="chips"><li data-ar="منتجات ثلاثية الأبعاد">3D products</li><li data-ar="مساعد المقاس">Size helper</li><li data-ar="سلة + واتساب">Cart + WhatsApp</li><li data-ar="لوحة تحكم">Admin panel</li><li>EN / عربي</li></ul>
+      </div>
+      <div class="fmed">
+        <div class="browser"><div class="bbar"><i></i><i></i><i></i><span>Sottile Tigra</span></div><video data-src="assets/work/sottile-desktop.mp4" poster="assets/work/sottile-desktop.jpg" muted loop playsinline preload="none"></video></div>
+        <div class="phone"><video data-src="assets/work/sottile-phone.mp4" poster="assets/work/sottile-phone.jpg" muted loop playsinline preload="none"></video></div>
+      </div>
+    </article>
+
+    <div class="trio">
+      <article class="card rv"><video data-src="assets/work/darresni.mp4" poster="assets/work/darresni.jpg" muted loop playsinline preload="none"></video><div class="tx"><span class="kind" data-ar="منتج · فيديوهات إطلاق">Product · Launch videos</span><h3>Darresni AI</h3><p data-ar="تطبيق دراسة بالذكاء الاصطناعي لطلاب لبنان، من تصميمنا: المنتج، الهوية وفيديوهات الإطلاق.">Our own AI study app for students in Lebanon: the product, the brand and the launch videos.</p></div></article>
+      <article class="card rv" style="--dl:.08s"><video data-src="assets/work/edit.mp4" poster="assets/work/edit.jpg" muted loop playsinline preload="none"></video><div class="tx"><span class="kind" data-ar="مونتاج ريلز">Reel editing</span><h3 data-ar="نفس الكليب. مونتاج مختلف.">Same clip. Different edit.</h3><p data-ar="ترجمة على الشاشة، موشن غرافيكس وصوت، لحتى يكمّل الناس الفيديو للآخر.">Captions, motion graphics and sound design that keep people watching to the end.</p></div></article>
+      <article class="card rv" style="--dl:.16s"><video data-src="assets/work/promo.mp4" poster="assets/work/promo.jpg" muted loop playsinline preload="none"></video><div class="tx"><span class="kind" data-ar="فيديو إعلاني">Motion promo</span><h3 data-ar="إعلان يالا وبسايت">Yalla Website ad</h3><p data-ar="إعلاننا نحنا: القصة، الموشن والصوت، كلّه معمول عنا.">Our own launch ad: the story, motion design and sound, all made in-house.</p></div></article>
+    </div>
+
+    <article class="posts rv">
+      <div class="tx"><span class="kind" data-ar="محتوى إنستغرام">Instagram content</span><h3 data-ar="كاروسيل بيحكي قصة.">Carousels that tell a story.</h3><p data-ar="سبع صفحات، قصة وحدة، ودعوة واضحة للتواصل.">Seven slides, one story, one clear next step.</p></div>
+      <div class="strip" id="strip"></div>
+    </article>
   </div>
 </section>
 
-<section class="sec dark" id="services">
+<section class="sec" id="services" style="padding-top:0">
   <div class="wrap">
-    <div class="sh rv"><div><span class="tag"><i></i><span data-ar="ماذا نبني">What we build</span></span><h2 data-arh="كل ما يحتاجه<br>عملك <span class='o'>أونلاين.</span>">Everything your<br>business needs <span class="o">online.</span></h2></div><p class="lead" data-ar="مصمّم من الصفر لعملك. بلا قوالب.">Designed from scratch around your business. No templates.</p></div>
+    <div class="sh rv"><div><span class="tag"><i></i><span data-ar="خدماتنا">Services</span></span><h2 data-arh="كل اللي بتحتاجه<br><span class='mu'>لتبيع أونلاين.</span>">Everything you need<br><span class="mu">to sell online.</span></h2></div><p class="lead" data-ar="موقع يحوّل الزوار لزبائن، وفيديوهات تجيب الزوار من الأساس.">A website that turns visitors into customers, and videos that bring the visitors in the first place.</p></div>
     <div class="sv" id="sv"></div>
-    <div class="ctas rv" style="justify-content:center;margin-top:44px"><a class="btn or" data-wa="services" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span data-ar="أريد هذا لعملي">I want this for my business</span></a></div>
+    <div class="extra rv" id="extra"></div>
   </div>
 </section>
 
-<section class="sec" id="days">
+<section class="sec" id="process" style="padding-top:0">
   <div class="wrap">
-    <div class="sh rv"><div><span class="tag"><i></i><span data-ar="كيف نعمل">How it works</span></span><h2 data-arh="من رسالة<br>إلى موقع <span class='o'>بـ٧ أيام.</span>">From one message<br>to live <span class="o">in 7 days.</span></h2></div><p class="lead" data-ar="أنت تدير عملك، ونحن نهتم بالباقي: التصميم، الدومين، الاستضافة والتحديثات.">You run the business. We handle the rest: design, domain, hosting and updates.</p></div>
-    <div class="track rv" id="track"><i></i></div>
-    <div class="days" id="dd"></div>
-    <div class="ctas rv" style="justify-content:center;margin-top:44px"><a class="btn or" data-wa="days" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span data-ar="ابدأ اليوم الأول">Start day one</span></a></div>
-  </div>
-</section>
-
-<section class="sec" id="build" style="padding-top:0">
-  <div class="wrap">
-    <div class="sh rv"><div><span class="tag"><i></i><span data-ar="اختر">Pick one</span></span><h2 data-arh="اختر ما تحتاج.<br><span class='g'>ونرسل لك السعر.</span>">Pick what you need.<br><span class="g">We send your price.</span></h2></div><p class="lead" data-ar="كل عمل مختلف، لذلك نرسل لك سعراً واضحاً على واتساب، عادةً بنفس اليوم.">Every business is different, so we send you a clear price on WhatsApp, usually the same day.</p></div>
-    <div class="pk" id="pk"></div>
-  </div>
-</section>
-
-<section class="sec" id="clients" style="padding-top:0" hidden>
-  <div class="wrap">
-    <div class="sh rv"><div><span class="tag"><i></i><span data-ar="زبائننا">Our clients</span></span><h2 data-arh="مواقع <span class='o'>شغّالة.</span>">Sites that <span class="o">work.</span></h2></div></div>
-    <div class="cl" id="cl"></div><div class="rq" id="rq"></div>
+    <div class="sh rv"><div><span class="tag"><i></i><span data-ar="كيف نعمل">Process</span></span><h2 data-arh="رسالة وحدة.<br><span class='mu'>وجاهز بـ٧ أيام.</span>">One message.<br><span class="mu">Live in 7 days.</span></h2></div><p class="lead" data-ar="إنت بتدير شغلك، ونحنا منهتم بالباقي: التصميم، الدومين، الاستضافة والتحديثات.">You run the business. We handle the rest: design, domain, hosting and updates.</p></div>
+    <div class="steps" id="steps"></div>
   </div>
 </section>
 
 <section class="sec" style="padding-top:0">
   <div class="wrap">
     <div class="offer rv">
-      <div class="big">$200<small data-ar="خصم">off</small></div>
-      <div><h2 data-arh="انشر موقعك.<br>خذ ٢٠٠$ خصم.">Post your site.<br>Take $200 off.</h2>
-        <p data-ar="عندما يجهز موقعك، انشره على إنستغرام واذكر ‎@yallawebsite.lb، والخصم لك.">When your site is live, share it on Instagram and mention @yallawebsite.lb. The $200 comes off your price.</p>
-        <ul><li data-ar="الاستضافة مشمولة">Hosting included</li><li data-ar="دومينك الخاص">Your own domain</li><li data-ar="تعديلات صغيرة بلا حدود">Unlimited small changes</li></ul>
+      <div class="big">$200</div>
+      <div><h2 data-arh="انشر موقعك.<br>خود ٢٠٠$ خصم.">Post your site.<br>Take $200 off.</h2>
+        <p data-ar="لما يجهز موقعك، انشره على إنستغرام واذكر ‎@yallawebsite.lb، والخصم إلك.">When your site is live, share it on Instagram and mention @yallawebsite.lb. The $200 comes off your price.</p>
         <a class="btn" data-wa="offer" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span data-ar="اطلب سعرك على واتساب">Ask for your price on WhatsApp</span></a>
       </div>
     </div>
@@ -407,30 +332,30 @@ html[lang=ar] .waf{font-family:"Cairo"}
 
 <section class="sec" id="faq" style="padding-top:0">
   <div class="wrap fq">
-    <div class="rv"><span class="tag"><i></i><span data-ar="أسئلة">FAQ</span></span><h2 style="margin-top:18px" data-arh="أسئلة،<br><span class='g'>وأجوبة.</span>">Questions,<br><span class="g">answered.</span></h2><p class="lead" style="margin-top:18px" data-ar="سؤالك ليس هنا؟ اسألنا على واتساب.">Not here? Ask us on WhatsApp.</p></div>
+    <div class="rv"><span class="tag"><i></i><span data-ar="أسئلة">FAQ</span></span><h2 style="margin-top:20px" data-arh="أسئلة؟<br><span class='mu'>أجوبة.</span>">Questions?<br><span class="mu">Answers.</span></h2><p class="lead" style="margin-top:20px" data-ar="سؤالك مش هون؟ اسألنا على واتساب.">Not here? Ask us on WhatsApp.</p></div>
     <div id="fqs" class="rv"></div>
   </div>
 </section>
 
-<section class="end dark">
+<section class="end">
   <div class="wrap">
     <span class="tag rv"><i></i><span data-ar="نرد بنفس اليوم">We reply the same day</span></span>
-    <h2 class="rv" style="margin-top:22px" data-arh="يالا،<br><span class='o'>نبني موقعك.</span>">Yalla, let’s<br><span class="o">build yours.</span></h2>
-    <p class="lead rv" data-ar="أرسل لنا اسم عملك وحسابك على إنستغرام. نرجع لك بفكرة وسعر.">Send us your business name and Instagram. We come back with an idea and a price.</p>
+    <h2 class="rv" style="margin-top:24px" data-arh="يالا،<br><em>نبني موقعك.</em>">Yalla, let’s<br><em>build yours.</em></h2>
+    <p class="lead rv" data-ar="ابعتلنا اسم شغلك وحساب إنستغرام. منرجعلك بفكرة وسعر.">Send us your business name and Instagram. We come back with an idea and a price.</p>
     <div class="ctas rv"><a class="btn or" data-wa="end" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span data-ar="ابدأ على واتساب">Start on WhatsApp</span></a></div>
     <div class="contact rv">
-      <a id="tel" href="tel:+96171127767"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span dir="ltr">+961 71 127 767</span></a>
+      <a href="tel:+96171127767"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span dir="ltr">+961 71 127 767</span></a>
       <a data-ig="contact" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg><span dir="ltr">@yallawebsite.lb</span></a>
     </div>
+    <div class="word" aria-hidden="true" dir="ltr">yalla<b>.</b></div>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#top"><svg><use href="#logo"/></svg><span>yalla<b>.</b>website</span></a>
-    <nav><a href="#results" data-ar="النتيجة">Results</a><a href="#services" data-ar="ماذا نبني">What we build</a><a href="#days" data-ar="٧ أيام">7 days</a><a href="#faq" data-ar="أسئلة">FAQ</a></nav>
-    <span data-ar="صُنع في لبنان 🇱🇧 · © ٢٠٢٦ يالا وبسايت">Made in Lebanon 🇱🇧 · © 2026 Yalla Website</span>
+    <span data-ar="صُنع في لبنان · © ٢٠٢٦ يالا وبسايت">Made in Lebanon · © 2026 Yalla Website</span>
+    <nav><a href="#work" data-ar="أعمالنا">Work</a><a href="#services" data-ar="خدماتنا">Services</a><a href="#process" data-ar="كيف نعمل">Process</a><a href="#faq" data-ar="أسئلة">FAQ</a><a data-ig="footer" target="_blank" rel="noopener">Instagram</a></nav>
   </div>
 </footer>
 
@@ -439,131 +364,48 @@ html[lang=ar] .waf{font-family:"Cairo"}
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const Y = window.YW, AR = () => document.documentElement.lang === 'ar', L = (en, ar) => AR() ? ar : en;
-const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const CK = '<svg><use href="#ck"/></svg>';
 const ICO = {
-  burger: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 10a8 5 0 0 1 16 0z"/><path d="M3.5 13.5h17M5 17h14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3"/></svg>',
-  cup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M9 3v2M13 3v2"/></svg>',
-  shirt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M8 3l-5 3 2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg>',
-  cut: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="6" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M8.2 7.8L20 19M8.2 16.2L20 5"/></svg>',
-  bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>',
-  adm: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h5M7 12h8"/></svg>',
-  lang: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9S14.5 18.5 12 21M12 3C9.5 5.5 8.2 8.5 8.2 12S9.5 18.5 12 21"/></svg>',
-  map: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
-  cal: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
-  qr: '<svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/></svg>',
-  ord: '<svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>',
-  chart: '<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'
+  web: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>',
+  bag: '<svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>',
+  cut: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5v5l4.5-2.5z"/></svg>',
+  spark: '<svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg>'
 };
-
-/* ===== the live demo: four kinds of business, real ordering flow ===== */
-const DEMO = [
-  { k: 'food', ic: 'burger', tab: ['Restaurant', 'مطعم'], name: ['Smash House', 'سماش هاوس'], sub: ['Burgers · Hamra', 'برغر · الحمرا'], bg: '#fff', ink: '#16110e', soft: '#f6f1ec', acc: '#ff5a1f',
-    hero: ['Smash burgers, at your door in 30 min', 'برغر سماش، عندك خلال ٣٠ دقيقة'], heroS: ['Delivery all over Beirut', 'توصيل لكل بيروت'], chips: [['Burgers', 'برغر'], ['Wings', 'أجنحة'], ['Drinks', 'مشروبات']],
-    items: [['Classic smash', 'كلاسيك سماش', 7], ['Double cheese', 'دبل تشيز', 9], ['Wings · 6 pcs', 'أجنحة · ٦ قطع', 6]], verb: ['Order', 'اطلب'], ship: ['Delivery: Hamra, Bliss St.', 'توصيل: الحمرا، شارع بلس'] },
-  { k: 'cafe', ic: 'cup', tab: ['Café', 'مقهى'], name: ['Bean & Co.', 'بين أند كو'], sub: ['Coffee · Achrafieh', 'قهوة · الأشرفية'], bg: '#f3ede4', ink: '#2b1d14', soft: '#e9e0d3', acc: '#7a4a2a',
-    hero: ['Your coffee, ready when you arrive', 'قهوتك جاهزة عند وصولك'], heroS: ['Order ahead, pick up', 'اطلب مسبقاً واستلم'], chips: [['Coffee', 'قهوة'], ['Iced', 'مثلج'], ['Sweets', 'حلويات']],
-    items: [['Spanish latte', 'سبانيش لاتيه', 4], ['Iced americano', 'أمريكانو مثلج', 3], ['Cinnamon roll', 'سينامون رول', 3.5]], verb: ['Order', 'اطلب'], ship: ['Pick up in 10 min', 'استلام خلال ١٠ دقائق'] },
-  { k: 'fashion', ic: 'shirt', tab: ['Clothing', 'ملابس'], name: ['NOIR', 'نوار'], sub: ['Streetwear · Beirut', 'ستريت وير · بيروت'], bg: '#0f0f10', ink: '#f2f2f2', soft: '#1c1c1e', acc: '#e8e8e8',
-    hero: ['New drop. Cash on delivery.', 'تشكيلة جديدة. الدفع عند الاستلام.'], heroS: ['All over Lebanon', 'لكل لبنان'], chips: [['Hoodies', 'هوديز'], ['Tees', 'تيشرتات'], ['Caps', 'قبعات']],
-    items: [['Heavy hoodie · M', 'هودي ثقيل · M', 38], ['Boxy tee · L', 'تيشرت · L', 22], ['Logo cap', 'كاب بالشعار', 15]], verb: ['Order', 'اطلب'], ship: ['Delivery: Jounieh · cash', 'توصيل: جونية · نقداً'] },
-  { k: 'barber', ic: 'cut', tab: ['Barber', 'حلاق'], name: ['Fade Room', 'فيد روم'], sub: ['Barbershop · Verdun', 'صالون · فردان'], bg: '#fff', ink: '#111', soft: '#f1f3f2', acc: '#1f6b4f',
-    hero: ['Book your chair in 20 seconds', 'احجز كرسيك خلال ٢٠ ثانية'], heroS: ['Open today till 9 PM', 'مفتوح اليوم حتى ٩ مساءً'], chips: [['Today', 'اليوم'], ['Tomorrow', 'بكرا'], ['Sat', 'السبت']],
-    items: [['Haircut · 4:30 PM', 'قص شعر · ٤:٣٠', 15], ['Beard · 5:00 PM', 'لحية · ٥:٠٠', 8], ['Cut + beard · 6:15 PM', 'شعر + لحية · ٦:١٥', 20]], verb: ['Book', 'احجز'], ship: ['Barber: any', 'الحلاق: أي واحد'] }
-];
-let dm = 0, bag = [];
-function drawDemo() {
-  const d = DEMO[dm], ar = AR(), scr = $('#scr');
-  scr.style.setProperty('--dbg', d.bg); scr.style.setProperty('--dink', d.ink); scr.style.setProperty('--dsoft', d.soft); scr.style.setProperty('--dacc', d.acc);
-  const fg = d.k === 'fashion' ? '#0f0f10' : '#fff';
-  $('#dtabs').innerHTML = DEMO.map((x, i) => `<button class="${i === dm ? 'on' : ''}" data-dm="${i}">${ICO[x.ic]}${x.tab[ar ? 1 : 0]}</button>`).join('');
-  $$('#dtabs button').forEach(b => b.onclick = () => { stopAuto(); if (+b.dataset.dm === dm) return; dm = +b.dataset.dm; bag = []; $('#waScr').classList.remove('on'); swap(); track('demo_switch', { type: DEMO[dm].k }); });
-  const n = bag.length, tot = bag.reduce((a, i) => a + d.items[i][2], 0);
-  $('#app').innerHTML = `<div class="ahd"><div class="alogo" style="color:${fg}">${d.name[0][0]}</div><div><b>${d.name[ar ? 1 : 0]}</b><small>${d.sub[ar ? 1 : 0]}</small></div><span class="lg">${ar ? 'EN' : 'ع'}</span></div>
-    <div class="ahero" style="color:${fg}"><b>${d.hero[ar ? 1 : 0]}</b><small>${d.heroS[ar ? 1 : 0]}</small>${ICO[d.ic]}</div>
-    <div class="achips">${d.chips.map(c => `<span>${c[ar ? 1 : 0]}</span>`).join('')}</div>
-    <div class="items">${d.items.map((it, i) => `<div class="it"><div class="pic" style="color:${fg}">${ICO[d.ic]}</div><div><b>${it[ar ? 1 : 0]}</b><small>$${it[2]}</small></div><button class="${bag.includes(i) ? 'ok' : ''}" data-it="${i}" aria-label="Add">${bag.includes(i) ? '✓' : '+'}</button></div>`).join('')}</div>
-    <div class="abar${n ? ' on' : ''}" id="abar"><span><svg><use href="#wa"/></svg>${L(d.verb[0] + ' on WhatsApp', d.verb[1] + ' عبر واتساب')}</span><i>${n} · $${tot}</i></div>`;
-  $$('#app [data-it]').forEach(b => b.onclick = () => { stopAuto(); const i = +b.dataset.it; bag = bag.includes(i) ? bag.filter(x => x !== i) : [...bag, i]; drawDemo(); track('demo_add'); });
-  $('#abar').onclick = () => openWa();
-}
-function swap() { const a = $('#app'); a.classList.add('out'); setTimeout(() => { drawDemo(); a.classList.remove('out'); }, 260); }
-function openWa() {
-  const d = DEMO[dm], ar = AR(), tot = bag.reduce((a, i) => a + d.items[i][2], 0);
-  $('#waName').textContent = d.name[ar ? 1 : 0]; $('#waAv').textContent = d.name[0][0]; $('#waAv').style.color = d.k === 'fashion' ? '#0f0f10' : '#fff';
-  const lines = bag.map(i => `• ${d.items[i][ar ? 1 : 0]} · $${d.items[i][2]}`).join('\n');
-  $('#waMsg').innerHTML = esc(`${L('New ' + (d.k === 'barber' ? 'booking' : 'order'), d.k === 'barber' ? 'حجز جديد' : 'طلب جديد')}\n${lines}\n${L('Total', 'المجموع')}: $${tot}\n${d.ship[ar ? 1 : 0]}`) + '<small>12:41 ✓✓</small>';
-  $('#waRep').innerHTML = esc(L(d.k === 'barber' ? 'Booked! See you at 4:30 👌' : 'Got it! On its way 🔥', d.k === 'barber' ? 'تم الحجز! منشوفك ٤:٣٠ 👌' : 'وصل! الطلب بالطريق 🔥')) + '<small>12:42</small>';
-  const w = $('#waScr'); w.classList.remove('on'); void w.offsetWidth; w.classList.add('on'); track('demo_order', { type: d.k });
-}
-$('#waBack').onclick = () => { $('#waScr').classList.remove('on'); bag = []; drawDemo(); };
-let autoT = setInterval(() => { if (document.hidden) return; dm = (dm + 1) % DEMO.length; swap(); }, 5200);
-function stopAuto() { clearInterval(autoT); autoT = null; }
-
-/* ===== content ===== */
-const PR = [
-  ['Customers ask “price?” and leave', 'زبون يسأل «قديش؟» ويروح', 'Every price, online', 'كل الأسعار أونلاين', 'Your menu or products with photos and prices, always up to date. People decide on their own, at 2 AM too.', 'المنيو أو المنتجات بالصور والأسعار، دائماً محدّثة. الزبون يقرّر لحاله، حتى الساعة ٢ بالليل.',
-    () => `<div class="row"><span>${L('Classic smash', 'كلاسيك سماش')}</span><b>$7</b></div><div class="row"><span>${L('Wings · 6 pcs', 'أجنحة · ٦ قطع')}</span><b>${L('Sold out', 'نفد')}</b></div><div class="row"><span>${L('Weekend offer', 'عرض الويكند')}</span><b>−20%</b></div>`],
-  ['Orders lost in long chats', 'طلبات ضايعة بالمحادثات', 'Orders land written out', 'الطلب يصلك مكتوباً', 'The customer taps, the order reaches your WhatsApp with items, total and address. No back and forth.', 'الزبون يضغط، والطلب يصل واتسابك مع الأصناف والمجموع والعنوان. بلا أخذ ورد.',
-    () => `<div class="bub me">${L('New order<br>2× Classic smash · $14<br>Delivery: Hamra', 'طلب جديد<br>٢× كلاسيك سماش · ١٤$<br>توصيل: الحمرا')}</div><div class="bub">${L('On its way! 🔥', 'بالطريق! 🔥')}</div>`],
-  ['Not found on Google', 'مش موجود على غوغل', 'Found when they search', 'يلاقونك لما يبحثون', 'Your site on Google and Maps, with your hours, location and a button to call or order.', 'موقعك على غوغل والخرائط، مع ساعات العمل والموقع وزر للاتصال أو الطلب.',
-    () => `<div class="goo"><span>yourbusiness.com</span><b>${L('Smash House · Burgers in Hamra', 'سماش هاوس · برغر بالحمرا')}</b><span>${L('Open now · Delivery · Directions', 'مفتوح الآن · توصيل · الاتجاهات')}</span></div>`]
-];
 const SV = [
-  ['ord', 1, 'Online ordering', 'طلبات أونلاين', 'Delivery, pick up or dine in. Cart, cash on delivery, and the order goes straight to your WhatsApp or admin panel.', 'توصيل، استلام أو في المحل. سلة، دفع عند الاستلام، والطلب يذهب مباشرة إلى واتساب أو لوحة التحكم.', ['Cart & checkout', 'Prices in $ and LBP', 'Delivery areas & fees'], ['سلة وطلب', 'أسعار بالدولار والليرة', 'مناطق ورسوم التوصيل']],
-  ['adm', 0, 'Your admin panel', 'لوحة تحكم خاصة بك', 'Change prices, photos and what’s sold out from your phone. See every order.', 'غيّر الأسعار والصور وما نفد من هاتفك. شوف كل الطلبات.', ['Orders', 'Stock', 'Offers'], ['الطلبات', 'المخزون', 'العروض']],
-  ['cal', 0, 'Bookings', 'حجوزات', 'Tables, haircuts, appointments: customers pick a time, you get it on your phone.', 'طاولات، حلاقة، مواعيد: الزبون يختار الوقت، ويوصلك على هاتفك.', ['Time slots', 'Staff', 'Days off'], ['مواعيد', 'الموظفون', 'أيام العطلة']],
-  ['lang', 0, 'Arabic + English', 'عربي + إنكليزي', 'One tap to switch, both written properly, right to left included.', 'زر واحد للتبديل، واللغتان مكتوبتان كما يجب.', [], []],
-  ['map', 0, 'Google & Maps', 'غوغل والخرائط', 'Show up when people search, with directions to every branch.', 'اظهر لما يبحثون، مع الاتجاهات لكل فرع.', [], []],
-  ['qr', 0, 'QR menu', 'منيو QR', 'A menu on every table that always shows today’s prices.', 'منيو على كل طاولة، دائماً بأسعار اليوم.', [], []],
-  ['chart', 0, 'See what works', 'اعرف ما ينجح', 'How many people visit, what they look at and how many tap WhatsApp, so you know what pays off.', 'كم شخص يزور، شو بيشوفوا، وكم واحد بيضغط واتساب، لتعرف شو عم يجيب نتيجة.', ['Visits', 'WhatsApp taps', 'Top items'], ['الزيارات', 'ضغطات واتساب', 'الأكثر مشاهدة']],
-  ['bag', 0, 'Online store', 'متجر أونلاين', 'Products, sizes, stock and checkout for brands that sell all over Lebanon.', 'منتجات، مقاسات، مخزون وطلب لبراندات تبيع لكل لبنان.', [], []]
+  ['web', 'Websites', 'مواقع', 'A real home for your business online: menu or products with prices, WhatsApp, call and Maps buttons, ready for Google.', 'بيت حقيقي لشغلك أونلاين: منيو أو منتجات بالأسعار، أزرار واتساب واتصال وخرائط، وجاهز لغوغل.', 'web'],
+  ['bag', 'Ordering & online stores', 'طلبات ومتاجر أونلاين', 'Cart, delivery areas, cash on delivery and orders that land on your WhatsApp. Your own admin panel for prices and stock.', 'سلة، مناطق توصيل، دفع عند الاستلام، والطلب بيوصل على واتساب. ولوحة تحكم إلك للأسعار والمخزون.', 'store'],
+  ['cut', 'Reels & video editing', 'مونتاج ريلز وفيديو', 'Send your raw clips. We edit them to hold attention: captions in Arabic or English, motion graphics and sound.', 'ابعت الكليبات الخام، ومنعمل مونتاج بيشدّ الانتباه: ترجمة بالعربي أو الإنكليزي، موشن غرافيكس وصوت.', 'video'],
+  ['spark', 'Promos & social content', 'إعلانات ومحتوى سوشال', 'Launch ads, motion promos and Instagram carousels that look like your brand, not a template.', 'إعلانات إطلاق، فيديوهات موشن، وكاروسيل إنستغرام بيشبه البراند تبعك، مش قالب.', 'promo']
 ];
-const DAYS = [
-  ['Day 1', 'اليوم ١', 'You send a message', 'ترسل رسالة', 'Your logo, menu or products and a few photos. A WhatsApp is enough.', 'اللوغو، المنيو أو المنتجات وبعض الصور. رسالة واتساب تكفي.'],
-  ['Day 2–4', 'اليوم ٢–٤', 'We design it', 'نصمّمه', 'From scratch, around your brand, phone first.', 'من الصفر، حول هويتك، والهاتف أولاً.'],
-  ['Day 5–6', 'اليوم ٥–٦', 'You check it', 'تراجعه', 'You see it on your phone. We change what you want.', 'تراه على هاتفك، ونغيّر ما تريد.'],
-  ['Day 7', 'اليوم ٧', 'You go live', 'تنطلق', 'On your own domain, on Google, with your link in the bio.', 'على دومينك، على غوغل، والرابط بالبايو.']
-];
-const PKG = [
-  { k: 'site', en: ['Website', 'A real home for your business online.', ['Your own design, no templates', 'Menu, products or services with prices', 'WhatsApp, call and Maps buttons', 'Arabic + English', 'Google ready'], 'I need a website'],
-    ar: ['موقع', 'بيت حقيقي لعملك أونلاين.', ['تصميم خاص، بلا قوالب', 'منيو، منتجات أو خدمات بالأسعار', 'أزرار واتساب واتصال وخرائط', 'عربي + إنكليزي', 'جاهز لغوغل'], 'أريد موقعاً'] },
-  { k: 'order', hl: 1, en: ['Ordering + admin', 'For restaurants and stores that want orders on their own site.', ['Everything in Website', 'Cart, delivery and pick up', 'Orders on WhatsApp', 'Admin panel: orders, prices, stock', 'Prices in $ and LBP'], 'Start selling online'],
-    ar: ['طلبات + لوحة تحكم', 'لمطاعم ومتاجر تريد الطلبات على موقعها.', ['كل ما في الموقع', 'سلة، توصيل واستلام', 'الطلبات على واتساب', 'لوحة تحكم: طلبات، أسعار، مخزون', 'أسعار بالدولار والليرة'], 'ابدأ البيع أونلاين'] },
-  { k: 'extra', en: ['Extras', 'Add what your business needs, or ask for something new.', ['Bookings', 'QR menu for your tables', 'Online store with sizes', '3D product views', 'Anything you have in mind'], 'Tell us your idea'],
-    ar: ['إضافات', 'أضف ما يحتاجه عملك، أو اطلب شيئاً جديداً.', ['حجوزات', 'منيو QR لطاولاتك', 'متجر أونلاين بالمقاسات', 'عرض ثلاثي الأبعاد للمنتجات', 'أي فكرة عندك'], 'أخبرنا فكرتك'] }
+const EXTRA = [['Bookings', 'حجوزات'], ['QR menu', 'منيو QR'], ['Google & Maps', 'غوغل والخرائط'], ['Arabic + English', 'عربي + إنكليزي'], ['Hosting & domain', 'استضافة ودومين'], ['See your visits & WhatsApp taps', 'شوف الزيارات وضغطات واتساب']];
+const STEPS = [
+  ['Day 1', 'اليوم ١', 'You send a message', 'بتبعت رسالة', 'Your logo, menu or products and a few photos. A WhatsApp is enough.', 'اللوغو، المنيو أو المنتجات وكم صورة. رسالة واتساب بتكفي.'],
+  ['Day 2–4', 'اليوم ٢–٤', 'We design it', 'منصمّمه', 'From scratch, around your brand, phone first.', 'من الصفر، حول هويتك، والهاتف أولاً.'],
+  ['Day 5–6', 'اليوم ٥–٦', 'You check it', 'بتراجعه', 'You see it on your phone. We change what you want.', 'بتشوفه على تلفونك، ومنغيّر اللي بدك ياه.'],
+  ['Day 7', 'اليوم ٧', 'You go live', 'بينطلق', 'On your own domain, on Google, with your link in the bio.', 'على الدومين تبعك، على غوغل، والرابط بالبايو.']
 ];
 const FAQ = [
-  ['How much does a website cost?', 'It depends on what you need. A website costs less than one with ordering and an admin panel. Message us and we send a clear price the same day, with $200 off when you post about us.', 'كم يكلّف الموقع؟', 'حسب ما تحتاج. الموقع العادي أقل من موقع مع طلبات ولوحة تحكم. راسلنا ونرسل لك سعراً واضحاً بنفس اليوم، مع خصم ٢٠٠$ إذا نشرت عنا.'],
-  ['How long does it take?', 'Most sites go live in under 7 days, once we have your logo, menu or products and photos.', 'كم يأخذ من الوقت؟', 'معظم المواقع جاهزة خلال أقل من ٧ أيام بعد ما نستلم اللوغو والمنيو أو المنتجات والصور.'],
-  ['How do orders reach me?', 'On your WhatsApp, written out with the items, total and address, or in your admin panel if you have one.', 'كيف تصلني الطلبات؟', 'على واتساب، مكتوبة مع الأصناف والمجموع والعنوان، أو في لوحة التحكم إذا كانت عندك.'],
-  ['Can I change prices myself?', 'Yes. With an admin panel you change prices, photos and what’s sold out from your phone. Or message us and we do it.', 'هل أقدر أغيّر الأسعار بنفسي؟', 'نعم. مع لوحة التحكم تغيّر الأسعار والصور وما نفد من هاتفك. أو راسلنا ونحن نغيّرها.'],
-  ['Do I need anything technical?', 'No. Domain, hosting, design and updates are on us.', 'هل أحتاج خبرة تقنية؟', 'لا. الدومين والاستضافة والتصميم والتحديثات علينا.'],
-  ['Will it be in Arabic and English?', 'Yes, every site we build has both, with one tap to switch.', 'هل سيكون بالعربي والإنكليزي؟', 'نعم، كل موقع نبنيه فيه اللغتان، وزر واحد للتبديل.']
+  ['How much does a website cost?', 'It depends on what you need. A simple website costs less than one with ordering and an admin panel. Message us and we send a clear price the same day, with $200 off when you post about us.', 'قديش بيكلّف الموقع؟', 'حسب شو بتحتاج. الموقع البسيط أرخص من موقع فيه طلبات ولوحة تحكم. راسلنا ومنبعتلك سعر واضح بنفس اليوم، مع خصم ٢٠٠$ إذا نشرت عنا.'],
+  ['How long does it take?', 'Most sites go live in under 7 days, once we have your logo, menu or products and photos.', 'قديش بياخد وقت؟', 'أغلب المواقع بتكون جاهزة بأقل من ٧ أيام، بعد ما نستلم اللوغو والمنيو أو المنتجات والصور.'],
+  ['Do you also make videos?', 'Yes. Send us your raw clips and we edit them, or we plan a promo with you. Ask us on WhatsApp for a price.', 'بتعملوا فيديوهات كمان؟', 'أكيد. ابعتلنا الكليبات الخام ومنعمل المونتاج، أو منخطط معك لإعلان. اسألنا على واتساب عن السعر.'],
+  ['How do orders reach me?', 'On your WhatsApp, written out with the items, total and address, or in your admin panel if you have one.', 'كيف بتوصلني الطلبات؟', 'على واتساب، مكتوبة مع الأصناف والمجموع والعنوان، أو بلوحة التحكم إذا عندك.'],
+  ['Can I change prices myself?', 'Yes. With an admin panel you change prices, photos and what’s sold out from your phone. Or message us and we do it.', 'فيني غيّر الأسعار بنفسي؟', 'إيه. مع لوحة التحكم بتغيّر الأسعار والصور واللي خلص من تلفونك. أو راسلنا ومنغيّرها نحنا.'],
+  ['Will it be in Arabic and English?', 'Yes, every site we build has both, with one tap to switch.', 'رح يكون بالعربي والإنكليزي؟', 'إيه، كل موقع منبنيه فيه اللغتين، وكبسة وحدة للتبديل.']
 ];
-const MQ = [['Restaurants', 'مطاعم'], ['Cafés', 'مقاهي'], ['Clothing brands', 'براندات ملابس'], ['Barbershops', 'صالونات'], ['Jewelry', 'مجوهرات'], ['Shoes', 'أحذية'], ['Stores', 'متاجر'], ['Services', 'خدمات']];
-
-const waMsg = where => { const p = PKG.find(x => x.k === where);
-  return L(`Hi Yalla Website! I want a website for my business${p ? ' (' + p.en[0] + ')' : ''}.\nBusiness name: \nType of business: \nInstagram: `, `مرحباً يالا وبسايت! بدي موقع لعملي${p ? ' (' + p.ar[0] + ')' : ''}.\nاسم العمل: \nنوع العمل: \nحساب إنستغرام: `); };
-const igUrl = 'https://www.instagram.com/' + Y.insta + '/';
-function links() { $$('[data-wa]').forEach(a => a.href = 'https://wa.me/' + Y.wa + '?text=' + encodeURIComponent(waMsg(a.dataset.wa))); $$('[data-ig]').forEach(a => a.href = igUrl); }
+const TOPIC = { web: ['a website', 'موقع'], store: ['an online store', 'متجر أونلاين'], video: ['video editing', 'مونتاج فيديو'], promo: ['a promo video', 'فيديو إعلاني'] };
+const waMsg = k => { const t = TOPIC[k] || TOPIC.web;
+  return L(`Hi Yalla Website! I'm interested in ${t[0]} for my business.\nBusiness name: \nType of business: \nInstagram: `, `مرحبا يالا وبسايت! مهتم بـ${t[1]} لشغلي.\nاسم الشغل: \nنوع الشغل: \nحساب إنستغرام: `); };
+function links() { $$('[data-wa]').forEach(a => a.href = 'https://wa.me/' + Y.wa + '?text=' + encodeURIComponent(waMsg(a.dataset.wa))); $$('[data-ig]').forEach(a => a.href = 'https://www.instagram.com/' + Y.insta + '/'); }
 function track(name, data) { try { window.clarity && clarity('event', name); window.gtag && gtag('event', name, data || {}); (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: name }, data || {})); } catch (e) {} }
 document.addEventListener('click', e => { const a = e.target.closest('[data-wa],[data-ig],a[href^="tel:"]'); if (!a) return; track(a.dataset.wa ? 'whatsapp_click' : a.dataset.ig ? 'instagram_click' : 'call_click', { where: a.dataset.wa || a.dataset.ig || 'contact' }); }, true);
 
 function render() {
-  const ar = AR(), i = ar ? 1 : 0;
-  $('#pr').innerHTML = PR.map((p, k) => `<article class="pcard rv" style="--dl:${k * .1}s"><span class="bf">${p[i]}</span><h3>${p[2 + i]}</h3><p>${p[4 + i]}</p><div class="vis${k === 2 ? ' goo' : ''}">${p[6]()}</div></article>`).join('');
-  $('#sv').innerHTML = SV.map((s, k) => `<article class="sc rv${s[1] ? ' w' : ''}" style="--dl:${(k % 3) * .08}s"><div class="ic">${ICO[s[0]]}</div><span class="n">0${k + 1}</span><h3>${s[2 + i]}</h3><p>${s[4 + i]}</p>${s[6 + i].length ? `<ul>${s[6 + i].map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</article>`).join('');
-  $('#dd').innerHTML = DAYS.map((d, k) => `<div class="day rv" style="--dl:${k * .12}s"><span class="k">${d[i]}</span><h3>${d[2 + i]}</h3><p>${d[4 + i]}</p></div>`).join('');
-  $('#pk').innerHTML = PKG.map((p, k) => { const t = ar ? p.ar : p.en; return `<div class="pc rv${p.hl ? ' hl' : ''}" style="--dl:${k * .1}s"><h3>${t[0]}</h3><p>${t[1]}</p><ul>${t[2].map(x => `<li>${CK}${x}</li>`).join('')}</ul><a class="btn${p.hl ? '' : ' ln'}" data-wa="${p.k}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>${t[3]}</span></a></div>`; }).join('');
-  $('#fqs').innerHTML = FAQ.map((q, k) => `<details${k ? '' : ' open'}><summary>${q[ar ? 2 : 0]}<i></i></summary><p>${q[ar ? 3 : 1]}</p></details>`).join('');
-  const m = MQ.map(x => `<span>${x[i]}</span>`).join(''); $('#mq').innerHTML = m + m;
-  /* real clients only: hidden until YW.clients / YW.reviews are filled in */
-  const C = Y.clients || [], R = Y.reviews || [];
-  $('#clients').hidden = !(C.length || R.length);
-  $('#cl').innerHTML = C.map(c => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${c.img ? `<img src="${esc(c.img)}" alt="${esc(c.name)}" loading="lazy">` : ''}<div><h3>${esc(c.name)}</h3><small>${esc(c.type)}</small></div></a>`).join('');
-  $('#rq').innerHTML = R.map(r => `<figure><blockquote>“${esc(r.text)}”</blockquote><figcaption>${esc(r.name)} · ${esc(r.business)}</figcaption></figure>`).join('');
-  drawDemo(); links(); observe();
+  const i = AR() ? 1 : 0;
+  $('#sv').innerHTML = SV.map((s, k) => `<article class="sc rv" style="--dl:${(k % 2) * .08}s"><div class="top"><div class="ic">${ICO[s[0]]}</div><span class="n">0${k + 1}</span></div><h3>${s[1 + i]}</h3><p>${s[3 + i]}</p><div><a class="btn gh" style="height:44px;font-size:14px;padding:0 18px" data-wa="${s[5]}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>${L('Ask about this', 'اسأل عن هيدا')}</span></a></div></article>`).join('');
+  $('#extra').innerHTML = EXTRA.map(x => `<span>${x[i]}</span>`).join('');
+  $('#steps').innerHTML = STEPS.map((s, k) => `<div class="st rv" style="--dl:${k * .1}s"><b>0${k + 1}</b><small>${s[i]}</small><h3>${s[2 + i]}</h3><p>${s[4 + i]}</p></div>`).join('');
+  $('#fqs').innerHTML = FAQ.map((q, k) => `<details${k ? '' : ' open'}><summary>${q[i ? 2 : 0]}<i></i></summary><p>${q[i ? 3 : 1]}</p></details>`).join('');
+  if (!$('#strip').children.length) $('#strip').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => `<img src="assets/work/c${n}.webp" alt="Yalla Website Instagram post, slide ${n} of 7" loading="lazy" width="720" height="900">`).join('');
+  links(); observe();
 }
 function setLang(ar) {
   document.documentElement.lang = ar ? 'ar' : 'en'; document.documentElement.dir = ar ? 'rtl' : 'ltr';
@@ -573,14 +415,20 @@ function setLang(ar) {
   try { localStorage.setItem('yw-lang', ar ? 'ar' : 'en'); } catch (e) {}
   render();
 }
-$('#lng').onclick = () => setLang(!AR());
-addEventListener('scroll', () => { const endTop = $('.end').getBoundingClientRect().top, d = $('#demo').getBoundingClientRect(), demoIn = d.top < innerHeight - 80 && d.bottom > 80; $('#waf').classList.toggle('on', scrollY > innerHeight * .7 && endTop > innerHeight * .5 && !demoIn); }, { passive: true });
+$('#lng').onclick = () => { setLang(!AR()); track('language_switch', { to: AR() ? 'ar' : 'en' }); };
+
+/* videos load and play only while on screen */
+const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target;
+  if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else if (v.src) v.pause(); }), { rootMargin: '200px 0px' });
+$$('video[data-src]').forEach(v => vio.observe(v));
+
 let io;
 function observe() {
   io && io.disconnect();
-  io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -5% 0px' });
-  $$('.rv:not(.in),.track:not(.in)').forEach(e => io.observe(e));
+  io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1, rootMargin: '0px 0px -5% 0px' });
+  $$('.rv:not(.in)').forEach(e => io.observe(e));
 }
+addEventListener('scroll', () => { const end = $('.end').getBoundingClientRect().top; $('#waf').classList.toggle('on', scrollY > innerHeight * .9 && end > innerHeight * .6); }, { passive: true });
 setLang(AR());
 </script>
 </body>
