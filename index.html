@@ -68,7 +68,7 @@ html[lang=ar] em{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weigh
 @keyframes pulse{50%{opacity:.35}}
 .sec{padding:clamp(96px,12vw,170px) 0}
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:clamp(40px,5vw,68px)}
-.sh h2{margin-top:20px}
+.sh h2{margin-top:0}
 @media (max-width:860px){.sh{flex-direction:column;align-items:flex-start;gap:18px}}
 
 /* split-word reveal */
@@ -94,7 +94,7 @@ html[dir=rtl] .flip{transform:scaleX(-1)}
 /* nav */
 .nav{position:fixed;inset:14px 0 auto;z-index:70;transition:transform .5s var(--e)}
 .nav.hide{transform:translateY(-130%)}
-.nav:before{content:"";position:absolute;inset:-14px 0 -26px;background:linear-gradient(180deg,rgba(10,10,11,.98) 0%,rgba(10,10,11,.9) 62%,rgba(10,10,11,0));opacity:0;transition:opacity .4s;pointer-events:none}
+.nav:before{content:"";position:absolute;inset:-14px 0 -26px;background:linear-gradient(180deg,#0a0a0b 0%,#0a0a0b 72%,rgba(10,10,11,0));opacity:0;transition:opacity .4s;pointer-events:none}
 .nav.scd:before{opacity:1}
 .nav .wrap{position:relative}
 .nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
@@ -142,7 +142,7 @@ html[lang=ar] .mlinks a{font-family:"IBM Plex Sans Arabic"}
 .hero:after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,140,80,.09),transparent 70%);pointer-events:none}
 .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(60% 50% at 50% 30%,#000,transparent);-webkit-mask-image:radial-gradient(60% 50% at 50% 30%,#000,transparent);pointer-events:none}
 .hero .wrap{position:relative;z-index:1}
-.hero h1{margin:24px 0 0}
+.hero h1{margin:0}
 .hero h1 .l{display:block;overflow:hidden;padding-bottom:.08em}
 .hero h1 .l>span{display:inline-block;transform:translateY(108%);animation:up 1.2s var(--e) forwards}
 .hero h1 .l:nth-child(2)>span{animation-delay:.1s}
@@ -181,7 +181,7 @@ html[dir=rtl] .reel .chip{left:auto;right:10px}
 .flt{animation:flt 7s ease-in-out infinite alternate}
 .flt2{animation:flt 8s ease-in-out -3s infinite alternate}
 @keyframes flt{to{translate:0 -14px}}
-@media (max-width:760px){.hero{padding-bottom:36px}.browser{width:100%}.stage{height:auto;padding-bottom:56px}.tilt{position:relative}.browser{position:relative;left:0;transform:none}.stage .phone{width:34%;inset-inline-end:4%;inset-inline-start:auto;bottom:0}.reel{display:none}.phone .chip{display:none}}
+@media (max-width:760px){.hero{padding-bottom:30px}.browser{width:100%}.stage{height:auto;padding-bottom:28px}.tilt{position:relative}.browser{position:relative;left:0;transform:none}.stage .phone{width:25%;padding:5px;border-radius:24px;inset-inline-end:3%;inset-inline-start:auto;bottom:0}.stage .phone video{border-radius:20px}.reel{display:none}.phone .chip{display:none}}
 
 /* marquee */
 .mq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:22px 0;background:var(--bg)}
@@ -205,24 +205,51 @@ html[dir=rtl] .mq div{animation-name:mqr}@keyframes mqr{to{transform:translateX(
 .fmed{position:relative;z-index:1;padding-bottom:30px}
 .fmed .browser{position:relative;left:0;transform:none;width:88%}
 .fmed .phone{width:26%;inset-inline-end:0;bottom:0;will-change:transform}
-@media (max-width:900px){.feat{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.feat{grid-template-columns:minmax(0,1fr)}.fmed{padding-bottom:22px}.fmed .browser{width:92%}.fmed .phone{width:24%;padding:5px;border-radius:22px}.fmed .phone video{border-radius:18px}}
 
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
 .card{background:var(--s1);border-radius:28px;padding:10px 10px 26px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .4s}
 
 .card .vw{border-radius:20px;overflow:hidden}
-.card video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#111;transition:transform 1s var(--e)}
+.card video{width:100%;aspect-ratio:3/4;object-fit:cover;background:#111;transition:transform 1s var(--e)}
 @media (hover:hover){.card:hover{box-shadow:inset 0 0 0 1px var(--line2)}.card:hover video{transform:scale(1.04)}}
 .card .tx{padding:20px 14px 0}
 .card p{color:var(--mu);font-size:15px;margin-top:8px}
 @media (max-width:900px){.trio{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scrollbar-width:none}.trio::-webkit-scrollbar{display:none}.card{flex:0 0 78%;scroll-snap-align:center}}
+
+/* why: built to sell */
+.vs{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:14px}
+.col{border-radius:32px;padding:clamp(26px,3.2vw,44px)}
+.col h3{font-size:clamp(24px,2.3vw,32px);margin-bottom:22px}
+.col ul{list-style:none;display:grid;gap:4px}
+.col li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line);opacity:0;transform:translateX(-14px);transition:opacity .7s var(--e),transform .9s var(--e);transition-delay:calc(.15s + var(--i)*.09s)}
+html[dir=rtl] .col li{transform:translateX(14px)}
+.vs.in .col li{opacity:1;transform:none}
+.col li svg{flex:none;width:24px;height:24px;margin-top:1px}
+.col li b{display:block;font-weight:500;font-size:16px;line-height:1.4}
+.col li span{display:block;font-size:14.5px;color:var(--mu);margin-top:3px;line-height:1.5}
+.bad{background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}
+.bad h3,.bad li b{color:var(--mu)}
+.bad li svg{stroke:rgba(243,241,238,.3)}
+.good{background:linear-gradient(160deg,#1b120d,#121214 60%);box-shadow:inset 0 0 0 1px rgba(255,90,31,.35),0 30px 80px -40px rgba(255,90,31,.4)}
+.good li svg circle{fill:var(--or)}
+.good li svg path{stroke:#fff;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .6s var(--e);transition-delay:calc(.45s + var(--i)*.09s)}
+.vs.in .good li svg path{stroke-dashoffset:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.kpi{background:var(--s1);border-radius:24px;padding:24px;box-shadow:inset 0 0 0 1px var(--line)}
+.kpi b{display:block;font:600 clamp(30px,3vw,44px)/1 var(--d);letter-spacing:-.04em;margin-bottom:12px}
+html[lang=ar] .kpi b{font-family:"IBM Plex Sans Arabic"}
+.kpi b em{font-size:1.05em}
+.kpi span{color:var(--mu);font-size:14.5px;display:block;line-height:1.5}
+@media (max-width:900px){.vs{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.kpis{grid-template-columns:minmax(0,1fr)}}
 
 /* our story: pinned, scroll moves the slides sideways */
 .story{position:relative;background:linear-gradient(180deg,var(--bg),#0f0d0c 30%,#0f0d0c 70%,var(--bg))}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3vh,36px)}
 .track{display:flex;gap:clamp(12px,1.4vw,18px);padding-inline:var(--pad);width:max-content;will-change:transform}
 .sintro{flex:0 0 min(440px,82vw);display:flex;flex-direction:column;justify-content:center;padding-inline-end:clamp(10px,3vw,50px)}
-.sintro h2{font-size:clamp(36px,4.4vw,66px);margin:18px 0}
+.sintro h2{font-size:clamp(36px,4.4vw,66px);margin:0 0 18px}
 .sintro p{color:var(--mu);font-size:clamp(15px,1.15vw,17px)}
 .sintro .sig{margin-top:18px;font-size:14px;color:var(--tx);display:flex;align-items:center;gap:10px}
 .sintro .sig:before{content:"";width:26px;height:1px;background:var(--or)}
@@ -323,12 +350,6 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
 footer a:hover{color:var(--tx)}
 @media (min-width:901px){footer{padding-bottom:28px}}
 
-/* sticky whatsapp */
-.waf{position:fixed;z-index:55;bottom:max(14px,env(safe-area-inset-bottom));left:50%;height:48px;padding:0 20px 0 16px;font-size:14px!important;border-radius:99px;background:#25d366;color:#052e16;display:inline-flex;align-items:center;gap:10px;font:500 15px/1 var(--t);box-shadow:0 14px 40px -12px rgba(37,211,102,.6);transform:translate(-50%,160%);transition:transform .6s var(--e);white-space:nowrap}
-html[lang=ar] .waf{font-family:"IBM Plex Sans Arabic"}
-.waf.on{transform:translate(-50%,0)}
-.waf svg{width:20px;height:20px}
-.open .waf{transform:translate(-50%,160%)}
 
 .rv{opacity:0;transform:translateY(36px) scale(.98);transition:opacity 1s var(--e),transform 1.2s var(--e);transition-delay:var(--dl,0s)}
 .rv.in{opacity:1;transform:none}
@@ -354,10 +375,11 @@ html[lang=ar] .waf{font-family:"IBM Plex Sans Arabic"}
   <div class="wrap">
     <nav class="mlinks" id="mlinks">
       <a href="#work" style="--i:0"><small>01</small><b data-ar="أعمالنا">Work</b></a>
-      <a href="#story" style="--i:1"><small>02</small><b data-ar="قصتنا">Our story</b></a>
-      <a href="#services" style="--i:2"><small>03</small><b data-ar="خدماتنا">Services</b></a>
-      <a href="#process" style="--i:3"><small>04</small><b data-ar="كيف نعمل">Process</b></a>
-      <a href="#faq" style="--i:4"><small>05</small><b data-ar="أسئلة">FAQ</b></a>
+      <a href="#why" style="--i:1"><small>02</small><b data-ar="ليش نحنا">Why us</b></a>
+      <a href="#story" style="--i:2"><small>03</small><b data-ar="قصتنا">Our story</b></a>
+      <a href="#services" style="--i:3"><small>04</small><b data-ar="خدماتنا">Services</b></a>
+      <a href="#process" style="--i:4"><small>05</small><b data-ar="كيف نعمل">Process</b></a>
+      <a href="#faq" style="--i:5"><small>06</small><b data-ar="أسئلة">FAQ</b></a>
     </nav>
     <div class="mfoot"><a class="btn or" data-wa="menu" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span data-ar="ابدأ على واتساب">Start on WhatsApp</span></a><a class="sm" data-ig="menu" target="_blank" rel="noopener" dir="ltr">@yallawebsite</a><a class="sm" href="tel:+96171127767" dir="ltr">+961 71 127 767</a></div>
   </div>
@@ -367,19 +389,17 @@ html[lang=ar] .waf{font-family:"IBM Plex Sans Arabic"}
 <section class="hero" id="hero">
   <div class="grid-bg"></div>
   <div class="wrap">
-    <span class="tag fi" style="--dl:.05s"><i></i><span data-ar="مواقع وفيديوهات للأعمال في لبنان">Websites & videos for businesses in Lebanon</span></span>
     <h1 data-arh="<span class='l'><span>مواقع <em>بتبيع.</em></span></span><span class='l'><span class='mu'>وفيديوهات بتوقّف السكرول.</span></span>"><span class="l"><span>Websites that <em>sell.</em></span></span><span class="l"><span class="mu">Videos that stop the scroll.</span></span></h1>
     <div class="hrow">
       <p class="lead fi" style="--dl:.35s" data-ar="نصمّم ونبني موقعك، ونعمل الفيديوهات اللي بتجيب الناس عليه. الطلبات توصل على واتساب، عربي وإنكليزي، وجاهز بأقل من ٧ أيام.">We design and build your website, and make the videos that bring people to it. Orders land on your WhatsApp, Arabic + English, live in under 7 days.</p>
       <div class="fi" style="--dl:.5s">
         <div class="ctas"><a class="btn or mag" data-wa="hero" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span data-ar="ابدأ على واتساب">Start on WhatsApp</span></a><a class="btn gh mag" href="#work"><span data-ar="شوف شغلنا">See our work</span><svg class="ar flip"><use href="#ar"/></svg></a></div>
-        <div class="note"><span data-ar="نرد بنفس اليوم">We reply the same day</span><span data-ar="خصم ٢٠٠$ إذا نشرت عنا">$200 off when you post about us</span></div>
       </div>
     </div>
   </div>
   <div class="wrap stage fi" style="--dl:.65s" aria-label="Our work">
     <div class="tilt" id="tilt">
-      <div class="browser"><div class="bbar"><i></i><i></i><i></i><span>Sottile Tigra</span></div><video data-src="assets/work/sottile-desktop.mp4" poster="assets/work/sottile-desktop.jpg" muted loop playsinline preload="none"></video><span class="chip"><i></i><span data-ar="موقع · سوتيلي تيغرا">Website · Sottile Tigra</span></span></div>
+      <div class="browser"><div class="bbar"><i></i><i></i><i></i><span>Sottile Tigra</span></div><video data-src="assets/work/sottile-desktop.mp4" poster="assets/work/sottile-desktop.jpg" muted loop playsinline preload="none"></video><span class="chip"><span data-ar="موقع · سوتيلي تيغرا">Website · Sottile Tigra</span></span></div>
       <div class="reel" data-par="-120"><div class="flt2"><video data-src="assets/work/edit.mp4" poster="assets/work/edit.jpg" muted loop playsinline preload="none"></video></div><span class="chip" data-ar="مونتاج ريلز">Reel edit</span></div>
       <div class="phone" data-par="-70"><div class="flt"><video data-src="assets/work/sottile-phone.mp4" poster="assets/work/sottile-phone.jpg" muted loop playsinline preload="none"></video></div><span class="chip" data-ar="على الهاتف">On the phone</span></div>
     </div>
@@ -390,7 +410,7 @@ html[lang=ar] .waf{font-family:"IBM Plex Sans Arabic"}
 
 <section class="sec" id="work">
   <div class="wrap">
-    <div class="sh"><div><span class="tag rv"><i></i><span data-ar="أعمالنا">Our work</span></span><h2 class="sp" data-arh="شغل حقيقي.<br><span class='mu'>لأعمال حقيقية.</span>">Real work.<br><span class="mu">For real businesses.</span></h2></div><p class="lead rv" data-ar="بلا قوالب وبلا صور جاهزة. كل شي هون صمّمناه أو بنيناه أو عملنا له مونتاج بإيدنا.">No templates, no stock mockups. Everything here we designed, built or edited ourselves.</p></div>
+    <div class="sh"><div><h2 class="sp" data-arh="شغل حقيقي.<br><span class='mu'>لأعمال حقيقية.</span>">Real work.<br><span class="mu">For real businesses.</span></h2></div><p class="lead rv" data-ar="بلا قوالب وبلا صور جاهزة. كل شي هون صمّمناه أو بنيناه أو عملنا له مونتاج بإيدنا.">No templates, no stock mockups. Everything here we designed, built or edited ourselves.</p></div>
 
     <article class="feat rv">
       <div>
@@ -413,11 +433,21 @@ html[lang=ar] .waf{font-family:"IBM Plex Sans Arabic"}
   </div>
 </section>
 
+<section class="sec why" id="why" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><div><h2 class="sp" data-arh="مش بس موقع حلو.<br><span class='mu'>موقع بيجيب طلبات.</span>">Not just a pretty website.<br><span class="mu">One that brings orders.</span></h2></div><p class="lead rv" data-ar="أغلب المصممين بيوقفوا عند الشكل. نحنا منصمّم كل صفحة حول هدف واحد: إنو الزائر يراسلك أو يطلب. هيدا معنى التحويل العالي (High conversion).">Most designers stop at how it looks. We design every page around one goal: getting the visitor to message you or order. That’s what high conversion means.</p></div>
+    <div class="vs rv">
+      <div class="col bad"><h3 data-ar="موقع حلو وبس">Just a nice design</h3><ul id="bad"></ul></div>
+      <div class="col good"><h3 data-ar="موقع من يالا وبسايت">A Yalla Website</h3><ul id="good"></ul></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</section>
+
 <section class="story" id="story">
   <div class="pin">
     <div class="track" id="track">
       <div class="sintro">
-        <span class="tag"><i></i><span data-ar="قصتنا">Our story</span></span>
         <h2 data-arh="عشنا المشكلة<br><span class='mu'>قبل ما نحلّها.</span>">We lived it<br><span class="mu">before we fixed it.</span></h2>
         <p data-ar="شغلي كان عم يفشل. كنت أنشر كل يوم، أموّل كل بوست، وأرد عالرسائل الساعة ٣ الصبح. آلاف المشاهدات، وصفر طلبات. المشكلة ما كانت بالتعب: الناس كانوا يلاقوني، بس ما في مكان يروحوا عليه. فعملت موقع، وصار الشغل يمشي وأنا نايم. ومن هون بلّشت يالا وبسايت.">My business kept failing. I posted every day, boosted every post, answered DMs at 3am. Thousands of views, zero orders. The problem wasn’t the effort: people found me, then had nowhere to go. So I built a website, and it started working while I slept. That’s why Yalla Website exists.</p>
         <span class="sig" data-ar="عدنان، المؤسس">Adnan, founder</span>
@@ -430,7 +460,7 @@ html[lang=ar] .waf{font-family:"IBM Plex Sans Arabic"}
 
 <section class="sec" id="services">
   <div class="wrap">
-    <div class="sh"><div><span class="tag rv"><i></i><span data-ar="خدماتنا">Services</span></span><h2 class="sp" data-arh="كل اللي بتحتاجه<br><span class='mu'>لتبيع أونلاين.</span>">Everything you need<br><span class="mu">to sell online.</span></h2></div><p class="lead rv" data-ar="موقع يحوّل الزوار لزبائن، وفيديوهات تجيب الزوار من الأساس.">A website that turns visitors into customers, and videos that bring the visitors in the first place.</p></div>
+    <div class="sh"><div><h2 class="sp" data-arh="كل اللي بتحتاجه<br><span class='mu'>لتبيع أونلاين.</span>">Everything you need<br><span class="mu">to sell online.</span></h2></div><p class="lead rv" data-ar="موقع يحوّل الزوار لزبائن، وفيديوهات تجيب الزوار من الأساس.">A website that turns visitors into customers, and videos that bring the visitors in the first place.</p></div>
     <div class="stack" id="sv"></div>
     <div class="extra rv" id="extra"></div>
   </div>
@@ -438,7 +468,7 @@ html[lang=ar] .waf{font-family:"IBM Plex Sans Arabic"}
 
 <section class="sec" id="process" style="padding-top:0">
   <div class="wrap">
-    <div class="sh"><div><span class="tag rv"><i></i><span data-ar="كيف نعمل">Process</span></span><h2 class="sp" data-arh="رسالة وحدة.<br><span class='mu'>وجاهز بـ٧ أيام.</span>">One message.<br><span class="mu">Live in 7 days.</span></h2></div><p class="lead rv" data-ar="إنت بتدير شغلك، ونحنا منهتم بالباقي: التصميم، الدومين، الاستضافة والتحديثات.">You run the business. We handle the rest: design, domain, hosting and updates.</p></div>
+    <div class="sh"><div><h2 class="sp" data-arh="رسالة وحدة.<br><span class='mu'>وجاهز بـ٧ أيام.</span>">One message.<br><span class="mu">Live in 7 days.</span></h2></div><p class="lead rv" data-ar="إنت بتدير شغلك، ونحنا منهتم بالباقي: التصميم، الدومين، الاستضافة والتحديثات.">You run the business. We handle the rest: design, domain, hosting and updates.</p></div>
     <div class="steps" id="steps"></div>
   </div>
 </section>
@@ -457,15 +487,14 @@ html[lang=ar] .waf{font-family:"IBM Plex Sans Arabic"}
 
 <section class="sec" id="faq" style="padding-top:0">
   <div class="wrap fq">
-    <div><span class="tag rv"><i></i><span data-ar="أسئلة">FAQ</span></span><h2 class="sp" style="margin-top:20px" data-arh="أسئلة؟<br><span class='mu'>أجوبة.</span>">Questions?<br><span class="mu">Answers.</span></h2><p class="lead rv" style="margin-top:20px" data-ar="سؤالك مش هون؟ اسألنا على واتساب.">Not here? Ask us on WhatsApp.</p></div>
+    <div><h2 class="sp" data-arh="أسئلة؟<br><span class='mu'>أجوبة.</span>">Questions?<br><span class="mu">Answers.</span></h2><p class="lead rv" style="margin-top:20px" data-ar="سؤالك مش هون؟ اسألنا على واتساب.">Not here? Ask us on WhatsApp.</p></div>
     <div id="fqs" class="rv"></div>
   </div>
 </section>
 
 <section class="end" id="end">
   <div class="wrap">
-    <span class="tag rv"><i></i><span data-ar="نرد بنفس اليوم">We reply the same day</span></span>
-    <h2 class="sp" style="margin-top:24px" data-arh="يالا،<br><em>نبني موقعك.</em>">Yalla, let’s<br><em>build yours.</em></h2>
+    <h2 class="sp" data-arh="يالا،<br><em>نبني موقعك.</em>">Yalla, let’s<br><em>build yours.</em></h2>
     <p class="lead rv" data-ar="ابعتلنا اسم شغلك وحساب إنستغرام. منرجعلك بفكرة وسعر.">Send us your business name and Instagram. We come back with an idea and a price.</p>
     <div class="ctas rv"><a class="btn or mag" data-wa="end" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span data-ar="ابدأ على واتساب">Start on WhatsApp</span></a></div>
     <div class="contact rv">
@@ -480,11 +509,10 @@ html[lang=ar] .waf{font-family:"IBM Plex Sans Arabic"}
 <footer>
   <div class="wrap">
     <span data-ar="صُنع في لبنان · © ٢٠٢٦ يالا وبسايت">Made in Lebanon · © 2026 Yalla Website</span>
-    <nav><a href="#work" data-ar="أعمالنا">Work</a><a href="#story" data-ar="قصتنا">Our story</a><a href="#services" data-ar="خدماتنا">Services</a><a href="#faq" data-ar="أسئلة">FAQ</a><a data-ig="footer" target="_blank" rel="noopener">Instagram</a></nav>
+    <nav><a href="#work" data-ar="أعمالنا">Work</a><a href="#why" data-ar="ليش نحنا">Why us</a><a href="#story" data-ar="قصتنا">Our story</a><a href="#services" data-ar="خدماتنا">Services</a><a href="#faq" data-ar="أسئلة">FAQ</a><a data-ig="footer" target="_blank" rel="noopener">Instagram</a></nav>
   </div>
 </footer>
 
-<a class="waf" id="waf" data-wa="float" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span data-ar="ابدأ موقعك على واتساب">Start your website on WhatsApp</span></a>
 
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -517,6 +545,28 @@ const FAQ = [
   ['Can I change prices myself?', 'Yes. With an admin panel you change prices, photos and what’s sold out from your phone. Or message us and we do it.', 'فيني غيّر الأسعار بنفسي؟', 'إيه. مع لوحة التحكم بتغيّر الأسعار والصور واللي خلص من تلفونك. أو راسلنا ومنغيّرها نحنا.'],
   ['Will it be in Arabic and English?', 'Yes, every site we build has both, with one tap to switch.', 'رح يكون بالعربي والإنكليزي؟', 'إيه، كل موقع منبنيه فيه اللغتين، وكبسة وحدة للتبديل.']
 ];
+const BAD = [
+  ['Looks nice, then nothing happens', 'شكله حلو، بس ما في شي بيصير', 'No clear next step, so visitors leave.', 'ما في خطوة واضحة، فالزوار بيفلّوا.'],
+  ['Prices hidden behind “DM us”', 'الأسعار مخبّاية ورا «راسلنا»', 'Half the people never ask.', 'نص الناس ما بيسألوا أبداً.'],
+  ['Slow and awkward on phones', 'بطيء وصعب على التلفون', 'Most of your visitors are on mobile data.', 'أغلب زوارك على داتا التلفون.'],
+  ['No idea what works', 'ما بتعرف شو عم ينجح', 'You can’t improve what you can’t see.', 'ما فيك تحسّن شي ما عم تشوفه.']
+];
+const GOOD = [
+  ['Clear in 5 seconds', 'واضح بـ٥ ثواني', 'What you sell, where you are and why you, before anyone scrolls.', 'شو بتبيع، وين إنت وليش إنت، قبل ما حدا ينزل.'],
+  ['One big button to order', 'زر واحد واضح للطلب', 'Straight to your WhatsApp, with the message already written.', 'مباشرة على واتساب، والرسالة مكتوبة جاهزة.'],
+  ['Prices you can see', 'أسعار واضحة', 'People decide on their own, even at 2 AM.', 'الناس بتقرّر لحالها، حتى الساعة ٢ بالليل.'],
+  ['Built for phones first', 'مصمّم للتلفون أولاً', 'Fast on mobile data, easy to tap with one thumb.', 'سريع على الداتا، وسهل بإصبع واحد.'],
+  ['Real photos, real reviews', 'صور حقيقية وآراء حقيقية', 'No fake stock, no fake hype. Trust sells.', 'بلا صور جاهزة وبلا مبالغة. الثقة بتبيع.'],
+  ['We track and improve', 'منتابع ومنحسّن', 'We see which buttons get tapped and fix what doesn’t work.', 'منشوف أي زر عم ينكبس، ومنصلّح اللي ما عم يشتغل.']
+];
+const KPI = [
+  ['5<em>s</em>', '٥ ثواني', 'to understand what you sell', 'ليفهم الزائر شو بتبيع'],
+  ['1', '١', 'main button on every page', 'زر رئيسي بكل صفحة'],
+  ['0', '٠', 'fake reviews or fake numbers', 'آراء أو أرقام مزيّفة'],
+  ['7', '٧', 'days from message to live', 'أيام من الرسالة للإطلاق']
+];
+const XI = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10" stroke-opacity=".5"/><path d="M9 9l6 6M15 9l-6 6"/></svg>';
+const CI = '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11"/><path d="M7.5 12.3l3 3 6-6.3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const MQ = [['Websites', 'مواقع'], ['Online stores', 'متاجر أونلاين'], ['Reels', 'ريلز'], ['WhatsApp orders', 'طلبات واتساب'], ['Promo videos', 'فيديوهات إعلانية'], ['QR menus', 'منيو QR'], ['Bookings', 'حجوزات'], ['Arabic + English', 'عربي + إنكليزي']];
 const TOPIC = { web: ['a website', 'موقع'], store: ['an online store', 'متجر أونلاين'], video: ['video editing', 'مونتاج فيديو'], promo: ['a promo video', 'فيديو إعلاني'] };
 const waMsg = k => { const t = TOPIC[k] || TOPIC.web;
@@ -543,6 +593,9 @@ function render() {
   $('#steps').innerHTML = '<span class="sline"><i id="sline"></i></span>' + STEPS.map((s, k) => `<div class="st"><b>0${k + 1}</b><small>${s[i]}</small><h3>${s[2 + i]}</h3><p>${s[4 + i]}</p></div>`).join('');
   $('#fqs').innerHTML = FAQ.map((q, k) => `<div class="qa${k ? '' : ' on'}" style="--i:${k}"><button class="q" aria-expanded="${!k}" aria-controls="fa${k}">${q[i ? 2 : 0]}<i></i></button><div class="a" id="fa${k}" role="region"><div><p>${q[i ? 3 : 1]}</p></div></div></div>`).join('');
   $$('.q').forEach(b => b.onclick = () => { const it = b.parentElement, was = it.classList.contains('on'); $$('.qa').forEach(x => { x.classList.remove('on'); x.firstChild.setAttribute('aria-expanded', 'false'); }); if (!was) { it.classList.add('on'); b.setAttribute('aria-expanded', 'true'); track('faq_open', { q: b.textContent }); } });
+  $('#bad').innerHTML = BAD.map((x, k) => `<li style="--i:${k}">${XI}<div><b>${x[i]}</b><span>${x[2 + i]}</span></div></li>`).join('');
+  $('#good').innerHTML = GOOD.map((x, k) => `<li style="--i:${k}">${CI}<div><b>${x[i]}</b><span>${x[2 + i]}</span></div></li>`).join('');
+  $('#kpis').innerHTML = KPI.map((x, k) => `<div class="kpi rv" style="--dl:${k * .08}s"><b>${i ? x[1] : x[0]}</b><span>${x[2 + i]}</span></div>`).join('');
   const m = MQ.map(x => `<span>${x[i]}</span>`).join(''); $('#mq').innerHTML = m + m;
   if (!$('#slides').children.length) $('#slides').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => `<figure class="slide"><img src="assets/work/c${n}.webp" alt="Our story, slide ${n} of 7"></figure>`).join('');
   $$('.sp').forEach(split);
@@ -595,7 +648,6 @@ function tick() {
   if (!document.body.classList.contains('open')) { if (y > lastY + 4 && y > 500) nav.classList.add('hide'); else if (y < lastY - 4 || y < 500) nav.classList.remove('hide'); }
   lastY = y;
   nav.classList.toggle('scd', y > 30);
-  $('#waf').classList.toggle('on', y > vh * .9 && $('#end').getBoundingClientRect().top > vh * .6);
   /* story: vertical scroll moves the slides sideways */
   const st = $('#story'), sr = st.getBoundingClientRect(), dist = st.offsetHeight - vh, sp = cl(-sr.top / (dist || 1));
   const move = Math.max(0, trackW - innerWidth) * sp;
