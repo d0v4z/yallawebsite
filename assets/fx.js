@@ -59,6 +59,19 @@
   }
   requestAnimationFrame(frame);
 
+  /* 3b. swipe rows on phones: the card in the middle is fully visible, the ones at the sides fade and shrink */
+  function fadeRow(row) {
+    if (row.scrollWidth <= row.clientWidth + 2) { [...row.children].forEach(c => { c.style.opacity = ''; c.style.scale = ''; c.classList.remove('hfade'); }); return; }
+    const rr = row.getBoundingClientRect(), mid = rr.left + rr.width / 2;
+    [...row.children].forEach(c => { const r = c.getBoundingClientRect(), d = clamp(Math.abs(r.left + r.width / 2 - mid) / (rr.width * .7));
+      c.classList.add('hfade'); c.style.opacity = (1 - .75 * d).toFixed(3); c.style.scale = (1 - .08 * d).toFixed(4);
+      if (d < .5) c.classList.add('in'); });
+  }
+  const rows = Q('.trio');
+  rows.forEach(row => { let q = 0; row.addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; fadeRow(row); }); }, { passive: true }); });
+  addEventListener('resize', () => rows.forEach(fadeRow));
+  rows.forEach(fadeRow); setTimeout(() => rows.forEach(fadeRow), 300);
+
   /* 4. cursor ring that follows the mouse and grows over things you can click */
   if (matchMedia('(pointer:fine)').matches) {
     const dot = document.createElement('div'), ring = document.createElement('div');

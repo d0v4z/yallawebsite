@@ -366,3 +366,4 @@ html[dir=rtl] .vs .bad{transform:translateX(40px)}html[dir=rtl] .vs .good{transf
 [data-grow]{transition:none!important}
 [data-pard]{transition:opacity 1s var(--e)!important}
 .hero h1 .l,.hero .hrow{will-change:transform,opacity}
+.trio .card.hfade{transition:box-shadow .4s!important;transform:none!important}
