@@ -332,3 +332,37 @@ footer a:hover{color:var(--tx)}
 @media (hover:hover){.lg:hover{opacity:1}}
 @keyframes lmq{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media (max-width:600px){.lg{height:76px;padding:0 26px}.lg img{transform:scale(.72)}}
+
+/* ===== extra motion (fx.js) ===== */
+.fill .fw{transition:opacity .25s linear}
+[data-grow]{transform-origin:50% 100%;will-change:transform,opacity}
+.mq,.lmq{will-change:transform}
+.cdot,.cring{position:fixed;left:0;top:0;z-index:200;pointer-events:none;border-radius:50%}
+.cdot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--or)}
+.cring{width:34px;height:34px;margin:-17px 0 0 -17px;box-shadow:inset 0 0 0 1.5px rgba(243,241,238,.35);transition:width .35s var(--e),height .35s var(--e),margin .35s var(--e),background .35s,box-shadow .35s}
+.cring.hot{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(255,90,31,.12);box-shadow:inset 0 0 0 1.5px rgba(255,90,31,.7)}
+.cring.vid{width:76px;height:76px;margin:-38px 0 0 -38px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);backdrop-filter:blur(2px)}
+.cring.down{width:26px;height:26px;margin:-13px 0 0 -13px}
+.open .cring,.open .cdot{opacity:0}
+/* video cards open like a curtain */
+.card .vw{clip-path:inset(100% 0 0 0 round 20px);transition:clip-path 1.3s var(--e) .1s}
+.card.in .vw{clip-path:inset(0 0 0 0 round 20px)}
+.card .vw video{transform:scale(1.18);transition:transform 1.6s var(--e) .1s}
+.card.in .vw video{transform:scale(1)}
+@media (hover:hover){.card.in:hover .vw video{transform:scale(1.04)}}
+/* why-us numbers pop in */
+.kpi b{opacity:0;transform:translateY(30%) scale(.7);filter:blur(8px);transition:opacity .8s var(--e),transform 1s var(--e),filter .8s;transition-delay:calc(var(--dl,0s) + .15s);transform-origin:0 100%}
+html[dir=rtl] .kpi b{transform-origin:100% 100%}
+.kpi.in b{opacity:1;transform:none;filter:none}
+/* the two comparison columns slide in from opposite sides */
+.vs .bad{transform:translateX(-40px);opacity:0;transition:transform 1.1s var(--e),opacity 1s var(--e)}
+.vs .good{transform:translateX(40px);opacity:0;transition:transform 1.1s var(--e) .12s,opacity 1s var(--e) .12s}
+html[dir=rtl] .vs .bad{transform:translateX(40px)}html[dir=rtl] .vs .good{transform:translateX(-40px)}
+.vs.in .bad,.vs.in .good{transform:none;opacity:1}
+/* service card icons spin in */
+.sc .ic svg{transition:transform 1s var(--e)}
+@media (hover:hover){.sc:hover .ic svg{transform:rotate(-12deg) scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.card .vw{clip-path:none}.card .vw video,.kpi b,.vs .bad,.vs .good{transform:none;opacity:1;filter:none}.cdot,.cring{display:none}}
+[data-grow]{transition:none!important}
+[data-pard]{transition:opacity 1s var(--e)!important}
+.hero h1 .l,.hero .hrow{will-change:transform,opacity}

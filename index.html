@@ -88,7 +88,7 @@ try { if (localStorage.getItem('yw-lang') === 'ar') { document.documentElement.l
   <div class="wrap">
     <div class="sh"><div><h2 class="sp" data-arh="شغل حقيقي.<br><span class='mu'>لأعمال حقيقية.</span>">Real work.<br><span class="mu">For real businesses.</span></h2></div><p class="lead rv" data-ar="بلا قوالب وبلا صور جاهزة. كل شي هون صمّمناه أو بنيناه أو عملنا له مونتاج بإيدنا.">No templates, no stock mockups. Everything here we designed, built or edited ourselves.</p></div>
 
-    <article class="feat rv">
+    <article class="feat rv" data-grow>
       <div>
         <span class="kind" data-ar="موقع · متجر أونلاين">Website · Online store</span>
         <h3>Sottile Tigra</h3>
@@ -103,7 +103,7 @@ try { if (localStorage.getItem('yw-lang') === 'ar') { document.documentElement.l
 
     <div class="trio">
       <article class="card rv"><div class="vw"><video data-src="assets/work/darresni.mp4" poster="assets/work/darresni.jpg" muted loop playsinline preload="none"></video></div><div class="tx"><span class="kind" data-ar="منتج · فيديوهات إطلاق">Product · Launch videos</span><h3>Darresni AI</h3><p data-ar="تطبيق دراسة بالذكاء الاصطناعي لطلاب لبنان، من تصميمنا: المنتج، الهوية وفيديوهات الإطلاق.">Our own AI study app for students in Lebanon: the product, the brand and the launch videos.</p></div></article>
-      <article class="card rv" style="--dl:.1s"><div class="vw"><video data-src="assets/work/edit.mp4" poster="assets/work/edit.jpg" muted loop playsinline preload="none"></video></div><div class="tx"><span class="kind" data-ar="مونتاج ريلز · HM Forex">Reel editing · HM Forex</span><h3 data-ar="نفس الكليب. مونتاج مختلف.">Same clip. Different edit.</h3><p data-ar="ترجمة على الشاشة، موشن غرافيكس وصوت، لحتى يكمّل الناس الفيديو للآخر.">Captions, motion graphics and sound design that keep people watching to the end.</p></div></article>
+      <article class="card rv" style="--dl:.1s" data-pard="-70"><div class="vw"><video data-src="assets/work/edit.mp4" poster="assets/work/edit.jpg" muted loop playsinline preload="none"></video></div><div class="tx"><span class="kind" data-ar="مونتاج ريلز · HM Forex">Reel editing · HM Forex</span><h3 data-ar="نفس الكليب. مونتاج مختلف.">Same clip. Different edit.</h3><p data-ar="ترجمة على الشاشة، موشن غرافيكس وصوت، لحتى يكمّل الناس الفيديو للآخر.">Captions, motion graphics and sound design that keep people watching to the end.</p></div></article>
       <article class="card rv" style="--dl:.2s"><div class="vw"><video data-src="assets/work/promo.mp4" poster="assets/work/promo.jpg" muted loop playsinline preload="none"></video></div><div class="tx"><span class="kind" data-ar="فيديو إعلاني">Motion promo</span><h3 data-ar="إعلان يالا وبسايت">Yalla Website ad</h3><p data-ar="إعلاننا نحنا: القصة، الموشن والصوت، كلّه معمول عنا.">Our own launch ad: the story, motion design and sound, all made in-house.</p></div></article>
     </div>
   </div>
@@ -159,7 +159,7 @@ try { if (localStorage.getItem('yw-lang') === 'ar') { document.documentElement.l
 
 <section class="sec" style="padding-top:0">
   <div class="wrap">
-    <div class="offer rv" id="offer">
+    <div class="offer rv" id="offer" data-grow>
       <div class="big">$<span id="cnt">200</span></div>
       <div><h2 data-arh="انشر موقعك.<br>خود ٢٠٠$ خصم.">Post your site.<br>Take $200 off.</h2>
         <p data-ar="لما يجهز موقعك، انشره على إنستغرام واذكر ‎@yallawebsite، والخصم إلك.">When your site is live, share it on Instagram and mention @yallawebsite. The $200 comes off your price.</p>
@@ -377,5 +377,6 @@ if (!RM && matchMedia('(pointer:fine)').matches) {
 }
 setLang(AR());
 </script>
+<script src="assets/fx.js"></script>
 </body>
 </html>
