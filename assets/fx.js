@@ -22,6 +22,10 @@
   if (typeof window.render === 'function') { const r0 = window.render; window.render = function () { r0.apply(this, arguments); fxSplit(); }; }
   fxSplit();
 
+  /* pointer position (-1..1) for gentle 3D tilt on desktop */
+  let pmx = 0, pmxT = 0;
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') pmxT = e.clientX / innerWidth * 2 - 1; }, { passive: true });
+
   /* 2. scroll speed bends the marquees a little */
   let lastY = scrollY, lastT = performance.now(), vel = 0, skew = 0;
 
@@ -29,6 +33,7 @@
   function frame() {
     const vh = innerHeight, y = scrollY, t = performance.now();
     vel = (y - lastY) / Math.max(1, t - lastT); lastY = y; lastT = t;
+    pmx += (pmxT - pmx) * .06;
     skew += (clamp(vel * -4, -8, 8) - skew) * .12;
     Q('.mq, .lmq').forEach(m => { m.style.transform = `skewX(${skew.toFixed(2)}deg)`; });
 
@@ -62,8 +67,11 @@
         const p = clamp(-r.top / (z.offsetHeight - vh)), g = document.getElementById('zgrid'), c = g.querySelector('.zc');
         const tw = c.offsetWidth, th = c.offsetHeight, S = Math.max(innerWidth / tw, vh / th) * 1.04;
         const k = clamp((p - .06) / .74), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-        g.style.transform = `translate(-50%,-50%) scale(${(1 + (S - 1) * e).toFixed(4)})`;
-        g.querySelectorAll('.zt:not(.zc)').forEach(t => { t.style.opacity = (1 - e * .9).toFixed(3); });
+        const mob = innerWidth < 760, tilt = 1 - e, rx = tilt * (mob ? 22 : 30), rz = tilt * -9, ry = tilt * pmx * 8;
+        g.style.transform = `translate(-50%,-50%) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${(1 + (S - 1) * e).toFixed(4)})`;
+        const drift = tilt * (p * 2.2 - .4) * (mob ? 70 : 140), dirs = [1, -1, 0, -1, 1];
+        g.querySelectorAll('.zt').forEach((t, i) => { const col = i % 5; if (!t.classList.contains('zc')) t.style.opacity = (1 - e * .9).toFixed(3); t.style.translate = col === 2 ? '' : `0 ${(dirs[col] * drift).toFixed(1)}px`; });
+        const lab = document.getElementById('zlab'); if (lab) { const lq = clamp(1 - p / .18); lab.style.opacity = lq.toFixed(3); lab.style.transform = `translateY(${((1 - lq) * -30).toFixed(1)}px)`; }
         const cp = document.getElementById('zcopy'), q = clamp((p - .72) / .16);
         cp.style.opacity = q.toFixed(3); cp.firstElementChild.style.transform = `translateY(${((1 - q) * 40).toFixed(1)}px)`;
       } }

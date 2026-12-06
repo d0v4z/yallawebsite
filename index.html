@@ -85,7 +85,9 @@ try { if (localStorage.getItem('yw-lang') === 'ar') { document.documentElement.l
 <div class="mq" aria-hidden="true"><div id="mq"></div></div>
 <section class="zoom" id="zoom" aria-label="Our work, up close">
   <div class="zpin">
-    <div class="zgrid" id="zgrid"></div>
+    <div class="zstage"><div class="zgrid" id="zgrid"></div></div>
+    <div class="zvig" aria-hidden="true"></div>
+    <div class="zlab" id="zlab"><b dir="ltr">23</b><span data-ar="موقع بنيناه">websites we built</span></div>
     <div class="zcopy" id="zcopy"><div class="wrap"><h2 data-arh="كل تفصيل<br><em>معمول ليبيع.</em>">Every pixel,<br><em>built to sell.</em></h2><p data-ar="مواقع صمّمناها وبنيناها لأعمال بلبنان، من مطاعم لبراندات ومحلات.">Websites we designed and built for businesses in Lebanon, from burger spots to brands and stores.</p></div></div>
   </div>
 </section>
@@ -300,7 +302,7 @@ function render() {
   $('#extra').innerHTML = EXTRA.map(x => `<span>${x[i]}</span>`).join('');
   $('#steps').innerHTML = STEPS.map((s, k) => `<li class="st${k ? '' : ' on cur'}"><b>0${k + 1}</b><div><small>${s[i]}</small><h3>${s[2 + i]}</h3><p>${s[4 + i]}</p></div></li>`).join('');
   const WALL = ['w1','w2','w3','w4','w5','w6','w7','w9','w10','w11','w12','w13','w14','w15'];
-  if (!$('#zgrid').children.length) $('#zgrid').innerHTML = Array.from({ length: 25 }, (_, k) => k === 12 ? '<figure class="zt zc"><img src="assets/wall/center.webp" alt="Sottile Tigra, Fall–Winter 26"></figure>' : `<figure class="zt${k < 5 || k > 19 ? ' zx' : ''}"><img src="assets/wall/${'s' + String(k < 5 ? 15 + k : k >= 20 ? k : (k < 12 ? k - 4 : k - 5)).padStart(2, '0')}.webp" alt="" loading="lazy"></figure>`).join('');
+  if (!$('#zgrid').children.length) $('#zgrid').innerHTML = Array.from({ length: 25 }, (_, k) => k === 12 ? '<figure class="zt zc"><img src="assets/wall/center.webp" alt="Maher Adlouni Jewelry website, made by Yalla Website"></figure>' : `<figure class="zt${k < 5 || k > 19 ? ' zx' : ''}"><img src="assets/wall/${'s' + String(k < 5 ? 15 + k : k >= 20 ? k : (k < 12 ? k - 4 : k - 5)).padStart(2, '0')}.webp" alt="" loading="lazy"></figure>`).join('');
   $('#fqs').innerHTML = FAQ.map((q, k) => `<div class="qa${k ? '' : ' on'}" style="--i:${k}"><button class="q" aria-expanded="${!k}" aria-controls="fa${k}">${q[i ? 2 : 0]}<i></i></button><div class="a" id="fa${k}" role="region"><div><p>${q[i ? 3 : 1]}</p></div></div></div>`).join('');
   $$('.q').forEach(b => b.onclick = () => { const it = b.parentElement, was = it.classList.contains('on'); $$('.qa').forEach(x => { x.classList.remove('on'); x.firstChild.setAttribute('aria-expanded', 'false'); }); if (!was) { it.classList.add('on'); b.setAttribute('aria-expanded', 'true'); track('faq_open', { q: b.textContent }); } });
   $('#bad').innerHTML = BAD.map((x, k) => `<li style="--i:${k}">${XI}<div><b>${x[i]}</b><span>${x[2 + i]}</span></div></li>`).join('');

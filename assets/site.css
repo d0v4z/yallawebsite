@@ -376,7 +376,7 @@ html[dir=rtl] .vs .bad{transform:translateX(40px)}html[dir=rtl] .vs .good{transf
 .zt img{width:100%;height:100%;object-fit:cover;display:block}
 .zt.zx{display:none}
 .zt:not(.zc){will-change:opacity}
-.zcopy{position:absolute;inset:0;display:flex;align-items:flex-end;padding-bottom:clamp(50px,9vh,110px);background:linear-gradient(180deg,rgba(10,10,11,0) 35%,rgba(10,10,11,.85));opacity:0;pointer-events:none}
+.zcopy{position:absolute;inset:0;display:flex;align-items:flex-end;padding-bottom:clamp(50px,9vh,110px);background:linear-gradient(180deg,rgba(10,10,11,.3),rgba(10,10,11,.55) 45%,rgba(10,10,11,.92));opacity:0;pointer-events:none}
 .zcopy h2{font-size:clamp(46px,7vw,112px)}
 .zcopy p{color:var(--mu);font-size:clamp(16px,1.4vw,19px);margin-top:16px;max-width:40ch}
 @media (max-width:760px){.zgrid{--t:31vw;--g:8px}.zt{border-radius:12px}.zt.zx{display:block}.zoom{height:240vh}}
@@ -449,3 +449,17 @@ html[dir=rtl] .wb.me{align-self:flex-start;border-radius:12px 12px 12px 3px}html
 .mfoot{padding-bottom:max(24px,4vh)}
 @media (max-width:900px){.pvis .pchat{width:auto!important;height:100%}}
 @media (prefers-reduced-motion:reduce){.wb{display:block;opacity:1;transform:none}.pl[data-i="0"]{display:grid;position:relative;opacity:1;transform:none;height:60vh}}
+
+/* immersive wall */
+.zstage{position:absolute;inset:0;perspective:1400px;perspective-origin:50% 45%}
+.zgrid{transform-style:preserve-3d}
+.zt{box-shadow:inset 0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.9)}
+.zc{box-shadow:0 0 0 1px rgba(255,200,120,.35),0 40px 120px -20px rgba(255,170,80,.45)}
+.zvig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 60% at 50% 50%,transparent 40%,rgba(10,10,11,.75) 100%),linear-gradient(180deg,rgba(10,10,11,.9),transparent 18%,transparent 82%,rgba(10,10,11,.9))}
+.zpin:after{content:"";position:absolute;inset:-50%;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+.zlab{position:absolute;inset-inline-start:var(--pad);bottom:clamp(30px,7vh,70px);display:flex;align-items:baseline;gap:12px;pointer-events:none}
+.zlab b{font:600 clamp(56px,8vw,120px)/.8 var(--d);letter-spacing:-.06em;background:linear-gradient(180deg,#fff,rgba(255,255,255,.35));-webkit-background-clip:text;background-clip:text;color:transparent}
+.zlab span{font-size:clamp(15px,1.3vw,19px);color:var(--mu);max-width:9ch;line-height:1.2}
+html[lang=ar] .zlab span{max-width:none}
+@media (prefers-reduced-motion:reduce){.zpin:after{animation:none}.zvig,.zlab{display:none}}
