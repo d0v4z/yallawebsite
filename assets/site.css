@@ -415,7 +415,11 @@ html[dir=rtl] .vs .bad{transform:translateX(40px)}html[dir=rtl] .vs .good{transf
 .wb.me{align-self:flex-end;background:#005c4b;border-radius:12px 12px 3px 12px}
 .wb.them{align-self:flex-start;background:#202c33;border-radius:12px 12px 12px 3px}
 html[dir=rtl] .wb.me{align-self:flex-start;border-radius:12px 12px 12px 3px}html[dir=rtl] .wb.them{align-self:flex-end;border-radius:12px 12px 3px 12px}
-.pl.on .wb.me{opacity:1;transform:none;transition-delay:.25s}.pl.on .wb.them{opacity:1;transform:none;transition-delay:1s}
+.wb{display:none}.wb.show{display:block;animation:wbin .6s var(--e) both}.wb.show.them{animation-delay:.5s}
+@keyframes wbin{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+.wtop small{margin-inline-start:auto;font-size:11px;color:#8fa1ab}
+.wbody{overflow:hidden}
+.pvis .pchat{width:min(320px,70%)!important}
 .pchip{position:absolute;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 15px;border-radius:99px;background:rgba(18,18,20,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px var(--line2),0 14px 40px -16px rgba(0,0,0,.9);font-size:13.5px;font-weight:500;white-space:nowrap;opacity:0;transform:scale(.85);transition:opacity .5s,transform .7s var(--e)}
 .pl.on .pchip{opacity:1;transform:none;transition-delay:.45s}.pl.on .pchip.c2,.pl.on .pchip.c4,.pl.on .pchip.c6{transition-delay:.7s}
 .pchip i.ok{width:16px;height:16px;border-radius:50%;background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3 3 7-7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
@@ -443,3 +447,5 @@ html[dir=rtl] .wb.me{align-self:flex-start;border-radius:12px 12px 12px 3px}html
 .mlinks{padding:clamp(84px,13vh,120px) 0 18px}
 .mlinks a{font-size:clamp(30px,min(6.2vw,7.4vh),80px);padding:max(3px,.7vh) 0}
 .mfoot{padding-bottom:max(24px,4vh)}
+@media (max-width:900px){.pvis .pchat{width:auto!important;height:100%}}
+@media (prefers-reduced-motion:reduce){.wb{display:block;opacity:1;transform:none}.pl[data-i="0"]{display:grid;position:relative;opacity:1;transform:none;height:60vh}}

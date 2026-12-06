@@ -74,7 +74,7 @@
         const p = clamp(-r.top / (pr.offsetHeight - vh)), act = Math.min(3, Math.floor(p * 4.0001));
         const pb = document.getElementById('pbar'); if (pb) pb.style.transform = `scaleY(${p.toFixed(4)})`;
         document.querySelectorAll('#steps .st').forEach((s, i) => { s.classList.toggle('on', i <= act); s.classList.toggle('cur', i === act); });
-        document.querySelectorAll('.pvis .pl').forEach(l => l.classList.toggle('on', +l.dataset.i === act));
+        document.querySelectorAll('#wbody .wb').forEach(m => m.classList.toggle('show', +m.dataset.s <= act));
       } }
 
     requestAnimationFrame(frame);
