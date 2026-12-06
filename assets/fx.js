@@ -55,6 +55,28 @@
     if (innerWidth > 900) Q('[data-pard]').forEach(el => { const r = el.parentElement.getBoundingClientRect(), k = clamp((vh - r.top) / (vh + r.height)); el.style.transform = `translateY(${((k - .5) * +el.dataset.pard).toFixed(1)}px)`; });
     else Q('[data-pard]').forEach(el => { el.style.transform = ''; });
 
+    /* zoom wall */
+    const z = document.getElementById('zoom');
+    if (z) { const r = z.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh) {
+        const p = clamp(-r.top / (z.offsetHeight - vh)), g = document.getElementById('zgrid'), c = g.querySelector('.zc');
+        const tw = c.offsetWidth, th = c.offsetHeight, S = Math.max(innerWidth / tw, vh / th) * 1.04;
+        const k = clamp((p - .06) / .74), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        g.style.transform = `translate(-50%,-50%) scale(${(1 + (S - 1) * e).toFixed(4)})`;
+        g.querySelectorAll('.zt:not(.zc)').forEach(t => { t.style.opacity = (1 - e * .9).toFixed(3); });
+        const cp = document.getElementById('zcopy'), q = clamp((p - .72) / .16);
+        cp.style.opacity = q.toFixed(3); cp.firstElementChild.style.transform = `translateY(${((1 - q) * 40).toFixed(1)}px)`;
+      } }
+    /* process: 4 steps play while the section is locked */
+    const pr = document.getElementById('process');
+    if (pr && pr.classList.contains('proc')) { const r = pr.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh) {
+        const p = clamp(-r.top / (pr.offsetHeight - vh)), act = Math.min(3, Math.floor(p * 4.0001));
+        const pb = document.getElementById('pbar'); if (pb) pb.style.transform = `scaleY(${p.toFixed(4)})`;
+        document.querySelectorAll('#steps .st').forEach((s, i) => { s.classList.toggle('on', i <= act); s.classList.toggle('cur', i === act); });
+        document.querySelectorAll('.pvis .pl').forEach(l => l.classList.toggle('on', +l.dataset.i === act));
+      } }
+
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

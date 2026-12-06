@@ -83,6 +83,12 @@ try { if (localStorage.getItem('yw-lang') === 'ar') { document.documentElement.l
 </section>
 
 <div class="mq" aria-hidden="true"><div id="mq"></div></div>
+<section class="zoom" id="zoom" aria-label="Our work, up close">
+  <div class="zpin">
+    <div class="zgrid" id="zgrid"></div>
+    <div class="zcopy" id="zcopy"><div class="wrap"><h2 data-arh="كل تفصيل<br><em>معمول ليبيع.</em>">Every pixel,<br><em>built to sell.</em></h2><p data-ar="براندات حقيقية، صور حقيقية، شغل معمول بلبنان.">Real brands, real photos, real work made in Lebanon.</p></div></div>
+  </div>
+</section>
 
 <section class="sec" id="work">
   <div class="wrap">
@@ -150,10 +156,21 @@ try { if (localStorage.getItem('yw-lang') === 'ar') { document.documentElement.l
   </div>
 </section>
 
-<section class="sec" id="process" style="padding-top:0">
-  <div class="wrap">
-    <div class="sh"><div><h2 class="sp" data-arh="رسالة وحدة.<br><span class='mu'>وجاهز بـ٧ أيام.</span>">One message.<br><span class="mu">Live in 7 days.</span></h2></div><p class="lead rv" data-ar="إنت بتدير شغلك، ونحنا منهتم بالباقي: التصميم، الدومين، الاستضافة والتحديثات.">You run the business. We handle the rest: design, domain, hosting and updates.</p></div>
-    <div class="steps" id="steps"></div>
+<section class="proc" id="process">
+  <div class="ppin">
+    <div class="wrap pgrid">
+      <div class="ptext">
+        <h2 class="sp" data-arh="رسالة وحدة.<br><span class='mu'>وجاهز بـ٧ أيام.</span>">One message.<br><span class="mu">Live in 7 days.</span></h2>
+        <p class="lead rv" data-ar="إنت بتدير شغلك، ونحنا منهتم بالباقي: التصميم، الدومين، الاستضافة والتحديثات.">You run the business. We handle the rest: design, domain, hosting and updates.</p>
+        <div class="plist"><span class="pbar"><i id="pbar"></i></span><ol id="steps"></ol></div>
+      </div>
+      <div class="pvis" aria-hidden="true">
+        <div class="pl on" data-i="0"><div class="phone pchat"><div class="wtop"><img src="assets/img/mark.svg" alt=""><b>Yalla Website</b></div><div class="wbody"><div class="wb me" data-arh="مرحبا يالا وبسايت! بدي موقع لشغلي.<br>اسم الشغل: …<br>حساب إنستغرام: @…">Hi Yalla Website! I want a website for my business.<br>Business name: …<br>Instagram: @…</div><div class="wb them" data-ar="يالا! ابعتلنا اللوغو وكم صورة 📸">Yalla! Send us your logo and a few photos 📸</div></div></div></div>
+        <div class="pl" data-i="1"><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>Sottile Tigra</span></div><img src="assets/work/sottile-desktop.jpg" alt=""></div><span class="pchip c1" data-ar="من الصفر">From scratch</span><span class="pchip c2" data-ar="للتلفون أولاً">Phone first</span></div>
+        <div class="pl" data-i="2"><div class="phone"><img src="assets/work/techlab-phone.jpg" alt=""></div><span class="pchip c3"><i class="ok"></i><span data-ar="كبّر الصورة">Bigger photo</span></span><span class="pchip c4"><i class="ok"></i><span data-ar="غيّر السعر">Update the price</span></span></div>
+        <div class="pl" data-i="3"><div class="phone"><img src="assets/work/karim-phone.jpg" alt=""></div><span class="pchip c5"><i class="live"></i><span data-ar="الموقع شغّال">Live</span></span><span class="pchip c6" data-ar="على غوغل">On Google</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -277,7 +294,9 @@ function render() {
   const i = AR() ? 1 : 0;
   $('#sv').innerHTML = SV.map((s, k) => `<article class="sc" style="--i:${k}"><div class="sct"><div style="display:flex;justify-content:space-between;align-items:center"><div class="ic">${ICO[s[0]]}</div><span class="n" dir="ltr">0${k + 1} / 04</span></div><h3>${s[1 + i]}</h3><p>${s[3 + i]}</p><div><a class="btn gh" style="height:46px;font-size:14px;padding:0 18px" data-wa="${s[5]}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>${L('Ask about this', 'اسأل عن هيدا')}</span></a></div></div><div class="media"><img src="assets/work/${s[6]}" alt="" loading="lazy"></div><span class="dim"></span></article>`).join('');
   $('#extra').innerHTML = EXTRA.map(x => `<span>${x[i]}</span>`).join('');
-  $('#steps').innerHTML = '<span class="sline"><i id="sline"></i></span>' + STEPS.map((s, k) => `<div class="st"><b>0${k + 1}</b><small>${s[i]}</small><h3>${s[2 + i]}</h3><p>${s[4 + i]}</p></div>`).join('');
+  $('#steps').innerHTML = STEPS.map((s, k) => `<li class="st${k ? '' : ' on cur'}"><b>0${k + 1}</b><div><small>${s[i]}</small><h3>${s[2 + i]}</h3><p>${s[4 + i]}</p></div></li>`).join('');
+  const WALL = ['w1','w2','w3','w4','w5','w6','w7','w9','w10','w11','w12','w13','w14','w15'];
+  if (!$('#zgrid').children.length) $('#zgrid').innerHTML = Array.from({ length: 25 }, (_, k) => k === 12 ? '<figure class="zt zc"><img src="assets/wall/center.webp" alt="Sottile Tigra, Fall–Winter 26"></figure>' : `<figure class="zt${k < 5 || k > 19 ? ' zx' : ''}"><img src="assets/wall/${WALL[k >= 5 && k <= 19 ? (k < 12 ? k - 5 : k - 6) : (k < 5 ? (k * 3 + 7) % 14 : ((k - 20) * 3 + 2) % 14)]}.webp" alt="" loading="lazy"></figure>`).join('');
   $('#fqs').innerHTML = FAQ.map((q, k) => `<div class="qa${k ? '' : ' on'}" style="--i:${k}"><button class="q" aria-expanded="${!k}" aria-controls="fa${k}">${q[i ? 2 : 0]}<i></i></button><div class="a" id="fa${k}" role="region"><div><p>${q[i ? 3 : 1]}</p></div></div></div>`).join('');
   $$('.q').forEach(b => b.onclick = () => { const it = b.parentElement, was = it.classList.contains('on'); $$('.qa').forEach(x => { x.classList.remove('on'); x.firstChild.setAttribute('aria-expanded', 'false'); }); if (!was) { it.classList.add('on'); b.setAttribute('aria-expanded', 'true'); track('faq_open', { q: b.textContent }); } });
   $('#bad').innerHTML = BAD.map((x, k) => `<li style="--i:${k}">${XI}<div><b>${x[i]}</b><span>${x[2 + i]}</span></div></li>`).join('');
@@ -354,10 +373,6 @@ function tick() {
   cards.forEach((c, k) => { const nx = cards[k + 1]; let q = 0;
     if (nx) { const a = nx.getBoundingClientRect().top, top = parseFloat(getComputedStyle(nx).top); q = cl((vh - a) / (vh - top)); }
     c.style.transform = `scale(${1 - q * .06})`; c.querySelector('.dim').style.opacity = q * .45; });
-  /* process line */
-  const sl = $('#steps').getBoundingClientRect(), lp = cl((vh * .85 - sl.top) / (vh * .5));
-  const sli = $('#sline'); if (sli) sli.style.transform = `scaleX(${lp})`;
-  $$('.st').forEach((s, k) => s.classList.toggle('on', innerWidth <= 960 ? s.getBoundingClientRect().top < vh * .8 : lp >= k / 4 + .02));
   /* big wordmark rises letter by letter */
   const wr = $('#word').getBoundingClientRect(), wp = cl((vh - wr.top) / (wr.height + vh * .3));
   $$('#word span').forEach((s, k) => { const q = cl(wp * 2.4 - k * .14); s.style.transform = `translateY(${(1 - q) * 70}%)`; });
