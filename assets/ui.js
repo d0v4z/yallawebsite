@@ -38,7 +38,7 @@
   window.L = t;
   window.AR = () => lang === 'ar';
   const loadDict = l => new Promise(r => { if (l === 'en' || l === 'ar' || window.YWI18N[l]) return r();
-    const s = document.createElement('script'); s.src = B + 'assets/i18n/' + l + '.js?v=3'; s.onload = s.onerror = () => r(); document.head.appendChild(s); });
+    const s = document.createElement('script'); s.src = B + 'assets/i18n/' + l + '.js?v=4'; s.onload = s.onerror = () => r(); document.head.appendChild(s); });
 
   function applyStatic() {
     H.lang = lang; H.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -215,7 +215,9 @@
 
   window.YUI = {
     t, track, waLink, waMsg, sendLead, setLang, links, after, FLAG, LANGS, lang: () => lang,
-    start(render) { pageRender = render || (() => {}); setLang(lang); }
+    start(render) { pageRender = render || (() => {});
+      $$('[data-ar]').forEach(e => { if (e.dataset.en == null) e.dataset.en = e.textContent; }); $$('[data-arh]').forEach(e => { if (e.dataset.enh == null) e.dataset.enh = e.innerHTML.trim(); });
+      setLang(lang); }
   };
   chrome(); loader(); setTheme(theme()); wire();
   (function (c) { if (!c) return; (function (w, d, tg, i) { w.clarity = w.clarity || function () { (w.clarity.q = w.clarity.q || []).push(arguments); }; const s = d.createElement(tg); s.async = 1; s.src = 'https://www.clarity.ms/tag/' + i; const y = d.getElementsByTagName(tg)[0]; y.parentNode.insertBefore(s, y); })(window, document, 'script', c); })(Y.clarity);

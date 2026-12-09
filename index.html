@@ -19,7 +19,7 @@
 <link rel="preload" href="assets/fonts/disp-sb.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/in-r.woff" as="font" type="font/woff" crossorigin>
 <script>(function(h){try{var l=localStorage.getItem('yw-lang');if(l){h.lang=l;h.dir=l==='ar'?'rtl':'ltr'}var t=localStorage.getItem('yw-theme');if(t)h.dataset.theme=t;if(!sessionStorage.getItem('yw-ld'))h.classList.add('ld')}catch(e){h.classList.add('ld')}})(document.documentElement)</script>
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 </head>
 <body>
 <div id="ui-top"></div>
@@ -30,7 +30,7 @@
   <div class="wrap">
     <div class="htop">
       <div>
-        <span class="tag fi" style="--dl:.1s"><i></i><span data-ar="استوديو مواقع وفيديو · لبنان">Web & video studio · Lebanon</span></span>
+        
         <h1 data-arh="<span class='l'><span>مواقع <em>بتبيع.</em></span></span><span class='l'><span class='mu'>وفيديوهات بتوقّف السكرول.</span></span>"><span class="l"><span>Websites that <em>sell.</em></span></span><span class="l"><span class="mu">Videos that stop the scroll.</span></span></h1>
         <p class="lead fi" style="--dl:.35s" data-ar="نصمّم ونبني موقعك أو متجرك، ونعمل الفيديوهات اللي بتجيب الناس عليه. الطلبات توصل على واتساب، عربي وإنكليزي، وجاهز بأقل من ٧ أيام.">We design and build your website or store, and make the videos that bring people to it. Orders land on your WhatsApp, Arabic + English, live in under 7 days.</p>
         <div class="ctas fi" style="--dl:.5s"><a class="btn or mag" href="booking/index.html" data-go="hero"><span data-ar="ابدأ مشروعك">Get started</span><svg class="ar flip" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn gh mag" data-wa="hero" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg><span data-ar="راسلنا على واتساب">WhatsApp us</span></a></div>
@@ -189,9 +189,9 @@
 <div id="ui-foot"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3a7.5 7.5 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4.3-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.2z"/></symbol></svg>
-<script src="assets/ui.js?v=3"></script>
-<script src="assets/data.js?v=3"></script>
-<script src="assets/contact.js?v=3"></script>
+<script src="assets/ui.js?v=4"></script>
+<script src="assets/data.js?v=4"></script>
+<script src="assets/contact.js?v=4"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -259,7 +259,7 @@ function render() {
   $('#sv').innerHTML = SV.map((s, k) => `<article class="sc" style="--i:${k}"><div class="sct"><div style="display:flex;justify-content:space-between;align-items:center"><div class="ic">${ICO[s[0]]}</div><span class="n" dir="ltr">0${k + 1} / 0${SV.length}</span></div><h3>${L(s[1], s[2])}</h3><p>${L(s[3], s[4])}</p><ul>${s[7].map(x => `<li>${L2(x)}</li>`).join('')}</ul><div><a class="btn gh" data-wa="${s[5]}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg><span>${L('Ask about this', 'اسأل عن هيدا')}</span></a></div></div><div class="media">${s[6] ? `<img src="assets/work/${s[6]}" alt="" loading="lazy">` : SHOPIFY()}</div><span class="dim"></span></article>`).join('');
   $('#extra').innerHTML = EXTRA.map(x => `<span>${L2(x)}</span>`).join('');
   $('#steps').innerHTML = STEPS.map((s, k) => `<li class="st${k ? '' : ' on cur'}"><b>0${k + 1}</b><div><small>${L(s[0], s[1])}</small><h3>${L(s[2], s[3])}</h3><p>${L(s[4], s[5])}</p></div></li>`).join('');
-  if (!$('#wgrid').children.length) $('#wgrid').innerHTML = WALL.map(col => { const f = col.map(n => n === 'c' ? '<figure class="zc"><img src="assets/wall/center.webp" alt="Maher Adlouni Jewelry website, made by Yalla Website" loading="lazy"></figure>' : `<figure><img src="assets/wall/s${String(n).padStart(2, '0')}.webp" alt="" loading="lazy"></figure>`).join(''); return `<div class="wcol">${f + f}</div>`; }).join('');
+  if (!$('#wgrid').children.length) $('#wgrid').innerHTML = WALL.map(col => { const f = col.map(n => n === 'c' ? '<figure class="zc"><img src="assets/wall/center.webp" alt="Maher Adlouni Jewelry website, made by Yalla Website"></figure>' : `<figure><img src="assets/wall/s${String(n).padStart(2, '0')}.webp" alt=""></figure>`).join(''); return `<div class="wcol">${f + f + f}</div>`; }).join('');
   $('#fqs').innerHTML = FAQ.map((q, k) => `<div class="qa${k ? '' : ' on'}" style="--i:${k}"><button class="q" aria-expanded="${!k}" aria-controls="fa${k}">${L(q[0], q[2])}<i></i></button><div class="a" id="fa${k}" role="region"><div><p>${L(q[1], q[3])}</p></div></div></div>`).join('');
   $$('.q').forEach(b => b.onclick = () => { const it = b.parentElement, was = it.classList.contains('on'); $$('.qa').forEach(x => { x.classList.remove('on'); x.firstChild.setAttribute('aria-expanded', 'false'); }); if (!was) { it.classList.add('on'); b.setAttribute('aria-expanded', 'true'); YUI.track('faq_open', { q: b.textContent }); } });
   $('#bad').innerHTML = BAD.map((x, k) => `<li style="--i:${k}">${XI}<div><b>${L(x[0], x[1])}</b><span>${L(x[2], x[3])}</span></div></li>`).join('');
@@ -268,7 +268,7 @@ function render() {
   if (!$('#lmq').children.length) { const one = CLIENTS.map(c => `<a class="lg" href="clients/index.html#${c[0]}" aria-label="${c[1]}"><img src="assets/logos/${c[0]}.png" alt="${c[1]}" style="height:${c[2]}px" loading="lazy"></a>`).join(''); const half = `<div class="lmq-h">${one + one + one}</div>`; $('#lmq').innerHTML = half + half; }
   const m = MQ.map(x => `<span>${L2(x)}</span>`).join(''); $('#mq').innerHTML = m + m;
   if (!$('#slides').children.length) $('#slides').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => `<figure class="slide"><img src="assets/work/c${n}.webp" alt="Our story, slide ${n} of 7"></figure>`).join('');
-  $('#spx').innerHTML = SPECIAL.slice(0, 4).map((s, k) => `<a class="sx rv" style="--dl:${k * .08}s" href="special/index.html#${s.id}"><span class="num" dir="ltr">0${k + 1}</span><video data-src="assets/special/${s.id}.mp4" poster="assets/special/${s.id}.jpg" muted loop playsinline preload="none"></video><div class="sxt"><small>${s.client}</small><b>${L2(s.t)}</b><p>${L2(s.why)}</p></div></a>`).join('');
+  $('#spx').innerHTML = SPECIAL.slice(0, 8).map((s, k) => `<a class="sx rv" style="--dl:${(k % 4) * .08}s" href="special/index.html#${s.id}"><span class="num" dir="ltr">${String(k + 1).padStart(2, '0')}</span><video data-src="assets/special/${s.id}.mp4" poster="assets/special/${s.id}.jpg" muted loop playsinline preload="none"></video><div class="sxt"><small>${s.client}</small><b>${L2(s.t)}</b><p>${L2(s.why)}</p></div></a>`).join('');
   if (!$('#wtop .mk')) $('#wtop').insertAdjacentHTML('afterbegin', YICO.MARK());
   window.renderContact && renderContact($('#ct2'), '');
   layout(); tick();
@@ -304,6 +304,6 @@ $('#offer').addEventListener('reveal', () => { if (counted++ || RM) return; cons
 if (!RM && matchMedia('(pointer:fine)').matches) { const h = $('#hero'); h.addEventListener('pointermove', e => { const r = h.getBoundingClientRect(); h.style.setProperty('--mx', (e.clientX - r.left) + 'px'); h.style.setProperty('--my', (e.clientY - r.top) + 'px'); }); }
 YUI.start(render);
 </script>
-<script src="assets/fx.js?v=3"></script>
+<script src="assets/fx.js?v=4"></script>
 </body>
 </html>
