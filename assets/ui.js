@@ -38,7 +38,7 @@
   window.L = t;
   window.AR = () => lang === 'ar';
   const loadDict = l => new Promise(r => { if (l === 'en' || l === 'ar' || window.YWI18N[l]) return r();
-    const s = document.createElement('script'); s.src = B + 'assets/i18n/' + l + '.js?v=4'; s.onload = s.onerror = () => r(); document.head.appendChild(s); });
+    const s = document.createElement('script'); s.src = B + 'assets/i18n/' + l + '.js?v=5'; s.onload = s.onerror = () => r(); document.head.appendChild(s); });
 
   function applyStatic() {
     H.lang = lang; H.dir = lang === 'ar' ? 'rtl' : 'ltr';
