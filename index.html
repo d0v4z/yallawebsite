@@ -19,7 +19,7 @@
 <link rel="preload" href="assets/fonts/disp-sb.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/in-r.woff" as="font" type="font/woff" crossorigin>
 <script>(function(h){try{var l=localStorage.getItem('yw-lang');if(l){h.lang=l;h.dir=l==='ar'?'rtl':'ltr'}var t=localStorage.getItem('yw-theme');if(t)h.dataset.theme=t;if(!sessionStorage.getItem('yw-ld'))h.classList.add('ld')}catch(e){h.classList.add('ld')}})(document.documentElement)</script>
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=6">
 </head>
 <body>
 <div id="ui-top"></div>
@@ -89,7 +89,7 @@
 <section class="sec" id="special" style="padding-top:0">
   <div class="wrap">
     <div class="sh"><div><span class="ey" data-ar="شغل مميّز">Special work</span><h2 class="sp" data-arh="أشيا بتوقّف<br><span class='mu'>الإصبع عن السكرول.</span>">Things that stop<br><span class="mu">the thumb.</span></h2></div><p class="lead rv" data-ar="عرض ثلاثي الأبعاد، علب بتنفتح، قصص بتمشي مع السكرول. لحظات الناس بتتذكّرها وبتشاركها.">3D views, boxes that open, stories that play as you scroll. Moments people remember and share.</p></div>
-    <div class="spx" id="spx"></div>
+    <div class="spx three" id="spx"></div>
     <div class="vall rv"><a class="btn or mag" href="special/index.html"><span data-ar="شوف الكل">View all</span><svg class="ar flip" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </div>
 </section>
@@ -249,7 +249,7 @@ const CK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const CLIENTS = [['sottile', 'Sottile Tigra', 66], ['darresni', 'Darresni AI', 48], ['techlab', 'TechLab', 50], ['karim', 'Karim Catering', 78], ['hmforex', 'HM Forex', 56]];
 const MQ = [['Websites', 'مواقع'], ['Online stores', 'متاجر أونلاين'], ['Shopify', 'Shopify'], ['Reels', 'ريلز'], ['WhatsApp orders', 'طلبات واتساب'], ['Promo videos', 'فيديوهات إعلانية'], ['QR menus', 'منيو QR'], ['Admin panels', 'لوحات تحكم'], ['Arabic + English', 'عربي + إنكليزي']];
 /* the wall: 5 columns of real sites we designed (center: Maher Adlouni) */
-const WALL = [[1, 6, 11, 16, 21], [2, 7, 12, 17, 22], [3, 8, 'c', 18], [4, 9, 13, 19], [5, 10, 14, 20, 15]];
+const WALL = [[20, 6, 8, 10, 12], [15, 1, 17, 7, 18], [3, 'c', 4, 23, 24], [19, 11, 9, 2, 5], [21, 13, 14, 16, 22]];
 const L2 = a => L(a[0], a[1]);
 
 function render() {
@@ -268,7 +268,7 @@ function render() {
   if (!$('#lmq').children.length) { const one = CLIENTS.map(c => `<a class="lg" href="clients/index.html#${c[0]}" aria-label="${c[1]}"><img src="assets/logos/${c[0]}.png" alt="${c[1]}" style="height:${c[2]}px" loading="lazy"></a>`).join(''); const half = `<div class="lmq-h">${one + one + one}</div>`; $('#lmq').innerHTML = half + half; }
   const m = MQ.map(x => `<span>${L2(x)}</span>`).join(''); $('#mq').innerHTML = m + m;
   if (!$('#slides').children.length) $('#slides').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => `<figure class="slide"><img src="assets/work/c${n}.webp" alt="Our story, slide ${n} of 7"></figure>`).join('');
-  $('#spx').innerHTML = SPECIAL.slice(0, 8).map((s, k) => `<a class="sx rv" style="--dl:${(k % 4) * .08}s" href="special/index.html#${s.id}"><span class="num" dir="ltr">${String(k + 1).padStart(2, '0')}</span><video data-src="assets/special/${s.id}.mp4" poster="assets/special/${s.id}.jpg" muted loop playsinline preload="none"></video><div class="sxt"><small>${s.client}</small><b>${L2(s.t)}</b><p>${L2(s.why)}</p></div></a>`).join('');
+  $('#spx').innerHTML = ['sottile', 'techlab', 'kookies'].map(id => SPECIAL.find(x => x.id === id)).map((s, k) => `<a class="sx rv" style="--dl:${(k % 4) * .08}s" href="special/index.html#${s.id}"><span class="num" dir="ltr">${String(k + 1).padStart(2, '0')}</span><video data-src="assets/special/${s.id}.mp4" poster="assets/special/${s.id}.jpg" muted loop playsinline preload="none"></video><div class="sxt"><small>${s.client}</small><b>${L2(s.t)}</b><p>${L2(s.why)}</p></div></a>`).join('');
   if (!$('#wtop .mk')) $('#wtop').insertAdjacentHTML('afterbegin', YICO.MARK());
   window.renderContact && renderContact($('#ct2'), '');
   layout(); tick();
