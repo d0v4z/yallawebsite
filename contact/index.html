@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-t="Contact · Yalla Website" data-t-ar="تواصل معنا · يالا وبسايت">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact · Yalla Website</title>
+<meta name="description" content="Text Yalla Website or book a call about your website, online store, Shopify store or videos. We usually reply the same day.">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Yalla Website">
+<meta property="og:title" content="Contact · Yalla Website">
+<meta property="og:description" content="Leave your number or book a call. We usually reply the same day.">
+<meta property="og:image" content="https://d0v4z.github.io/yallawebsite/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<script>(function(h){try{var l=localStorage.getItem('yw-lang');if(l){h.lang=l;h.dir=l==='ar'?'rtl':'ltr'}var t=localStorage.getItem('yw-theme');if(t)h.dataset.theme=t;if(!sessionStorage.getItem('yw-ld'))h.classList.add('ld')}catch(e){h.classList.add('ld')}})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css?v=3">
+<style>
+.cinfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.cinfo a{display:flex;align-items:center;gap:14px;padding:20px 22px;border-radius:22px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .4s,transform .5s var(--e)}
+.cinfo a:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,90,31,.5)}
+.cinfo i{width:44px;height:44px;border-radius:14px;background:rgba(255,90,31,.12);color:var(--or);display:grid;place-items:center;flex:none}
+.cinfo svg{width:21px;height:21px}
+.cinfo small{display:block;font-size:12px;color:var(--mu)}
+.cinfo b{font-weight:500;font-size:15px}
+@media (max-width:860px){.cinfo{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div id="ui-top"></div>
+<main>
+<section class="phero">
+  <div class="wrap">
+    <span class="ey" data-ar="تواصل معنا">Contact</span>
+    <h1 class="sp" data-arh="يالا،<br><em>نبني موقعك.</em>">Yalla, let’s<br><em>build yours.</em></h1>
+    <p class="lead rv" data-ar="اختار الأسهل إلك: اترك رقمك ومنبعتلك رسالة، أو احجز مكالمة قصيرة ومنخطّط سوا.">Pick what’s easier for you: leave your number and we text you, or book a short call and we plan it together.</p>
+  </div>
+</section>
+<section class="sec" style="padding-top:10px">
+  <div class="wrap">
+    <div class="ct2" id="ct2"></div>
+    <div class="cinfo rv" id="cinfo"></div>
+  </div>
+</section>
+</main>
+<div id="ui-foot"></div>
+<script src="../assets/ui.js?v=3" data-base="../"></script>
+<script src="../assets/contact.js?v=3"></script>
+<script>
+function render() {
+  renderContact(document.getElementById('ct2'), '../');
+  const I = YICO;
+  document.getElementById('cinfo').innerHTML = `<a data-wa="contact" target="_blank" rel="noopener"><i>${I.WA}</i><span><small>WhatsApp</small><b dir="ltr">${YW.phone}</b></span></a><a href="tel:+${YW.wa}"><i>${I.PH}</i><span><small>${L('Call us', 'اتصل فينا')}</small><b dir="ltr">${YW.phone}</b></span></a><a data-ig="contact" target="_blank" rel="noopener"><i>${I.IG}</i><span><small>Instagram</small><b dir="ltr">@${YW.insta}</b></span></a>`;
+}
+YUI.start(render);
+</script>
+<script src="../assets/fx.js?v=3"></script>
+</body>
+</html>

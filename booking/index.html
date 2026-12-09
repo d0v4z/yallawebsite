@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-t="Start a project · Yalla Website" data-t-ar="ابدأ مشروعك · يالا وبسايت">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Start a project · Yalla Website</title>
+<meta name="description" content="Tell Yalla Website what you need in about a minute: website, online store, Shopify, menu, ordering system or admin panel. We come back with an idea, a price and a time to talk.">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Yalla Website">
+<meta property="og:title" content="Start a project · Yalla Website">
+<meta property="og:description" content="Tell us what you need in about a minute. We come back with an idea, a price and a time to talk.">
+<meta property="og:image" content="https://d0v4z.github.io/yallawebsite/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<script>(function(h){try{var l=localStorage.getItem('yw-lang');if(l){h.lang=l;h.dir=l==='ar'?'rtl':'ltr'}var t=localStorage.getItem('yw-theme');if(t)h.dataset.theme=t;sessionStorage.setItem('yw-ld','1')}catch(e){}})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css?v=3">
+<style>
+body{min-height:100svh;display:flex;flex-direction:column}
+.bkh{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px var(--pad);background:var(--bg)}
+.bkr{display:flex;align-items:center;gap:4px}
+.bkc{font:500 13px/1 var(--t);color:var(--mu);margin-inline-end:10px}
+.bkx{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--mu);transition:background .2s,color .2s,transform .4s var(--e)}
+.bkx:hover{background:var(--f2);color:var(--tx);transform:rotate(90deg)}
+.bkx svg{width:20px;height:20px}
+.bkbar{height:2px;background:var(--line);position:sticky;top:72px;z-index:9}
+.bkbar i{display:block;height:100%;background:var(--or);box-shadow:0 0 10px var(--or);transform-origin:0 50%;transform:scaleX(0);transition:transform .7s var(--e)}
+html[dir=rtl] .bkbar i{transform-origin:100% 50%}
+.bk{flex:1;display:flex;flex-direction:column;width:min(640px,100% - 2*var(--pad));margin:0 auto;padding:clamp(34px,7vh,70px) 0 30px}
+.step{display:none;flex-direction:column;gap:8px;animation:stin .6s var(--e) both}
+.step.on{display:flex}
+.step.back{animation-name:stback}
+@keyframes stin{from{opacity:0;transform:translateX(30px)}}
+@keyframes stback{from{opacity:0;transform:translateX(-30px)}}
+html[dir=rtl] .step{animation-name:stback}html[dir=rtl] .step.back{animation-name:stin}
+.step h1{font-size:clamp(28px,4.2vw,40px);letter-spacing:-.035em;line-height:1.1}
+.step .sub{color:var(--mu);font-size:14px;margin-bottom:18px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;text-align:start;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line2);font-size:14.5px;font-weight:500;transition:box-shadow .25s,background .25s,transform .35s var(--e)}
+.opt:hover{box-shadow:inset 0 0 0 1px var(--mu2);transform:translateY(-2px)}
+.opt .oi{width:36px;height:36px;border-radius:11px;background:var(--f2);display:grid;place-items:center;flex:none;transition:background .25s,color .25s}
+.opt .oi svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.opt .ck{margin-inline-start:auto;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line2);flex:none;display:grid;place-items:center;transition:all .25s}
+.opt .ck svg{width:12px;height:12px;opacity:0;transform:scale(.4);transition:all .3s var(--e)}
+.opt.sel{background:color-mix(in srgb,var(--or) 10%,var(--s1));box-shadow:inset 0 0 0 1.5px var(--or)}
+.opt.sel .oi{background:var(--or);color:#fff}
+.opt.sel .ck{background:var(--or);box-shadow:none;color:#fff}
+.opt.sel .ck svg{opacity:1;transform:none}
+.opt small{display:block;font-weight:400;font-size:12.5px;color:var(--mu);margin-top:2px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.other{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--e),opacity .4s;opacity:0}
+.other.on{grid-template-rows:1fr;opacity:1}
+.other>div{overflow:hidden}
+.other label{display:block;font-size:14px;font-weight:500;margin:16px 0 8px}
+textarea.in,input.in{width:100%;border-radius:16px;padding:14px 16px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line2);font-size:15px;transition:box-shadow .25s}
+textarea.in{min-height:96px;resize:vertical}
+.in:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--or)}
+.in::placeholder{color:var(--mu2)}
+.fgrp{display:grid;gap:14px}
+.fgrp label,.fgrp .lb{display:grid;gap:7px;font-size:13.5px;font-weight:500}
+.fgrp span i{color:var(--or);font-style:normal}
+.fgrp small{font-weight:400;color:var(--mu2)}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.chip2{height:42px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line2);font-size:14px;transition:all .25s}
+.chip2:hover{box-shadow:inset 0 0 0 1px var(--mu2)}
+.chip2.sel{background:var(--or);color:#fff;box-shadow:none}
+/* budget */
+.bud{font:500 clamp(40px,6vw,56px)/1 ui-monospace,"JetBrains Mono",Menlo,monospace;letter-spacing:-.03em;color:var(--mu);margin:22px 0 26px;transition:color .3s}
+.bud.set{color:var(--tx)}
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--or) var(--p,0%),var(--line2) var(--p,0%));outline:none}
+html[dir=rtl] .rng{background:linear-gradient(270deg,var(--or) var(--p,0%),var(--line2) var(--p,0%))}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px var(--or),0 6px 16px rgba(0,0,0,.4);cursor:grab;transition:transform .2s}
+.rng::-webkit-slider-thumb:active{transform:scale(1.15);cursor:grabbing}
+.rng::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--or)}
+.rlab{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mu);margin-top:14px}
+.lt{margin-top:24px;align-self:flex-start;font-size:14px;color:var(--tx);border-bottom:1px solid var(--mu2);padding-bottom:2px;transition:color .2s,border-color .2s}
+.lt:hover{color:var(--or);border-color:var(--or)}
+.low{margin-top:18px}
+.low b{display:block;font-size:14px;font-weight:500;margin-bottom:12px}
+/* review */
+.rev{border-radius:20px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.rev div{display:grid;grid-template-columns:140px 1fr auto;gap:14px;align-items:start;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px}
+.rev div:last-child{border:0}
+.rev dt{color:var(--mu)}
+.rev button{font-size:12.5px;color:var(--or)}
+@media (max-width:560px){.rev div{grid-template-columns:1fr auto}.rev dt{grid-column:1/-1;font-size:12.5px}}
+/* nav */
+.bkn{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;width:min(640px,100% - 2*var(--pad));margin:0 auto;padding:14px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,var(--bg) 30%)}
+.bkn .back{height:52px;padding:0 18px;font-size:14.5px;color:var(--mu);border-radius:99px;transition:color .2s,background .2s}
+.bkn .back:hover{color:var(--tx);background:var(--f2)}
+.bkn .next{flex:1;height:54px}
+.bkn .next[disabled]{opacity:.35;pointer-events:none;box-shadow:none}
+.done{text-align:center;align-items:center}
+.done .big{width:84px;height:84px;border-radius:50%;background:var(--or);display:grid;place-items:center;margin-bottom:22px;box-shadow:0 20px 60px -10px rgba(255,90,31,.7);animation:pop .8s cubic-bezier(.34,1.8,.5,1) both}
+.done .big svg{width:40px;height:40px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:ldd .6s var(--e) .4s forwards}
+@keyframes pop{from{transform:scale(0)}}
+.done ol{list-style:none;display:grid;gap:8px;margin:22px 0 26px;text-align:start;width:100%}
+.done li{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);font-size:14px}
+.done li b{width:26px;height:26px;border-radius:50%;background:var(--f2);display:grid;place-items:center;font-size:12px;flex:none}
+@media (max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}.bkh .logo span{display:none}}
+</style>
+</head>
+<body>
+<div id="ui-mini"></div>
+<div class="bkbar"><i id="bkbar"></i></div>
+<main class="bk" id="bk"></main>
+<div class="bkn" id="bkn"><button class="back" id="back" type="button"></button><button class="btn or next" id="next" type="button"></button></div>
+<script src="../assets/ui.js?v=3" data-base="../"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const IC = {
+  web: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/>', menu: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  order: '<path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>', store: '<path d="M4 9l1.5-5h13L20 9M4 9h16v2a2.7 2.7 0 0 1-5.3.6 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 11zM5.5 13v7h13v-7"/>',
+  shopify: '<path d="M7 7l1-3 8 1 2 15H5z"/><path d="M9 7a3 3 0 0 1 6 0"/>', redesign: '<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/>',
+  admin: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M8 15v-3M12 15V9M16 15v-5"/>', book: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  video: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5v5l4.5-2.5z"/>', promo: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
+  else: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'
+};
+const CKS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const NEED = [['web', 'Build a website', 'بناء موقع'], ['menu', 'Build a menu (QR)', 'منيو QR'], ['order', 'Build an ordering system', 'نظام طلبات'], ['store', 'Build an online store', 'متجر أونلاين'], ['shopify', 'Build a Shopify store', 'متجر Shopify'], ['redesign', 'Redesign my store or site', 'إعادة تصميم متجري أو موقعي'], ['admin', 'Build an admin panel', 'لوحة تحكم'], ['book', 'Bookings & appointments', 'حجوزات ومواعيد'], ['video', 'Reels & video editing', 'ريلز ومونتاج'], ['promo', 'A promo or launch video', 'فيديو إعلاني أو إطلاق']];
+const GOAL = [['More orders', 'طلبات أكتر', 'Sell more, straight to WhatsApp or online', 'بيع أكتر، على واتساب أو أونلاين'], ['More bookings', 'حجوزات أكتر', 'Fill your tables or appointments', 'عبّي الطاولات أو المواعيد'], ['Look more professional', 'شكل احترافي أكتر', 'A brand people trust at first sight', 'براند بيثقوا فيه الناس من أول نظرة'], ['Sell online for the first time', 'بيع أونلاين لأول مرة', 'Go from DMs to a real store', 'من الرسائل لمتجر حقيقي'], ['Launch something new', 'إطلاق شي جديد', 'A new brand, product or branch', 'براند، منتج أو فرع جديد'], ['Not sure yet', 'مش متأكد بعد', 'Help me figure it out', 'ساعدوني أعرف']];
+const WHEN = [['As soon as possible', 'بأسرع وقت'], ['Within 2 weeks', 'خلال أسبوعين'], ['This month', 'هالشهر'], ['In 1–3 months', 'خلال ١–٣ أشهر'], ['Just exploring', 'عم استكشف بس']];
+const LOW = [['Under $250', 'أقل من \u200E$250'], ['$250 to $500', 'من \u200E$250 لـ\u200E$500'], ['Not sure yet', 'مش متأكد بعد']];
+const TYPE = [['Restaurant or café', 'مطعم أو كافيه'], ['Shop or brand', 'محل أو براند'], ['Services', 'خدمات'], ['Clinic or beauty', 'عيادة أو تجميل'], ['Other', 'غير شي']];
+const REACH = [['WhatsApp', 'واتساب'], ['A call', 'اتصال'], ['Email', 'إيميل']];
+const TIME = [['Morning', 'الصبح'], ['Afternoon', 'بعد الظهر'], ['Evening', 'المسا']];
+const D = Object.assign({ need: [], other: '', goal: null, when: null, budget: null, low: null, biz: '', type: null, ig: '', name: '', phone: '', email: '', reach: 0, time: null }, (() => { try { return JSON.parse(localStorage.getItem('yw-book')) || {}; } catch (e) { return {}; } })());
+const save = () => { try { localStorage.setItem('yw-book', JSON.stringify(D)); } catch (e) {} };
+const N = 7; let cur = 0, dir = 1, sent = false;
+const L2 = a => L(a[0], a[1]);
+const budTxt = () => D.low != null ? L2(LOW[D.low]) : D.budget == null ? null : D.budget >= 10000 ? '$10K+' : '$' + (D.budget / 1000).toFixed(D.budget % 1000 ? 1 : 0).replace('.0', '') + 'K';
+const opt = (k, sel, inner, ico) => `<button type="button" class="opt${sel ? ' sel' : ''}" data-k="${k}">${ico ? `<span class="oi"><svg viewBox="0 0 24 24">${ico}</svg></span>` : ''}<span>${inner}</span><span class="ck">${CKS}</span></button>`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+const STEPS = [
+  { t: () => [L('What do you need?', 'شو بتحتاج؟'), L('Pick everything that fits. You can choose more than one.', 'اختار كل شي بيناسبك. فيك تختار أكتر من شي.')],
+    h: () => `<div class="opts" data-g="need">${NEED.map((n, k) => opt(k, D.need.includes(k), L(n[1], n[2]), IC[n[0]])).join('')}${opt('else', D.other != null && D.otherOn, L('Something else', 'شي تاني'), IC.else)}</div>
+      <div class="other${D.otherOn ? ' on' : ''}" id="oth"><div><label for="otx">${L('What else do you need?', 'شو كمان بتحتاج؟')}</label><textarea class="in" id="otx" placeholder="${L('Tell us in a few words', 'قلّنا ببضع كلمات')}">${esc(D.other || '')}</textarea></div></div>`,
+    ok: () => D.need.length > 0 || (D.otherOn && D.other.trim().length > 1) },
+  { t: () => [L('What is your main goal?', 'شو هدفك الأساسي؟'), L('This shapes how we design every page.', 'هيدا بيحدّد كيف منصمّم كل صفحة.')],
+    h: () => `<div class="opts one" data-g="goal">${GOAL.map((g, k) => opt(k, D.goal === k, `${L(g[0], g[1])}<small>${L(g[2], g[3])}</small>`)).join('')}</div>`, ok: () => D.goal != null, auto: true },
+  { t: () => [L('When are you looking to get started?', 'إيمتى حابب تبلّش؟'), L('Most sites go live in under 7 days.', 'أغلب المواقع بتنطلق بأقل من ٧ أيام.')],
+    h: () => `<div class="opts one" data-g="when">${WHEN.map((w, k) => opt(k, D.when === k, L2(w))).join('')}</div>`, ok: () => D.when != null, auto: true },
+  { t: () => [L('What budget are you working with?', 'شو الميزانية اللي عم تفكّر فيها؟'), L('Drag to your budget.', 'حرّك لميزانيتك.')],
+    h: () => `<div class="bud${budTxt() ? ' set' : ''}" id="bud" dir="ltr">${budTxt() || '$0.5K'}</div>
+      <input class="rng" id="rng" type="range" min="500" max="10000" step="250" value="${D.budget || 500}" aria-label="${L('Budget', 'الميزانية')}" dir="ltr">
+      <div class="rlab" dir="ltr"><span>$0.5K</span><span>$10K+</span></div>
+      <button type="button" class="lt" id="lt">${L('Less than $500?', 'أقل من ٥٠٠$؟')}</button>
+      <div class="other low${D.low != null || D.lowOn ? ' on' : ''}" id="low"><div><b>${L('Roughly what are you working with?', 'تقريباً قديش؟')}</b><div class="chips2" data-g="low">${LOW.map((x, k) => `<button type="button" class="chip2${D.low === k ? ' sel' : ''}" data-k="${k}">${L2(x)}</button>`).join('')}</div></div></div>`,
+    ok: () => D.budget != null || D.low != null },
+  { t: () => [L('Tell us about your business', 'خبّرنا عن شغلك'), L('So we come prepared with ideas.', 'لحتى نجي محضّرين أفكار.')],
+    h: () => `<div class="fgrp"><label><span>${L('Business name', 'اسم الشغل')} <i>*</i></span><input class="in" id="biz" autocomplete="organization" value="${esc(D.biz)}" placeholder="${L('e.g. Sottile Tigra', 'مثلاً سوتيلي تيغرا')}"></label>
+      <div class="lb"><span>${L('Type of business', 'نوع الشغل')}</span><div class="chips2" data-g="type">${TYPE.map((x, k) => `<button type="button" class="chip2${D.type === k ? ' sel' : ''}" data-k="${k}">${L2(x)}</button>`).join('')}</div></div>
+      <label><span>${L('Instagram or current website', 'إنستغرام أو موقعك الحالي')} <small>${L('(optional)', '(اختياري)')}</small></span><input class="in" id="ig" dir="ltr" value="${esc(D.ig)}" placeholder="@yourbusiness"></label></div>`,
+    ok: () => D.biz.trim().length > 1 },
+  { t: () => [L('Your details', 'معلوماتك'), L('So we can send you the idea and the price.', 'لحتى نبعتلك الفكرة والسعر.')],
+    h: () => `<div class="fgrp"><label><span>${L('Your name', 'اسمك')} <i>*</i></span><input class="in" id="nm" autocomplete="name" value="${esc(D.name)}"></label>
+      <label><span>${L('WhatsApp number', 'رقم الواتساب')} <i>*</i></span><input class="in" id="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" value="${esc(D.phone)}" placeholder="+961 71 123 456"></label>
+      <label><span>${L('Email', 'الإيميل')} <small>${L('(optional)', '(اختياري)')}</small></span><input class="in" id="em" type="email" autocomplete="email" dir="ltr" value="${esc(D.email)}"></label>
+      <div class="lb"><span>${L('Best way to reach you', 'أحسن طريقة نحكيك فيها')}</span><div class="chips2" data-g="reach">${REACH.map((x, k) => `<button type="button" class="chip2${D.reach === k ? ' sel' : ''}" data-k="${k}">${L2(x)}</button>`).join('')}</div></div>
+      <div class="lb"><span>${L('Best time for a call', 'أحسن وقت للمكالمة')} <small>${L('(optional)', '(اختياري)')}</small></span><div class="chips2" data-g="time">${TIME.map((x, k) => `<button type="button" class="chip2${D.time === k ? ' sel' : ''}" data-k="${k}">${L2(x)}</button>`).join('')}</div></div></div>`,
+    ok: () => D.name.trim().length > 1 && D.phone.replace(/\D/g, '').length >= 7 },
+  { t: () => [L('Ready to send?', 'جاهز تبعت؟'), L('Check your answers. We reply with an idea, a price and a time to talk, usually the same day.', 'راجع أجوبتك. منرجعلك بفكرة، سعر ووقت للحكي، عادةً بنفس اليوم.')],
+    h: () => { const rows = [[L('You need', 'بتحتاج'), [...D.need.map(k => L(NEED[k][1], NEED[k][2])), D.otherOn && D.other.trim() ? D.other.trim() : null].filter(Boolean).join(', '), 0], [L('Main goal', 'الهدف'), D.goal != null ? L(GOAL[D.goal][0], GOAL[D.goal][1]) : '', 1], [L('Start', 'البداية'), D.when != null ? L2(WHEN[D.when]) : '', 2], [L('Budget', 'الميزانية'), budTxt() || '', 3], [L('Business', 'الشغل'), [D.biz, D.type != null ? L2(TYPE[D.type]) : '', D.ig].filter(Boolean).join(' · '), 4], [L('You', 'إنت'), [D.name, D.phone, D.email].filter(Boolean).join(' · '), 5]];
+      return `<dl class="rev">${rows.map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd><button type="button" data-go="${r[2]}">${L('Edit', 'تعديل')}</button></div>`).join('')}</dl><p class="small" style="margin-top:12px">${L('Sending opens WhatsApp with your answers written out. Just tap send.', 'الإرسال بيفتح واتساب وأجوبتك مكتوبة. بس اكبس إرسال.')}</p>`; },
+    ok: () => true }
+];
+
+function summary() {
+  const en = lang => lang; const lines = [
+    L('Hi Yalla Website! New project request:', 'مرحبا يالا وبسايت! طلب مشروع جديد:'),
+    '• ' + L('Need', 'بحاجة') + ': ' + [...D.need.map(k => L(NEED[k][1], NEED[k][2])), D.otherOn && D.other.trim() ? D.other.trim() : null].filter(Boolean).join(', '),
+    '• ' + L('Goal', 'الهدف') + ': ' + (D.goal != null ? L(GOAL[D.goal][0], GOAL[D.goal][1]) : '-'),
+    '• ' + L('Start', 'البداية') + ': ' + (D.when != null ? L2(WHEN[D.when]) : '-'),
+    '• ' + L('Budget', 'الميزانية') + ': ' + (budTxt() || '-'),
+    '• ' + L('Business', 'الشغل') + ': ' + [D.biz, D.type != null ? L2(TYPE[D.type]) : '', D.ig].filter(Boolean).join(' · '),
+    '• ' + L('Name', 'الاسم') + ': ' + D.name, '• WhatsApp: ' + D.phone, D.email ? '• Email: ' + D.email : null,
+    '• ' + L('Reach me by', 'تواصلوا معي عبر') + ': ' + L2(REACH[D.reach || 0]) + (D.time != null ? ' (' + L2(TIME[D.time]) + ')' : '')];
+  return lines.filter(Boolean).join('\n');
+}
+
+function paint() {
+  const bk = $('#bk');
+  if (sent) { bk.innerHTML = `<section class="step on done"><div class="big"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1>${L('Request ready!', 'طلبك جاهز!')}</h1><p class="sub">${L('If WhatsApp didn’t open, tap the button below. Here’s what happens next:', 'إذا ما فتح واتساب، اكبس الزر تحت. هيدا اللي بيصير بعدين:')}</p>
+      <ol><li><b>1</b>${L('We read your answers and look at your business.', 'منقرا أجوبتك ومنشوف شغلك.')}</li><li><b>2</b>${L('We send you an idea and a clear price, usually the same day.', 'منبعتلك فكرة وسعر واضح، عادةً بنفس اليوم.')}</li><li><b>3</b>${L('We book a short call at a time that suits you.', 'منحجز مكالمة قصيرة بالوقت اللي بيناسبك.')}</li></ol>
+      <div class="ctas" style="justify-content:center"><a class="btn or mag" href="${YUI.waLink(summary())}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">${YICO.WA.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg><span>${L('Open WhatsApp', 'افتح واتساب')}</span></a><a class="btn gh mag" href="${YP.home}">${L('Back to the website', 'رجوع عالموقع')}</a></div></section>`;
+    $('#bkn').style.display = 'none'; $('#bkc').textContent = ''; $('#bkbar').style.transform = 'scaleX(1)'; YUI.after(); return; }
+  const s = STEPS[cur], tt = s.t();
+  bk.innerHTML = `<section class="step on${dir < 0 ? ' back' : ''}"><h1>${tt[0]}</h1><p class="sub">${tt[1]}</p>${s.h()}</section>`;
+  $('#bkc').textContent = `${cur + 1} / ${N}`;
+  $('#bkbar').style.transform = `scaleX(${(cur + 1) / N})`;
+  $('#back').textContent = cur ? L('Back', 'رجوع') : '';
+  $('#back').style.visibility = cur ? 'visible' : 'hidden';
+  $('#next').innerHTML = cur === N - 1 ? `<span>${L('Send request', 'ابعت الطلب')}</span>` : `<span>${L('Continue', 'كمّل')}</span>`;
+  wire(); check(); YUI.after();
+  const f = bk.querySelector('input.in, textarea.in'); if (f && matchMedia('(pointer:fine)').matches && cur >= 4) f.focus();
+}
+function check() { $('#next').disabled = !STEPS[cur].ok(); save(); }
+function wire() {
+  $$('[data-g]').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k, grp = g.dataset.g;
+    if (grp === 'need') { if (k === 'else') { D.otherOn = !D.otherOn; b.classList.toggle('sel', D.otherOn); $('#oth').classList.toggle('on', D.otherOn); if (D.otherOn) setTimeout(() => $('#otx').focus(), 200); }
+      else { const n = +k, i = D.need.indexOf(n); i < 0 ? D.need.push(n) : D.need.splice(i, 1); b.classList.toggle('sel'); } }
+    else { const n = +k; D[grp] = D[grp] === n && grp !== 'reach' ? null : n; g.querySelectorAll('[data-k]').forEach(x => x.classList.toggle('sel', +x.dataset.k === D[grp]));
+      if (grp === 'low') { $('#bud').textContent = budTxt() || '$0.5K'; $('#bud').classList.toggle('set', !!budTxt()); }
+      if (STEPS[cur].auto && D[grp] != null) { check(); setTimeout(() => go(1), 280); return; } }
+    check(); }));
+  const ot = $('#otx'); if (ot) ot.oninput = () => { D.other = ot.value; check(); };
+  const r = $('#rng'); if (r) { const upd = () => { r.style.setProperty('--p', ((r.value - 500) / 9500 * 100) + '%'); };
+    upd(); r.oninput = () => { D.budget = +r.value; D.low = null; $$('[data-g=low] .chip2').forEach(x => x.classList.remove('sel')); $('#bud').textContent = budTxt(); $('#bud').classList.add('set'); upd(); check(); };
+    $('#lt').onclick = () => { D.lowOn = true; $('#low').classList.add('on'); }; }
+  [['biz', 'biz'], ['ig', 'ig'], ['nm', 'name'], ['ph', 'phone'], ['em', 'email']].forEach(([id, k]) => { const el = $('#' + id); if (el) el.oninput = () => { D[k] = el.value; check(); }; });
+  $$('.rev [data-go]').forEach(b => b.onclick = () => { dir = -1; cur = +b.dataset.go; paint(); });
+}
+function go(d) {
+  if (d > 0 && !STEPS[cur].ok()) return;
+  if (d > 0 && cur === N - 1) { submit(); return; }
+  dir = d; cur = Math.max(0, Math.min(N - 1, cur + d)); paint(); scrollTo(0, 0);
+  YUI.track('booking_step', { step: cur + 1 });
+}
+function submit() {
+  const text = summary();
+  YUI.sendLead('booking', { answers: text, name: D.name, phone: D.phone, email: D.email });
+  YUI.track('booking_sent');
+  window.open(YUI.waLink(text), '_blank', 'noopener');
+  sent = true; paint();
+  try { localStorage.removeItem('yw-book'); } catch (e) {}
+}
+$('#next').onclick = () => go(1);
+$('#back').onclick = () => go(-1);
+addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && e.target.tagName !== 'TEXTAREA' && !e.target.closest('button')) { e.preventDefault(); go(1); } });
+YUI.start(paint);
+</script>
+</body>
+</html>

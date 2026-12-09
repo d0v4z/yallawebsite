@@ -54,27 +54,14 @@
     if (hero && y < vh * 1.2) {
       const h1 = hero.querySelectorAll('h1 .l');
       h1.forEach((l, i) => { l.style.transform = `translateY(${(-y * (.18 - i * .07)).toFixed(1)}px)`; l.style.opacity = clamp(1 - y / (vh * .75)).toFixed(3); });
-      const row = hero.querySelector('.hrow'); if (row) { row.style.transform = `translateY(${(-y * .06).toFixed(1)}px)`; row.style.opacity = clamp(1 - y / (vh * .6)).toFixed(3); }
+      const row = hero.querySelector('.htop>div:first-child .lead'); if (row) { row.style.transform = `translateY(${(-y * .06).toFixed(1)}px)`; row.style.opacity = clamp(1 - y / (vh * .6)).toFixed(3); }
     }
 
     if (innerWidth > 900) Q('[data-pard]').forEach(el => { const r = el.parentElement.getBoundingClientRect(), k = clamp((vh - r.top) / (vh + r.height)); el.style.transform = `translateY(${((k - .5) * +el.dataset.pard).toFixed(1)}px)`; });
     else Q('[data-pard]').forEach(el => { el.style.transform = ''; });
 
-    /* zoom wall */
-    const z = document.getElementById('zoom');
-    if (z) { const r = z.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < vh) {
-        const p = clamp(-r.top / (z.offsetHeight - vh)), g = document.getElementById('zgrid'), c = g.querySelector('.zc');
-        const tw = c.offsetWidth, th = c.offsetHeight, S = Math.max(innerWidth / tw, vh / th) * 1.04;
-        const k = clamp((p - .06) / .74), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-        const mob = innerWidth < 760, tilt = 1 - e, rx = tilt * (mob ? 22 : 30), rz = tilt * -9, ry = tilt * pmx * 8;
-        g.style.transform = `translate(-50%,-50%) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${(1 + (S - 1) * e).toFixed(4)})`;
-        const drift = tilt * (p * 2.2 - .4) * (mob ? 70 : 140), dirs = [1, -1, 0, -1, 1];
-        g.querySelectorAll('.zt').forEach((t, i) => { const col = i % 5; if (!t.classList.contains('zc')) t.style.opacity = (1 - e * .9).toFixed(3); t.style.translate = col === 2 ? '' : `0 ${(dirs[col] * drift).toFixed(1)}px`; });
-        const lab = document.getElementById('zlab'); if (lab) { const lq = clamp(1 - p / .18); lab.style.opacity = lq.toFixed(3); lab.style.transform = `translateY(${((1 - lq) * -30).toFixed(1)}px)`; }
-        const cp = document.getElementById('zcopy'), q = clamp((p - .72) / .16);
-        cp.style.opacity = q.toFixed(3); cp.firstElementChild.style.transform = `translateY(${((1 - q) * 40).toFixed(1)}px)`;
-      } }
+    /* the wall leans toward the pointer */
+    const wg = document.getElementById('wgrid'); if (wg) wg.style.setProperty('--ry', (pmx * 6).toFixed(2) + 'deg');
     /* process: 4 steps play while the section is locked */
     const pr = document.getElementById('process');
     if (pr && pr.classList.contains('proc')) { const r = pr.getBoundingClientRect();
@@ -97,10 +84,18 @@
       c.classList.add('hfade'); c.style.opacity = (1 - .75 * d).toFixed(3); c.style.scale = (1 - .08 * d).toFixed(4);
       if (d < .5) c.classList.add('in'); });
   }
-  const rows = Q('.trio');
+  const rows = Q('.trio, .spx');
   rows.forEach(row => { let q = 0; row.addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; fadeRow(row); }); }, { passive: true }); });
   addEventListener('resize', () => rows.forEach(fadeRow));
   rows.forEach(fadeRow); setTimeout(() => rows.forEach(fadeRow), 300);
+
+  /* 3c. cards lean toward the pointer */
+  if (matchMedia('(pointer:fine)').matches) {
+    document.addEventListener('pointermove', e => { const c = e.target.closest && e.target.closest('[data-tilt]');
+      Q('[data-tilt].tl').forEach(x => { if (x !== c) { x.classList.remove('tl'); x.style.transform = ''; } });
+      if (!c) return; const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.classList.add('tl'); c.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`; }, { passive: true });
+  }
 
   /* 4. cursor ring that follows the mouse and grows over things you can click */
   if (matchMedia('(pointer:fine)').matches) {
@@ -108,8 +103,8 @@
     dot.className = 'cdot'; ring.className = 'cring'; document.body.append(ring, dot);
     let mx = -100, my = -100, rx = -100, ry = -100;
     addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate(${mx}px,${my}px)`;
-      const hot = e.target.closest && e.target.closest('a,button,.card,.ct,.lg,summary,.q');
-      ring.classList.toggle('hot', !!hot); ring.classList.toggle('vid', !!(e.target.closest && e.target.closest('.card,.vv,.browser,.phone,.reel'))); });
+      const hot = e.target.closest && e.target.closest('a,button,.card,.ct,.lg,summary,.q,.sx,label,input');
+      ring.classList.toggle('hot', !!hot); ring.classList.toggle('vid', !!(e.target.closest && e.target.closest('.card,.vv,.browser,.phone,.reel,.sx,.wcol figure'))); });
     addEventListener('pointerdown', () => ring.classList.add('down')); addEventListener('pointerup', () => ring.classList.remove('down'));
     document.addEventListener('mouseleave', () => { mx = my = -100; });
     (function loop() { rx += (mx - rx) * .18; ry += (my - ry) * .18; ring.style.transform = `translate(${rx.toFixed(1)}px,${ry.toFixed(1)}px)`; requestAnimationFrame(loop); })();
