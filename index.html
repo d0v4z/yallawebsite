@@ -57,7 +57,6 @@
     <span class="ey" data-ar="مصمّم من الصفر">Designed from scratch</span>
     <h2 style="margin-top:14px" data-arh="كل تفصيل<br><em>معمول ليبيع.</em>">Every pixel,<br><em>built to sell.</em></h2>
     <p data-ar="بلا قوالب. كل موقع إلو شكله وهويته، من مطاعم البرغر لبراندات الأزياء والمحلات.">No templates. Every site gets its own look, from burger spots to fashion brands and stores.</p>
-    <a class="btn gh mag" href="special/index.html"><span data-ar="شوف الشغل المميّز">See special work</span><svg class="ar flip" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div></div></div>
 </section>
 
@@ -89,6 +88,7 @@
 <section class="sec" id="special" style="padding-top:0">
   <div class="wrap">
     <div class="sh"><div><span class="ey" data-ar="شغل مميّز">Special work</span><h2 class="sp" data-arh="أشيا بتوقّف<br><span class='mu'>الإصبع عن السكرول.</span>">Things that stop<br><span class="mu">the thumb.</span></h2></div><p class="lead rv" data-ar="عرض ثلاثي الأبعاد، علب بتنفتح، قصص بتمشي مع السكرول. لحظات الناس بتتذكّرها وبتشاركها.">3D views, boxes that open, stories that play as you scroll. Moments people remember and share.</p></div>
+    <div class="spx three" id="spx"></div>
     <div class="vall rv"><a class="btn or mag" href="special/index.html"><span data-ar="شوف الكل">View all</span><svg class="ar flip" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </div>
 </section>
@@ -268,6 +268,7 @@ function render() {
   const m = MQ.map(x => `<span>${L2(x)}</span>`).join(''); $('#mq').innerHTML = m + m;
   if (!$('#slides').children.length) $('#slides').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => `<figure class="slide"><img src="assets/work/c${n}.webp" alt="Our story, slide ${n} of 7"></figure>`).join('');
   if (!$('#wtop .mk')) $('#wtop').insertAdjacentHTML('afterbegin', YICO.MARK());
+  $('#spx').innerHTML = ['saviicii', 'techlab', 'sottile'].map(id => SPECIAL.find(x => x.id === id)).map((s, k) => `<a class="sx rv" style="--dl:${k * .08}s" href="special/index.html#${s.id}"><span class="num" dir="ltr">0${k + 1}</span><video data-src="assets/special/${s.id}.mp4" poster="assets/special/${s.id}.jpg" muted loop playsinline preload="none"></video><div class="sxt"><small>${s.client}</small><b>${L2(s.t)}</b><p>${L2(s.why)}</p></div></a>`).join('');
   window.renderContact && renderContact($('#ct2'), '');
   layout(); tick();
 }
