@@ -89,7 +89,6 @@
 <section class="sec" id="special" style="padding-top:0">
   <div class="wrap">
     <div class="sh"><div><span class="ey" data-ar="شغل مميّز">Special work</span><h2 class="sp" data-arh="أشيا بتوقّف<br><span class='mu'>الإصبع عن السكرول.</span>">Things that stop<br><span class="mu">the thumb.</span></h2></div><p class="lead rv" data-ar="عرض ثلاثي الأبعاد، علب بتنفتح، قصص بتمشي مع السكرول. لحظات الناس بتتذكّرها وبتشاركها.">3D views, boxes that open, stories that play as you scroll. Moments people remember and share.</p></div>
-    <div class="spx three" id="spx"></div>
     <div class="vall rv"><a class="btn or mag" href="special/index.html"><span data-ar="شوف الكل">View all</span><svg class="ar flip" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </div>
 </section>
@@ -268,7 +267,6 @@ function render() {
   if (!$('#lmq').children.length) { const one = CLIENTS.map(c => `<a class="lg" href="clients/index.html#${c[0]}" aria-label="${c[1]}"><img src="assets/logos/${c[0]}.png" alt="${c[1]}" style="height:${c[2]}px" loading="lazy"></a>`).join(''); const half = `<div class="lmq-h">${one + one + one}</div>`; $('#lmq').innerHTML = half + half; }
   const m = MQ.map(x => `<span>${L2(x)}</span>`).join(''); $('#mq').innerHTML = m + m;
   if (!$('#slides').children.length) $('#slides').innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => `<figure class="slide"><img src="assets/work/c${n}.webp" alt="Our story, slide ${n} of 7"></figure>`).join('');
-  $('#spx').innerHTML = ['sottile', 'techlab', 'kookies'].map(id => SPECIAL.find(x => x.id === id)).map((s, k) => `<a class="sx rv" style="--dl:${(k % 4) * .08}s" href="special/index.html#${s.id}"><span class="num" dir="ltr">${String(k + 1).padStart(2, '0')}</span><video data-src="assets/special/${s.id}.mp4" poster="assets/special/${s.id}.jpg" muted loop playsinline preload="none"></video><div class="sxt"><small>${s.client}</small><b>${L2(s.t)}</b><p>${L2(s.why)}</p></div></a>`).join('');
   if (!$('#wtop .mk')) $('#wtop').insertAdjacentHTML('afterbegin', YICO.MARK());
   window.renderContact && renderContact($('#ct2'), '');
   layout(); tick();
