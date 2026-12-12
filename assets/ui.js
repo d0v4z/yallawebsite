@@ -7,6 +7,7 @@
     wa: '96171127767',           // WhatsApp, international format without +
     phone: '+961 71 127 767',
     insta: 'yallawebsite',
+    discord: 'https://discord.gg/WcRhWrHvwY',
     clarity: '',                 // Microsoft Clarity project ID (free heatmaps + recordings)
     leadEndpoint: ''             // optional: a form endpoint (e.g. Formspree) that also receives booking + "text me" requests as JSON
   }, window.YW || {});
@@ -71,6 +72,7 @@
   /* ---------- shared bits ---------- */
   const MARK = (cls = '') => `<svg class="mk ${cls}" viewBox="0 0 64 64" aria-hidden="true"><rect class="mk-bg" width="64" height="64" rx="15"/><path class="mk-a" d="M17 14 31 31"/><path class="mk-b" d="M47 12 27 53"/><circle class="mk-d" cx="46" cy="49" r="6"/></svg>`;
   const WA = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3a7.5 7.5 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4.3-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.2z"/></svg>';
+  const DC = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M19.3 5.3A16.6 16.6 0 0 0 15.2 4l-.5 1a15.4 15.4 0 0 0-5.4 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.7 16.7a16.7 16.7 0 0 0 5 2.5l1.1-1.7c-.6-.2-1.2-.5-1.7-.8l.4-.3a11.9 11.9 0 0 0 10.2 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.3-.7-8-2.2-11.4zM8.7 14.4c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg>';
   const IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/></svg>';
   const PH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
   const ARW = '<svg class="ar flip" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -107,7 +109,7 @@
       <a class="btn gh" data-wa="menu" target="_blank" rel="noopener">${WA}<span data-ar="راسلنا على واتساب">WhatsApp us</span></a></div>
     <div class="mrow"><span class="ey" data-ar="اللغة">Language</span>${langList('mlangs')}</div>
     <div class="mrow"><span class="ey" data-ar="المظهر">Theme</span><div class="tseg"><button type="button" data-th="dark">${ICO_MOON}<span data-ar="داكن">Dark</span></button><button type="button" data-th="light">${ICO_SUN}<span data-ar="فاتح">Light</span></button></div></div>
-    <div class="msoc"><a data-ig="menu" target="_blank" rel="noopener" dir="ltr">${IG}@yallawebsite</a><a href="tel:+${Y.wa}" dir="ltr">${PH}${Y.phone}</a></div>
+    <div class="msoc"><a data-ig="menu" target="_blank" rel="noopener" dir="ltr">${IG}@yallawebsite</a><a href="tel:+${Y.wa}" dir="ltr">${PH}${Y.phone}</a><a href="${Y.discord}" data-dc="menu" target="_blank" rel="noopener">${DC}<span data-ar="انضم لديسكورد">Join our Discord</span></a></div>
   </aside>
 </div></div>`;
     const mini = $('#ui-mini'); if (mini) mini.outerHTML = `
@@ -130,7 +132,7 @@
     <nav class="fcols">
       <div><b data-ar="صفحات">Pages</b>${['work', 'clients', 'special', 'services', 'contact', 'booking'].map(k => { const m = MENU.find(x => x[0] === k) || ['booking', 'Book a call', 'احجز مكالمة']; return `<a href="${P[k]}" data-ar="${m[2]}">${m[1]}</a>`; }).join('')}</div>
       <div><b data-ar="منعمل">We build</b><a href="${P.services}" data-ar="مواقع">Websites</a><a href="${P.services}" data-ar="متاجر أونلاين">Online stores</a><a href="${P.services}" data-ar="متاجر Shopify">Shopify stores</a><a href="${P.services}" data-ar="أنظمة طلبات">Ordering systems</a><a href="${P.services}" data-ar="ريلز وفيديو">Reels & video</a></div>
-      <div><b data-ar="تابعنا">Follow us</b><div class="fsoc"><a data-ig="footer" target="_blank" rel="noopener" aria-label="Instagram">${IG}</a><a data-wa="footer" target="_blank" rel="noopener" aria-label="WhatsApp">${WA}</a><a href="tel:+${Y.wa}" aria-label="Call">${PH}</a></div></div>
+      <div><b data-ar="تابعنا">Follow us</b><div class="fsoc"><a data-ig="footer" target="_blank" rel="noopener" aria-label="Instagram">${IG}</a><a data-wa="footer" target="_blank" rel="noopener" aria-label="WhatsApp">${WA}</a><a href="tel:+${Y.wa}" aria-label="Call">${PH}</a><a href="${Y.discord}" data-dc="footer" target="_blank" rel="noopener" aria-label="Discord">${DC}</a></div></div>
     </nav>
   </div>
   <div class="fbot"><span data-ar="© ٢٠٢٦ يالا وبسايت · صُنع في لبنان">© 2026 Yalla Website · Made in Lebanon</span>
@@ -147,7 +149,8 @@
   const waLink = text => 'https://wa.me/' + Y.wa + '?text=' + encodeURIComponent(text);
   function links() { $$('[data-wa]').forEach(a => a.href = waLink(waMsg(a.dataset.wa))); $$('[data-ig]').forEach(a => a.href = 'https://www.instagram.com/' + Y.insta + '/'); }
   function track(name, data) { try { window.clarity && clarity('event', name); window.gtag && gtag('event', name, data || {}); (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: name }, data || {})); } catch (e) {} }
-  document.addEventListener('click', e => { const a = e.target.closest('[data-wa],[data-ig],a[href^="tel:"],[data-go]'); if (!a) return;
+  document.addEventListener('click', e => { const a = e.target.closest('[data-wa],[data-ig],[data-dc],a[href^="tel:"],[data-go]'); if (!a) return;
+    if (a.dataset.dc) return track('discord_click', { where: a.dataset.dc });
     track(a.dataset.wa ? 'whatsapp_click' : a.dataset.ig ? 'instagram_click' : a.dataset.go ? 'booking_click' : 'call_click', { where: a.dataset.wa || a.dataset.ig || a.dataset.go || 'contact' }); }, true);
   /* send a lead: to the optional endpoint (silently) */
   function sendLead(kind, data) { track('lead_' + kind); if (!Y.leadEndpoint) return Promise.resolve(false);
