@@ -68,6 +68,26 @@ tfoot td{font-weight:800;background:#fafafa}
 .sugg b{font-size:20px}
 .back{margin-bottom:4px}
 @media (max-width:900px){.dgrid{grid-template-columns:1fr}.bar{padding:10px 12px}.tabs{width:100%;order:3;margin:0}.tabs button{flex:1}main{padding:12px}.fgrid{grid-template-columns:1fr}.cost{grid-template-columns:1fr 70px 90px 26px}}
+
+.bkbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.bkbar input{flex:1;min-width:180px;width:auto}
+.bkchips{display:flex;gap:6px;flex-wrap:wrap}
+.bkchips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
+.bkchips button span{color:var(--mute);font-weight:600;margin-left:3px}
+.bkchips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bkchips button.on span{color:#d4d4d8}
+.bklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.bk{display:flex;flex-direction:column;gap:12px}
+.bkh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.bkn{font-size:16px}
+.bkc{display:flex;gap:6px;flex-wrap:wrap}
+.bkd{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;background:var(--bg);border-radius:8px;padding:10px 12px}
+.bkd dt{color:var(--mute);font-weight:600}
+.bkd dd{word-break:break-word}
+.bks{white-space:pre-wrap;font:13px/1.5 inherit;background:var(--bg);border-radius:8px;padding:10px 12px}
+.bkno{display:flex;flex-direction:column;gap:6px}
+.bkno textarea{min-height:60px}
+@media(max-width:600px){.bklist{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -137,7 +157,7 @@ tfoot td{font-weight:800;background:#fafafa}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { alert('Could not save.'); } };
   save();
 
-  let tab = 'overview', cur = null;
+  let tab = 'bookings', cur = null;
 
   /* ---------- lock ---------- */
   async function hash(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('yw:' + s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
@@ -156,7 +176,7 @@ tfoot td{font-weight:800;background:#fafafa}
 
   function shell() {
     app.innerHTML = `<header class="bar"><div class="brand"><img src="../assets/img/logo.jpg" alt="">Yalla Website <span class="mute" style="font-weight:500">admin</span></div>
-      <nav class="tabs">${[['overview', 'Overview'], ['projects', 'Projects'], ['calc', 'Price calculator']].map(([k, n]) => `<button data-t="${k}" class="${tab === k ? 'on' : ''}">${n}</button>`).join('')}</nav>
+      <nav class="tabs">${[['bookings', 'Bookings' + (BK.newCount ? ` (${BK.newCount})` : '')], ['overview', 'Overview'], ['projects', 'Projects'], ['calc', 'Price calculator']].map(([k, n]) => `<button data-t="${k}" class="${tab === k ? 'on' : ''}">${n}</button>`).join('')}</nav>
       <div class="row"><a class="btn sm" href="../" target="_blank">Site</a><button class="btn sm" id="lo">Lock</button></div></header><main id="main"></main>`;
     app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { tab = b.dataset.t; cur = null; render(); });
     $('#lo').onclick = () => { sessionStorage.removeItem('yw-ok'); render(); };
@@ -165,7 +185,84 @@ tfoot td{font-weight:800;background:#fafafa}
     if (!sessionStorage.getItem('yw-ok')) return lock();
     shell();
     if (cur) return project(D.projects.find(p => p.id === cur));
-    ({ overview, projects, calc: calculator })[tab]();
+    ({ bookings, overview, projects, calc: calculator })[tab]();
+  }
+
+
+  /* ---------- bookings inbox (from the website's booking form, stored in Supabase) ---------- */
+  const DB = { url: 'https://uzlgaitfdvprzfphberr.supabase.co', key: 'sb_publishable_BR8Z7UgQWWT9h4SrDeAiIw_vnrzltJC' };
+  const BK = { rows: null, filter: 'new', q: '', newCount: 0, err: '' };
+  const BST = { new: ['New', '#ff5a1f'], contacted: ['Contacted', '#2563eb'], won: ['Won', '#15803d'], lost: ['Lost', '#71717a'] };
+  async function rpc(fn, args) {
+    const r = await fetch(DB.url + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: DB.key, 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
+    const t = await r.text(); if (!r.ok) { let m = t; try { m = JSON.parse(t).message || t; } catch (e) {} throw new Error(m); }
+    return t ? JSON.parse(t) : null;
+  }
+  const bpass = () => sessionStorage.getItem('yw-bk-pass');
+  async function loadBookings() {
+    try { BK.rows = await rpc('yw_admin_list', { pass: bpass() }); BK.err = ''; BK.newCount = BK.rows.filter(r => r.status === 'new').length; }
+    catch (e) { BK.err = e.message; if (/wrong password/i.test(e.message)) sessionStorage.removeItem('yw-bk-pass'); }
+  }
+  const ago = d => { const s = (Date.now() - new Date(d)) / 1000; if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + ' min ago'; if (s < 86400) return Math.floor(s / 3600) + ' h ago'; if (s < 604800) return Math.floor(s / 86400) + ' d ago'; return new Date(d).toLocaleDateString('en-GB'); };
+  const waNum = p => { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('0')) d = d.slice(1); if (d.length <= 8 && !d.startsWith('961')) d = '961' + d; return d; };
+  async function bookings() {
+    const m = $('#main');
+    if (!bpass()) {
+      m.innerHTML = `<div class="card" style="max-width:420px;margin:30px auto"><h3 style="margin-bottom:6px">Bookings</h3><p class="mute sm" style="margin-bottom:12px">Enter the bookings password to see requests from the website.</p>
+        <form id="bkf" class="col" style="display:flex;flex-direction:column;gap:10px"><input type="password" id="bkp" placeholder="Bookings password" autocomplete="current-password" required><button class="btn pri">Open inbox</button><p class="mute sm" id="bke">${esc(BK.err)}</p></form></div>`;
+      $('#bkp').focus();
+      $('#bkf').onsubmit = async e => { e.preventDefault(); sessionStorage.setItem('yw-bk-pass', $('#bkp').value); $('#bke').textContent = 'Checking…'; await loadBookings(); if (!bpass()) { $('#bke').textContent = 'Wrong password.'; return; } render(); };
+      return;
+    }
+    if (!BK.rows) { m.innerHTML = '<p class="mute" style="padding:30px;text-align:center">Loading bookings…</p>'; await loadBookings(); if (!bpass()) return render(); shell(); }
+    paintBookings();
+  }
+  function paintBookings() {
+    const m = $('#main'), rows = BK.rows || [];
+    const counts = { all: rows.length }; Object.keys(BST).forEach(k => counts[k] = rows.filter(r => r.status === k).length);
+    const q = BK.q.trim().toLowerCase();
+    const list = rows.filter(r => (BK.filter === 'all' || r.status === BK.filter) && (!q || [r.name, r.phone, r.email, r.business, r.summary, r.notes].join(' ').toLowerCase().includes(q)));
+    m.innerHTML = `<div class="bkbar">
+        <div class="bkchips">${[['all', 'All']].concat(Object.entries(BST).map(([k, v]) => [k, v[0]])).map(([k, n]) => `<button class="${BK.filter === k ? 'on' : ''}" data-f="${k}">${n} <span>${counts[k]}</span></button>`).join('')}</div>
+        <input id="bkq" placeholder="Search name, phone, business…" value="${esc(BK.q)}">
+        <button class="btn sm" id="bkr">Refresh</button><button class="btn sm" id="bkx" title="Forget the bookings password on this device">Log out</button>
+      </div>
+      ${BK.err ? `<p class="card" style="color:var(--bad);margin-bottom:12px">${esc(BK.err)}</p>` : ''}
+      ${list.length ? `<div class="bklist">${list.map(bkCard).join('')}</div>` : `<div class="card mute" style="text-align:center;padding:40px">${rows.length ? 'Nothing here.' : 'No bookings yet. New requests from the website show up here.'}</div>`}`;
+    m.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { BK.filter = b.dataset.f; paintBookings(); });
+    const qi = $('#bkq'); qi.oninput = () => { BK.q = qi.value; const pos = qi.selectionStart; paintBookings(); const n = $('#bkq'); n.focus(); n.setSelectionRange(pos, pos); };
+    $('#bkr').onclick = async () => { $('#bkr').textContent = 'Loading…'; await loadBookings(); shell(); paintBookings(); };
+    $('#bkx').onclick = () => { sessionStorage.removeItem('yw-bk-pass'); BK.rows = null; render(); };
+    m.querySelectorAll('[data-st]').forEach(sel => sel.onchange = () => bkSave(sel.dataset.st, { new_status: sel.value }));
+    m.querySelectorAll('[data-sn]').forEach(b => b.onclick = () => bkSave(b.dataset.sn, { new_notes: m.querySelector(`[data-n="${b.dataset.sn}"]`).value }, b));
+    m.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+      if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to delete'; setTimeout(() => { b.dataset.sure = ''; b.textContent = 'Delete'; }, 3000); return; }
+      try { await rpc('yw_admin_delete', { pass: bpass(), bid: b.dataset.del }); BK.rows = BK.rows.filter(r => r.id !== b.dataset.del); BK.newCount = BK.rows.filter(r => r.status === 'new').length; shell(); paintBookings(); }
+      catch (e) { alertErr(e); }
+    });
+  }
+  function alertErr(e) { BK.err = e.message; paintBookings(); }
+  async function bkSave(id, patch, btn) {
+    const r = BK.rows.find(x => x.id === id); if (!r) return;
+    try {
+      await rpc('yw_admin_update', { pass: bpass(), bid: id, new_status: patch.new_status || null, new_notes: patch.new_notes != null ? patch.new_notes : null });
+      if (patch.new_status) r.status = patch.new_status; if (patch.new_notes != null) r.notes = patch.new_notes;
+      BK.newCount = BK.rows.filter(x => x.status === 'new').length;
+      if (btn) { btn.textContent = 'Saved ✓'; setTimeout(() => { btn.textContent = 'Save note'; }, 1500); } else { shell(); paintBookings(); }
+    } catch (e) { alertErr(e); }
+  }
+  function bkCard(r) {
+    const st = BST[r.status] || BST.new, wa = waNum(r.phone);
+    const hi = encodeURIComponent(`Hi ${r.name || ''}, it’s Yalla Website. We got your request${r.business ? ' for ' + r.business : ''}. `);
+    const ans = r.answers && typeof r.answers === 'object' ? Object.entries(r.answers) : [];
+    return `<article class="card bk">
+      <div class="bkh"><div><b class="bkn">${esc(r.name || 'No name')}</b>${r.business ? ` <span class="mute">· ${esc(r.business)}</span>` : ''}<div class="mute sm">${ago(r.created_at)} · ${new Date(r.created_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</div></div>
+        <select data-st="${r.id}" style="width:auto;border-color:${st[1]};color:${st[1]};font-weight:700">${Object.entries(BST).map(([k, v]) => `<option value="${k}" ${r.status === k ? 'selected' : ''}>${v[0]}</option>`).join('')}</select></div>
+      <div class="bkc"><a class="btn sm pri" href="https://wa.me/${wa}?text=${hi}" target="_blank" rel="noopener">WhatsApp ${esc(r.phone || '')}</a><a class="btn sm" href="tel:+${wa}">Call</a>${r.email ? `<a class="btn sm" href="mailto:${esc(r.email)}">${esc(r.email)}</a>` : ''}</div>
+      ${ans.length ? `<dl class="bkd">${ans.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : `<pre class="bks">${esc(r.summary || '')}</pre>`}
+      <div class="bkno"><textarea data-n="${r.id}" placeholder="Notes (price you quoted, follow-up date…)">${esc(r.notes || '')}</textarea>
+        <div class="row" style="justify-content:space-between"><button class="btn sm" data-sn="${r.id}">Save note</button><button class="btn sm x" data-del="${r.id}">Delete</button></div></div>
+    </article>`;
   }
 
   /* ---------- overview ---------- */

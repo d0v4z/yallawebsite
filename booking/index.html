@@ -163,7 +163,7 @@ const STEPS = [
     ok: () => D.name.trim().length > 1 && D.phone.replace(/\D/g, '').length >= 7 },
   { t: () => [L('Ready to send?', 'جاهز تبعت؟'), L('Check your answers. We reply with an idea, a price and a time to talk, usually the same day.', 'راجع أجوبتك. منرجعلك بفكرة، سعر ووقت للحكي، عادةً بنفس اليوم.')],
     h: () => { const rows = [[L('You need', 'بتحتاج'), [...D.need.map(k => L(NEED[k][1], NEED[k][2])), D.otherOn && D.other.trim() ? D.other.trim() : null].filter(Boolean).join(', '), 0], [L('Main goal', 'الهدف'), D.goal != null ? L(GOAL[D.goal][0], GOAL[D.goal][1]) : '', 1], [L('Start', 'البداية'), D.when != null ? L2(WHEN[D.when]) : '', 2], [L('Budget', 'الميزانية'), budTxt() || '', 3], [L('Business', 'الشغل'), [D.biz, D.type != null ? L2(TYPE[D.type]) : '', D.ig].filter(Boolean).join(' · '), 4], [L('You', 'إنت'), [D.name, D.phone, D.email].filter(Boolean).join(' · '), 5]];
-      return `<dl class="rev">${rows.map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd><button type="button" data-go="${r[2]}">${L('Edit', 'تعديل')}</button></div>`).join('')}</dl><p class="small" style="margin-top:12px">${L('Sending opens WhatsApp with your answers written out. Just tap send.', 'الإرسال بيفتح واتساب وأجوبتك مكتوبة. بس اكبس إرسال.')}</p>`; },
+      return `<dl class="rev">${rows.map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd><button type="button" data-go="${r[2]}">${L('Edit', 'تعديل')}</button></div>`).join('')}</dl><p class="small" style="margin-top:12px">${L('Your request goes straight to our team. We reply on WhatsApp, usually the same day.', 'طلبك بيوصل دغري لفريقنا. منرد عليك عالواتساب، عادةً بنفس اليوم.')}</p>`; },
     ok: () => true }
 ];
 
@@ -182,9 +182,12 @@ function summary() {
 
 function paint() {
   const bk = $('#bk');
-  if (sent) { bk.innerHTML = `<section class="step on done"><div class="big"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1>${L('Request ready!', 'طلبك جاهز!')}</h1><p class="sub">${L('If WhatsApp didn’t open, tap the button below. Here’s what happens next:', 'إذا ما فتح واتساب، اكبس الزر تحت. هيدا اللي بيصير بعدين:')}</p>
-      <ol><li><b>1</b>${L('We read your answers and look at your business.', 'منقرا أجوبتك ومنشوف شغلك.')}</li><li><b>2</b>${L('We send you an idea and a clear price, usually the same day.', 'منبعتلك فكرة وسعر واضح، عادةً بنفس اليوم.')}</li><li><b>3</b>${L('We book a short call at a time that suits you.', 'منحجز مكالمة قصيرة بالوقت اللي بيناسبك.')}</li></ol>
-      <div class="ctas" style="justify-content:center"><a class="btn or mag" href="${YUI.waLink(summary())}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">${YICO.WA.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg><span>${L('Open WhatsApp', 'افتح واتساب')}</span></a><a class="btn gh mag" href="${YP.home}">${L('Back to the website', 'رجوع عالموقع')}</a></div></section>`;
+  if (sent) { const ok = sent === 'ok';
+    bk.innerHTML = `<section class="step on done"><div class="big"><svg viewBox="0 0 24 24"><path d="${ok ? 'M5 12.5l4.5 4.5L19 7.5' : 'M12 8v5M12 16.5v.5'}"/></svg></div>
+      <h1>${ok ? L('Request sent!', 'انبعت طلبك!') : L('Almost there', 'قرّبنا')}</h1>
+      <p class="sub">${ok ? L('We got your answers. Here’s what happens next:', 'وصلتنا أجوبتك. هيدا اللي بيصير بعدين:') : L('We couldn’t send it from here. Tap the button below to send the same request on WhatsApp.', 'ما قدرنا نبعته من هون. اكبس الزر تحت لتبعت نفس الطلب عالواتساب.')}</p>
+      ${ok ? `<ol><li><b>1</b>${L('We read your answers and look at your business.', 'منقرا أجوبتك ومنشوف شغلك.')}</li><li><b>2</b>${L('We message you on WhatsApp with an idea and a clear price, usually the same day.', 'منبعتلك عالواتساب فكرة وسعر واضح، عادةً بنفس اليوم.')}</li><li><b>3</b>${L('We book a short call at a time that suits you.', 'منحجز مكالمة قصيرة بالوقت اللي بيناسبك.')}</li></ol>` : ''}
+      <div class="ctas" style="justify-content:center">${ok ? `<a class="btn or mag" href="${YP.home}">${L('Back to the website', 'رجوع عالموقع')}</a>` : `<a class="btn or mag" href="${YUI.waLink(summary())}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">${YICO.WA.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg><span>${L('Send on WhatsApp', 'ابعت عالواتساب')}</span></a><a class="btn gh mag" href="${YP.home}">${L('Back to the website', 'رجوع عالموقع')}</a>`}</div></section>`;
     $('#bkn').style.display = 'none'; $('#bkc').textContent = ''; $('#bkbar').style.transform = 'scaleX(1)'; YUI.after(); return; }
   const s = STEPS[cur], tt = s.t();
   bk.innerHTML = `<section class="step on${dir < 0 ? ' back' : ''}"><h1>${tt[0]}</h1><p class="sub">${tt[1]}</p>${s.h()}</section>`;
@@ -218,13 +221,22 @@ function go(d) {
   dir = d; cur = Math.max(0, Math.min(N - 1, cur + d)); paint(); scrollTo(0, 0);
   YUI.track('booking_step', { step: cur + 1 });
 }
-function submit() {
-  const text = summary();
+const DB = { url: 'https://uzlgaitfdvprzfphberr.supabase.co', key: 'sb_publishable_BR8Z7UgQWWT9h4SrDeAiIw_vnrzltJC' };
+let sending = false;
+async function submit() {
+  if (sending) return; sending = true;
+  const btn = $('#next'); btn.disabled = true; btn.innerHTML = `<span>${L('Sending…', 'عم نبعت…')}</span>`;
+  const text = summary(), answers = {};
+  text.split('\n').slice(1).forEach(l => { const m = l.replace(/^• /, '').split(': '); if (m.length > 1) answers[m[0]] = m.slice(1).join(': '); });
+  const payload = { name: D.name, phone: D.phone, email: D.email || '', business: D.biz || '', summary: text, answers };
+  try {
+    const r = await fetch(DB.url + '/rest/v1/rpc/yw_submit_booking', { method: 'POST', headers: { apikey: DB.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ p: payload }) });
+    if (!r.ok) throw new Error(await r.text());
+    sent = 'ok'; YUI.track('booking_sent');
+    try { localStorage.removeItem('yw-book'); } catch (e) {}
+  } catch (e) { sent = 'fail'; YUI.track('booking_failed'); }
   YUI.sendLead('booking', { answers: text, name: D.name, phone: D.phone, email: D.email });
-  YUI.track('booking_sent');
-  window.open(YUI.waLink(text), '_blank', 'noopener');
-  sent = true; paint();
-  try { localStorage.removeItem('yw-book'); } catch (e) {}
+  sending = false; paint(); scrollTo(0, 0);
 }
 $('#next').onclick = () => go(1);
 $('#back').onclick = () => go(-1);
