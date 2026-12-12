@@ -135,54 +135,65 @@ tfoot td{font-weight:800;background:#fafafa}
   const C = (n, a, f, note) => ({ id: uid(), n, a, f, note: note || '' });
   const T = (t, d) => ({ id: uid(), t, d: !!d });
   const base = (pk) => [C('Domain (.com)', 12, 'year', 'estimate, check the real price'), C('Hosting (GitHub Pages)', 0, 'month')].concat(pk === 'ordering' ? [C('Database / server (free tier)', 0, 'month', 'needed for real ordering')] : []);
-  const SEED = () => [
-    { id: 'boo', name: 'Boo Burger', client: 'Ibrahim Farchoukh', type: 'Restaurant', status: 'pitch', package: 'ordering', branches: 3, postDeal: true, extras: 0, setup: 700, monthly: 90, months: 0, start: '',
-      links: 'https://d0v4z.github.io/booburgerdemo/', notes: '3 branches: Monot, Batroun, Saida. Kilo items trigger the Tray of Happiness popup.',
-      costs: base('ordering'), todos: [T('Pitch Ibrahim with the sales deck'), T('Turn on GitHub Pages'), T('Get real food photos'), T('Build the real ordering system (database + order alerts)'), T('Buy domain and connect it')] },
-    { id: 'toto', name: "Toto's Joint", client: '', type: 'Restaurant', status: 'pitch', package: 'ordering', branches: 1, postDeal: true, extras: 0, setup: 600, monthly: 90, months: 0, start: '',
-      links: 'https://d0v4z.github.io/totosjointdemo/', notes: 'Msaytbeh, 70 992 001. Menu taken from take.app (69 items).',
-      costs: base('ordering'), todos: [T('Pitch the owner'), T('Turn on GitHub Pages'), T('Check the 69 menu prices are still right'), T('Build the real ordering system'), T('Buy domain and connect it')] },
-    { id: 'halabi', name: 'Halabi Bites', client: '', type: 'Restaurant', status: 'pitch', package: 'ordering', branches: 1, postDeal: true, extras: 0, setup: 600, monthly: 90, months: 0, start: '',
-      links: 'https://d0v4z.github.io/halabibitesdemo/', notes: 'Only the 3 briskets are real. Everything else on the menu is a placeholder.',
-      costs: base('ordering'), todos: [T('Get the real menu and prices (replace placeholders)'), T('Pitch the owner'), T('Turn on GitHub Pages'), T('Build the real ordering system'), T('Buy domain and connect it')] },
-    { id: 'karim', name: 'Karim Catering', client: 'Abed', type: 'Supermarket', status: 'pitch', package: 'website', branches: 1, postDeal: true, extras: 0, setup: 300, monthly: 75, months: 0, start: '',
-      links: 'https://d0v4z.github.io/karimcatering/', notes: 'Feedback page uses a Google Sheet (free).',
-      costs: base('website').concat([C('Feedback sheet (Google Sheets)', 0, 'month')]), todos: [T('Get the original logo and the تتبيلة كريم sign files'), T('Print QR codes for the feedback page'), T('Pitch Karim'), T('Turn on GitHub Pages'), T('Buy domain and connect it')] },
-    { id: 'techlab', name: 'TechLab', client: 'My own business', type: 'Tech service', status: 'free', package: 'website', branches: 1, postDeal: false, extras: 0, setup: 0, monthly: 0, months: 0, start: '',
-      links: 'https://d0v4z.github.io/techlab/', notes: 'Free, no costs.', costs: [], todos: [T('Site live', 1), T('GTA 6 countdown', 1)] }
-  ];
-  let D;
-  try { D = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-  if (!D || !Array.isArray(D.projects)) D = { projects: SEED() };
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { alert('Could not save.'); } };
-  save();
+  /* ---------- data: stored in the database so every device sees the same thing ---------- */
+  let D = { projects: [] }, LOADED = false, syncT = null, syncState = '';
+  const LOCAL = (() => { try { const d = JSON.parse(localStorage.getItem(KEY)); return d && Array.isArray(d.projects) ? d : null; } catch (e) { return null; } })();
+  const apass = () => sessionStorage.getItem('yw-pass') || localStorage.getItem('yw-pass');
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} clearTimeout(syncT); setSync('Saving…'); syncT = setTimeout(push, 600); };
+  async function push() {
+    try { await rpc('yw_admin_put', { pass: apass(), payload: D }); setSync('Saved ✓'); }
+    catch (e) { if (/wrong password/i.test(e.message)) { logout(); lock('Please log in again.'); } else { setSync('Offline, retrying…'); syncT = setTimeout(push, 5000); } }
+  }
+  function setSync(t) { syncState = t; const el = document.getElementById('sync'); if (el) el.textContent = t; }
+  async function pull() {
+    const r = await rpc('yw_admin_get', { pass: apass() }), d = r && r.data;
+    if (d && d._seeded && LOCAL) { D = LOCAL; push(); }
+    else if (d && Array.isArray(d.projects)) { D = d; if (D._seeded) { delete D._seeded; push(); } }
+    else if (LOCAL) { D = LOCAL; push(); }
+    else D = { projects: [] };
+    try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {}
+  }
+  function logout() { ['yw-pass'].forEach(k => { sessionStorage.removeItem(k); localStorage.removeItem(k); }); try { localStorage.removeItem(KEY); localStorage.removeItem(PINKEY); } catch (e) {} LOADED = false; if (typeof BK !== 'undefined') BK.rows = null; }
+  async function boot() {
+    if (!apass()) return lock();
+    app.innerHTML = '<div class="center"><p class="mute">Loading…</p></div>';
+    try { await pull(); LOADED = true; render(); }
+    catch (e) {
+      if (/wrong password/i.test(e.message)) { logout(); lock('Please log in again.'); }
+      else { app.innerHTML = `<div class="center"><div class="card lock"><h2>Can’t reach the server</h2><p class="mute sm">${esc(e.message)}</p><button class="btn pri" id="rt">Try again</button></div></div>`; $('#rt').onclick = boot; }
+    }
+  }
 
   let tab = 'bookings', cur = null;
 
   /* ---------- lock ---------- */
   async function hash(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('yw:' + s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
-  function lock() {
-    const has = !!localStorage.getItem(PINKEY);
+  function lock(msg) {
     app.innerHTML = `<div class="center"><form class="card lock" id="lf"><img src="../assets/img/logo.jpg" alt=""><h2>Yalla Website admin</h2>
-      <p class="mute sm">${has ? 'Enter your PIN.' : 'Choose a PIN for this device.'}</p>
-      <input type="password" inputmode="numeric" id="pin" placeholder="PIN" autocomplete="${has ? 'current-password' : 'new-password'}" required minlength="4">
-      <button class="btn pri">${has ? 'Open' : 'Set PIN'}</button><p class="mute sm" id="lerr"></p></form></div>`;
+      <p class="mute sm">Enter the admin password.</p>
+      <input type="password" id="pin" placeholder="Password" autocomplete="current-password" required>
+      <label style="flex-direction:row;align-items:center;gap:8px;font-weight:500"><input type="checkbox" id="rem" style="width:auto;min-height:0"> Remember this device</label>
+      <button class="btn pri" id="lb">Open</button><p class="mute sm" id="lerr">${esc(msg || '')}</p></form></div>`;
     $('#pin').focus();
-    $('#lf').onsubmit = async e => { e.preventDefault(); const h = await hash($('#pin').value);
-      if (!has) { localStorage.setItem(PINKEY, h); sessionStorage.setItem('yw-ok', '1'); render(); }
-      else if (h === localStorage.getItem(PINKEY)) { sessionStorage.setItem('yw-ok', '1'); render(); }
-      else $('#lerr').textContent = 'Wrong PIN.'; };
+    $('#lf').onsubmit = async e => {
+      e.preventDefault(); const pass = $('#pin').value; $('#lb').disabled = true; $('#lerr').textContent = 'Checking…';
+      let ok = false;
+      try { ok = await rpc('yw_login', { pass }); } catch (x) { $('#lerr').textContent = 'Can’t reach the server. Check your internet.'; $('#lb').disabled = false; return; }
+      if (!ok) { $('#lerr').textContent = 'Wrong password.'; $('#lb').disabled = false; $('#pin').select(); return; }
+      sessionStorage.setItem('yw-pass', pass); if ($('#rem').checked) localStorage.setItem('yw-pass', pass);
+      boot();
+    };
   }
 
   function shell() {
     app.innerHTML = `<header class="bar"><div class="brand"><img src="../assets/img/logo.jpg" alt="">Yalla Website <span class="mute" style="font-weight:500">admin</span></div>
       <nav class="tabs">${[['bookings', 'Bookings' + (BK.newCount ? ` (${BK.newCount})` : '')], ['overview', 'Overview'], ['projects', 'Projects'], ['calc', 'Price calculator']].map(([k, n]) => `<button data-t="${k}" class="${tab === k ? 'on' : ''}">${n}</button>`).join('')}</nav>
-      <div class="row"><a class="btn sm" href="../" target="_blank">Site</a><button class="btn sm" id="lo">Lock</button></div></header><main id="main"></main>`;
+      <div class="row"><span class="mute sm" id="sync">${syncState}</span><a class="btn sm" href="../" target="_blank">Site</a><button class="btn sm" id="lo">Log out</button></div></header><main id="main"></main>`;
     app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { tab = b.dataset.t; cur = null; render(); });
-    $('#lo').onclick = () => { sessionStorage.removeItem('yw-ok'); render(); };
+    $('#lo').onclick = () => { logout(); lock(); };
   }
   function render() {
-    if (!sessionStorage.getItem('yw-ok')) return lock();
+    if (!LOADED) return boot();
     shell();
     if (cur) return project(D.projects.find(p => p.id === cur));
     ({ bookings, overview, projects, calc: calculator })[tab]();
@@ -198,23 +209,17 @@ tfoot td{font-weight:800;background:#fafafa}
     const t = await r.text(); if (!r.ok) { let m = t; try { m = JSON.parse(t).message || t; } catch (e) {} throw new Error(m); }
     return t ? JSON.parse(t) : null;
   }
-  const bpass = () => sessionStorage.getItem('yw-bk-pass');
+  const bpass = () => apass();
   async function loadBookings() {
     try { BK.rows = await rpc('yw_admin_list', { pass: bpass() }); BK.err = ''; BK.newCount = BK.rows.filter(r => r.status === 'new').length; }
-    catch (e) { BK.err = e.message; if (/wrong password/i.test(e.message)) sessionStorage.removeItem('yw-bk-pass'); }
+    catch (e) { BK.err = e.message; if (/wrong password/i.test(e.message)) { logout(); } }
   }
   const ago = d => { const s = (Date.now() - new Date(d)) / 1000; if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + ' min ago'; if (s < 86400) return Math.floor(s / 3600) + ' h ago'; if (s < 604800) return Math.floor(s / 86400) + ' d ago'; return new Date(d).toLocaleDateString('en-GB'); };
   const waNum = p => { let d = String(p || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('0')) d = d.slice(1); if (d.length <= 8 && !d.startsWith('961')) d = '961' + d; return d; };
   async function bookings() {
     const m = $('#main');
-    if (!bpass()) {
-      m.innerHTML = `<div class="card" style="max-width:420px;margin:30px auto"><h3 style="margin-bottom:6px">Bookings</h3><p class="mute sm" style="margin-bottom:12px">Enter the bookings password to see requests from the website.</p>
-        <form id="bkf" class="col" style="display:flex;flex-direction:column;gap:10px"><input type="password" id="bkp" placeholder="Bookings password" autocomplete="current-password" required><button class="btn pri">Open inbox</button><p class="mute sm" id="bke">${esc(BK.err)}</p></form></div>`;
-      $('#bkp').focus();
-      $('#bkf').onsubmit = async e => { e.preventDefault(); sessionStorage.setItem('yw-bk-pass', $('#bkp').value); $('#bke').textContent = 'Checking…'; await loadBookings(); if (!bpass()) { $('#bke').textContent = 'Wrong password.'; return; } render(); };
-      return;
-    }
-    if (!BK.rows) { m.innerHTML = '<p class="mute" style="padding:30px;text-align:center">Loading bookings…</p>'; await loadBookings(); if (!bpass()) return render(); shell(); }
+    if (!bpass()) return lock('Please log in again.');
+    if (!BK.rows) { m.innerHTML = '<p class="mute" style="padding:30px;text-align:center">Loading bookings…</p>'; await loadBookings(); if (!bpass()) return lock('Please log in again.'); shell(); }
     paintBookings();
   }
   function paintBookings() {
@@ -225,14 +230,13 @@ tfoot td{font-weight:800;background:#fafafa}
     m.innerHTML = `<div class="bkbar">
         <div class="bkchips">${[['all', 'All']].concat(Object.entries(BST).map(([k, v]) => [k, v[0]])).map(([k, n]) => `<button class="${BK.filter === k ? 'on' : ''}" data-f="${k}">${n} <span>${counts[k]}</span></button>`).join('')}</div>
         <input id="bkq" placeholder="Search name, phone, business…" value="${esc(BK.q)}">
-        <button class="btn sm" id="bkr">Refresh</button><button class="btn sm" id="bkx" title="Forget the bookings password on this device">Log out</button>
+        <button class="btn sm" id="bkr">Refresh</button>
       </div>
       ${BK.err ? `<p class="card" style="color:var(--bad);margin-bottom:12px">${esc(BK.err)}</p>` : ''}
       ${list.length ? `<div class="bklist">${list.map(bkCard).join('')}</div>` : `<div class="card mute" style="text-align:center;padding:40px">${rows.length ? 'Nothing here.' : 'No bookings yet. New requests from the website show up here.'}</div>`}`;
     m.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { BK.filter = b.dataset.f; paintBookings(); });
     const qi = $('#bkq'); qi.oninput = () => { BK.q = qi.value; const pos = qi.selectionStart; paintBookings(); const n = $('#bkq'); n.focus(); n.setSelectionRange(pos, pos); };
     $('#bkr').onclick = async () => { $('#bkr').textContent = 'Loading…'; await loadBookings(); shell(); paintBookings(); };
-    $('#bkx').onclick = () => { sessionStorage.removeItem('yw-bk-pass'); BK.rows = null; render(); };
     m.querySelectorAll('[data-st]').forEach(sel => sel.onchange = () => bkSave(sel.dataset.st, { new_status: sel.value }));
     m.querySelectorAll('[data-sn]').forEach(b => b.onclick = () => bkSave(b.dataset.sn, { new_notes: m.querySelector(`[data-n="${b.dataset.sn}"]`).value }, b));
     m.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
