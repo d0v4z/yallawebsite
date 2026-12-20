@@ -123,15 +123,15 @@ const CKS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const NEED = [['web', 'Build a website', 'بناء موقع'], ['menu', 'Build a menu (QR)', 'منيو QR'], ['order', 'Build an ordering system', 'نظام طلبات'], ['store', 'Build an online store', 'متجر أونلاين'], ['shopify', 'Build a Shopify store', 'متجر Shopify'], ['redesign', 'Redesign my store or site', 'إعادة تصميم متجري أو موقعي'], ['admin', 'Build an admin panel', 'لوحة تحكم'], ['book', 'Bookings & appointments', 'حجوزات ومواعيد'], ['video', 'Reels & video editing', 'ريلز ومونتاج'], ['promo', 'A promo or launch video', 'فيديو إعلاني أو إطلاق']];
 const GOAL = [['More orders', 'طلبات أكتر', 'Sell more, straight to WhatsApp or online', 'بيع أكتر، على واتساب أو أونلاين'], ['More bookings', 'حجوزات أكتر', 'Fill your tables or appointments', 'عبّي الطاولات أو المواعيد'], ['Look more professional', 'شكل احترافي أكتر', 'A brand people trust at first sight', 'براند بيثقوا فيه الناس من أول نظرة'], ['Sell online for the first time', 'بيع أونلاين لأول مرة', 'Go from DMs to a real store', 'من الرسائل لمتجر حقيقي'], ['Launch something new', 'إطلاق شي جديد', 'A new brand, product or branch', 'براند، منتج أو فرع جديد'], ['Not sure yet', 'مش متأكد بعد', 'Help me figure it out', 'ساعدوني أعرف']];
 const WHEN = [['As soon as possible', 'بأسرع وقت'], ['Within 2 weeks', 'خلال أسبوعين'], ['This month', 'هالشهر'], ['In 1–3 months', 'خلال ١–٣ أشهر'], ['Just exploring', 'عم استكشف بس']];
-const LOW = [['Under $250', 'أقل من \u200E$250'], ['$250 to $500', 'من \u200E$250 لـ\u200E$500'], ['Not sure yet', 'مش متأكد بعد']];
+const BUD = [['Under $300', 'أقل من \u200E$300'], ['$300 to $500', 'من \u200E$300 لـ\u200E$500'], ['$500 to $1,000', 'من \u200E$500 لـ\u200E$1,000'], ['$1,000+', '\u200E$1,000+'], ['Not sure yet', 'مش متأكد بعد']];
 const TYPE = [['Restaurant or café', 'مطعم أو كافيه'], ['Shop or brand', 'محل أو براند'], ['Services', 'خدمات'], ['Clinic or beauty', 'عيادة أو تجميل'], ['Other', 'غير شي']];
 const REACH = [['WhatsApp', 'واتساب'], ['A call', 'اتصال'], ['Email', 'إيميل']];
 const TIME = [['Morning', 'الصبح'], ['Afternoon', 'بعد الظهر'], ['Evening', 'المسا']];
-const D = Object.assign({ need: [], other: '', goal: null, when: null, budget: null, low: null, biz: '', type: null, ig: '', name: '', phone: '', email: '', reach: 0, time: null }, (() => { try { return JSON.parse(localStorage.getItem('yw-book')) || {}; } catch (e) { return {}; } })());
-const save = () => { try { localStorage.setItem('yw-book', JSON.stringify(D)); } catch (e) {} };
-const N = 7; let cur = 0, dir = 1, sent = false;
+const D = Object.assign({ need: [], other: '', goal: null, when: null, bud: null, biz: '', type: null, ig: '', name: '', phone: '', email: '', reach: 0, time: null }, (() => { try { return JSON.parse(localStorage.getItem('yw-book2')) || {}; } catch (e) { return {}; } })());
+const save = () => { try { localStorage.setItem('yw-book2', JSON.stringify(D)); } catch (e) {} };
+const N = 4; let cur = 0, dir = 1, sent = false;
 const L2 = a => L(a[0], a[1]);
-const budTxt = () => D.low != null ? L2(LOW[D.low]) : D.budget == null ? null : D.budget >= 10000 ? '$10K+' : '$' + (D.budget / 1000).toFixed(D.budget % 1000 ? 1 : 0).replace('.0', '') + 'K';
+const budTxt = () => D.bud != null ? L2(BUD[D.bud]) : null;
 const opt = (k, sel, inner, ico) => `<button type="button" class="opt${sel ? ' sel' : ''}" data-k="${k}">${ico ? `<span class="oi"><svg viewBox="0 0 24 24">${ico}</svg></span>` : ''}<span>${inner}</span><span class="ck">${CKS}</span></button>`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -140,33 +140,23 @@ const STEPS = [
     h: () => `<div class="opts" data-g="need">${NEED.map((n, k) => opt(k, D.need.includes(k), L(n[1], n[2]), IC[n[0]])).join('')}${opt('else', D.other != null && D.otherOn, L('Something else', 'شي تاني'), IC.else)}</div>
       <div class="other${D.otherOn ? ' on' : ''}" id="oth"><div><label for="otx">${L('What else do you need?', 'شو كمان بتحتاج؟')}</label><textarea class="in" id="otx" placeholder="${L('Tell us in a few words', 'قلّنا ببضع كلمات')}">${esc(D.other || '')}</textarea></div></div>`,
     ok: () => D.need.length > 0 || (D.otherOn && D.other.trim().length > 1) },
-  { t: () => [L('What is your main goal?', 'شو هدفك الأساسي؟'), L('This shapes how we design every page.', 'هيدا بيحدّد كيف منصمّم كل صفحة.')],
-    h: () => `<div class="opts one" data-g="goal">${GOAL.map((g, k) => opt(k, D.goal === k, `${L(g[0], g[1])}<small>${L(g[2], g[3])}</small>`)).join('')}</div>`, ok: () => D.goal != null, auto: true },
-  { t: () => [L('When are you looking to get started?', 'إيمتى حابب تبلّش؟'), L('Most sites go live in under 7 days.', 'أغلب المواقع بتنطلق بأقل من ٧ أيام.')],
-    h: () => `<div class="opts one" data-g="when">${WHEN.map((w, k) => opt(k, D.when === k, L2(w))).join('')}</div>`, ok: () => D.when != null, auto: true },
-  { t: () => [L('What budget are you working with?', 'شو الميزانية اللي عم تفكّر فيها؟'), L('Drag to your budget.', 'حرّك لميزانيتك.')],
-    h: () => `<div class="bud${budTxt() ? ' set' : ''}" id="bud" dir="ltr">${budTxt() || '$0.5K'}</div>
-      <input class="rng" id="rng" type="range" min="500" max="10000" step="250" value="${D.budget || 500}" aria-label="${L('Budget', 'الميزانية')}" dir="ltr">
-      <div class="rlab" dir="ltr"><span>$0.5K</span><span>$10K+</span></div>
-      <button type="button" class="lt" id="lt">${L('Less than $500?', 'أقل من ٥٠٠$؟')}</button>
-      <div class="other low${D.low != null || D.lowOn ? ' on' : ''}" id="low"><div><b>${L('Roughly what are you working with?', 'تقريباً قديش؟')}</b><div class="chips2" data-g="low">${LOW.map((x, k) => `<button type="button" class="chip2${D.low === k ? ' sel' : ''}" data-k="${k}">${L2(x)}</button>`).join('')}</div></div></div>`,
-    ok: () => D.budget != null || D.low != null },
   { t: () => [L('Tell us about your business', 'خبّرنا عن شغلك'), L('So we come prepared with ideas.', 'لحتى نجي محضّرين أفكار.')],
     h: () => `<div class="fgrp"><label><span>${L('Business name', 'اسم الشغل')} <i>*</i></span><input class="in" id="biz" autocomplete="organization" value="${esc(D.biz)}" placeholder="${L('e.g. Sottile Tigra', 'مثلاً سوتيلي تيغرا')}"></label>
       <div class="lb"><span>${L('Type of business', 'نوع الشغل')}</span><div class="chips2" data-g="type">${TYPE.map((x, k) => `<button type="button" class="chip2${D.type === k ? ' sel' : ''}" data-k="${k}">${L2(x)}</button>`).join('')}</div></div>
+      <div class="lb"><span>${L('Main goal', 'الهدف الأساسي')} <small>${L('(optional)', '(اختياري)')}</small></span><div class="chips2" data-g="goal">${GOAL.map((g, k) => `<button type="button" class="chip2${D.goal === k ? ' sel' : ''}" data-k="${k}">${L(g[0], g[1])}</button>`).join('')}</div></div>
       <label><span>${L('Instagram or current website', 'إنستغرام أو موقعك الحالي')} <small>${L('(optional)', '(اختياري)')}</small></span><input class="in" id="ig" dir="ltr" value="${esc(D.ig)}" placeholder="@yourbusiness"></label></div>`,
     ok: () => D.biz.trim().length > 1 },
-  { t: () => [L('Your details', 'معلوماتك'), L('So we can send you the idea and the price.', 'لحتى نبعتلك الفكرة والسعر.')],
+  { t: () => [L('Timing and budget', 'الوقت والميزانية'), L('Both are optional. Skip them if you’re not sure yet.', 'التنين اختياريين. فيك تتخطّاهن إذا مش متأكد بعد.')],
+    h: () => `<div class="fgrp"><div class="lb"><span>${L('When do you want to start?', 'إيمتى حابب تبلّش؟')} <small>${L('(optional)', '(اختياري)')}</small></span><div class="chips2" data-g="when">${WHEN.map((w, k) => `<button type="button" class="chip2${D.when === k ? ' sel' : ''}" data-k="${k}">${L2(w)}</button>`).join('')}</div></div>
+      <div class="lb"><span>${L('Budget', 'الميزانية')} <small>${L('(optional)', '(اختياري)')}</small></span><div class="chips2" data-g="bud">${BUD.map((x, k) => `<button type="button" class="chip2${D.bud === k ? ' sel' : ''}" data-k="${k}">${L2(x)}</button>`).join('')}</div></div>
+      <p class="small">${L('Most websites go live in under 7 days, with one payment and no monthly fees.', 'أغلب المواقع بتنطلق بأقل من ٧ أيام، بدفعة وحدة وبلا اشتراك شهري.')}</p></div>`,
+    ok: () => true },
+  { t: () => [L('Where do we send the idea?', 'وين منبعتلك الفكرة؟'), L('We reply with an idea and a clear price, usually the same day.', 'منرجعلك بفكرة وسعر واضح، عادةً بنفس اليوم.')],
     h: () => `<div class="fgrp"><label><span>${L('Your name', 'اسمك')} <i>*</i></span><input class="in" id="nm" autocomplete="name" value="${esc(D.name)}"></label>
       <label><span>${L('WhatsApp number', 'رقم الواتساب')} <i>*</i></span><input class="in" id="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" value="${esc(D.phone)}" placeholder="+961 71 123 456"></label>
       <label><span>${L('Email', 'الإيميل')} <small>${L('(optional)', '(اختياري)')}</small></span><input class="in" id="em" type="email" autocomplete="email" dir="ltr" value="${esc(D.email)}"></label>
-      <div class="lb"><span>${L('Best way to reach you', 'أحسن طريقة نحكيك فيها')}</span><div class="chips2" data-g="reach">${REACH.map((x, k) => `<button type="button" class="chip2${D.reach === k ? ' sel' : ''}" data-k="${k}">${L2(x)}</button>`).join('')}</div></div>
-      <div class="lb"><span>${L('Best time for a call', 'أحسن وقت للمكالمة')} <small>${L('(optional)', '(اختياري)')}</small></span><div class="chips2" data-g="time">${TIME.map((x, k) => `<button type="button" class="chip2${D.time === k ? ' sel' : ''}" data-k="${k}">${L2(x)}</button>`).join('')}</div></div></div>`,
-    ok: () => D.name.trim().length > 1 && D.phone.replace(/\D/g, '').length >= 7 },
-  { t: () => [L('Ready to send?', 'جاهز تبعت؟'), L('Check your answers. We reply with an idea, a price and a time to talk, usually the same day.', 'راجع أجوبتك. منرجعلك بفكرة، سعر ووقت للحكي، عادةً بنفس اليوم.')],
-    h: () => { const rows = [[L('You need', 'بتحتاج'), [...D.need.map(k => L(NEED[k][1], NEED[k][2])), D.otherOn && D.other.trim() ? D.other.trim() : null].filter(Boolean).join(', '), 0], [L('Main goal', 'الهدف'), D.goal != null ? L(GOAL[D.goal][0], GOAL[D.goal][1]) : '', 1], [L('Start', 'البداية'), D.when != null ? L2(WHEN[D.when]) : '', 2], [L('Budget', 'الميزانية'), budTxt() || '', 3], [L('Business', 'الشغل'), [D.biz, D.type != null ? L2(TYPE[D.type]) : '', D.ig].filter(Boolean).join(' · '), 4], [L('You', 'إنت'), [D.name, D.phone, D.email].filter(Boolean).join(' · '), 5]];
-      return `<dl class="rev">${rows.map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd><button type="button" data-go="${r[2]}">${L('Edit', 'تعديل')}</button></div>`).join('')}</dl><p class="small" style="margin-top:12px">${L('Your request goes straight to our team. We reply on WhatsApp, usually the same day.', 'طلبك بيوصل دغري لفريقنا. منرد عليك عالواتساب، عادةً بنفس اليوم.')}</p>`; },
-    ok: () => true }
+      <div class="lb"><span>${L('Best way to reach you', 'أحسن طريقة نحكيك فيها')}</span><div class="chips2" data-g="reach">${REACH.map((x, k) => `<button type="button" class="chip2${D.reach === k ? ' sel' : ''}" data-k="${k}">${L2(x)}</button>`).join('')}</div></div></div>`,
+    ok: () => D.name.trim().length > 1 && D.phone.replace(/\D/g, '').length >= 7 }
 ];
 
 function summary() {
@@ -178,7 +168,7 @@ function summary() {
     '• ' + L('Budget', 'الميزانية') + ': ' + (budTxt() || '-'),
     '• ' + L('Business', 'الشغل') + ': ' + [D.biz, D.type != null ? L2(TYPE[D.type]) : '', D.ig].filter(Boolean).join(' · '),
     '• ' + L('Name', 'الاسم') + ': ' + D.name, '• WhatsApp: ' + D.phone, D.email ? '• Email: ' + D.email : null,
-    '• ' + L('Reach me by', 'تواصلوا معي عبر') + ': ' + L2(REACH[D.reach || 0]) + (D.time != null ? ' (' + L2(TIME[D.time]) + ')' : '')];
+    '• ' + L('Reach me by', 'تواصلوا معي عبر') + ': ' + L2(REACH[D.reach || 0])];
   return lines.filter(Boolean).join('\n');
 }
 
@@ -197,23 +187,20 @@ function paint() {
   $('#bkbar').style.transform = `scaleX(${(cur + 1) / N})`;
   $('#back').textContent = cur ? L('Back', 'رجوع') : '';
   $('#back').style.visibility = cur ? 'visible' : 'hidden';
-  $('#next').innerHTML = cur === N - 1 ? `<span>${L('Send request', 'ابعت الطلب')}</span>` : `<span>${L('Continue', 'كمّل')}</span>`;
+  nextLabel();
   wire(); check(); YUI.after();
-  const f = bk.querySelector('input.in, textarea.in'); if (f && matchMedia('(pointer:fine)').matches && cur >= 4) f.focus();
+  const f = bk.querySelector('input.in, textarea.in'); if (f && matchMedia('(pointer:fine)').matches && cur >= 1) f.focus();
 }
-function check() { $('#next').disabled = !STEPS[cur].ok(); save(); }
+function nextLabel() { $('#next').innerHTML = cur === N - 1 ? `<span>${L('Send request', 'ابعت الطلب')}</span>` : cur === 2 && D.when == null && D.bud == null ? `<span>${L('Skip', 'تخطّى')}</span>` : `<span>${L('Continue', 'كمّل')}</span>`; }
+function check() { $('#next').disabled = !STEPS[cur].ok(); if (!sending) nextLabel(); save(); }
 function wire() {
   $$('[data-g]').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k, grp = g.dataset.g;
     if (grp === 'need') { if (k === 'else') { D.otherOn = !D.otherOn; b.classList.toggle('sel', D.otherOn); $('#oth').classList.toggle('on', D.otherOn); if (D.otherOn) setTimeout(() => $('#otx').focus(), 200); }
       else { const n = +k, i = D.need.indexOf(n); i < 0 ? D.need.push(n) : D.need.splice(i, 1); b.classList.toggle('sel'); } }
     else { const n = +k; D[grp] = D[grp] === n && grp !== 'reach' ? null : n; g.querySelectorAll('[data-k]').forEach(x => x.classList.toggle('sel', +x.dataset.k === D[grp]));
-      if (grp === 'low') { $('#bud').textContent = budTxt() || '$0.5K'; $('#bud').classList.toggle('set', !!budTxt()); }
       if (STEPS[cur].auto && D[grp] != null) { check(); setTimeout(() => go(1), 280); return; } }
     check(); }));
   const ot = $('#otx'); if (ot) ot.oninput = () => { D.other = ot.value; check(); };
-  const r = $('#rng'); if (r) { const upd = () => { r.style.setProperty('--p', ((r.value - 500) / 9500 * 100) + '%'); };
-    upd(); r.oninput = () => { D.budget = +r.value; D.low = null; $$('[data-g=low] .chip2').forEach(x => x.classList.remove('sel')); $('#bud').textContent = budTxt(); $('#bud').classList.add('set'); upd(); check(); };
-    $('#lt').onclick = () => { D.lowOn = true; $('#low').classList.add('on'); }; }
   [['biz', 'biz'], ['ig', 'ig'], ['nm', 'name'], ['ph', 'phone'], ['em', 'email']].forEach(([id, k]) => { const el = $('#' + id); if (el) el.oninput = () => { D[k] = el.value; check(); }; });
   $$('.rev [data-go]').forEach(b => b.onclick = () => { dir = -1; cur = +b.dataset.go; paint(); });
 }
@@ -235,7 +222,7 @@ async function submit() {
     const r = await fetch(DB.url + '/rest/v1/rpc/yw_submit_booking', { method: 'POST', headers: { apikey: DB.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ p: payload }) });
     if (!r.ok) throw new Error(await r.text());
     sent = 'ok'; YUI.track('booking_sent');
-    try { localStorage.removeItem('yw-book'); } catch (e) {}
+    try { localStorage.removeItem('yw-book2'); } catch (e) {}
   } catch (e) { sent = 'fail'; YUI.track('booking_failed'); }
   YUI.sendLead('booking', { answers: text, name: D.name, phone: D.phone, email: D.email });
   sending = false; paint(); scrollTo(0, 0);

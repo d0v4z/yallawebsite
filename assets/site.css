@@ -564,3 +564,26 @@ html[dir=rtl] .vs .bad{transform:translateX(40px)}html[dir=rtl] .vs .good{transf
   .proc{height:auto}.ppin{position:relative;height:auto;padding:80px 0}#steps .st{opacity:1}#steps .st p{grid-template-rows:1fr;opacity:1}.wb{display:block}
   .ldr .mk-a,.ldr .mk-b{stroke-dashoffset:0}.ldr .mk-d{transform:none}.ldt span{transform:none}.fglow .gs path{stroke-dashoffset:0}
 }
+
+/* live demo gallery */
+.demos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.demo{display:flex;flex-direction:column;gap:16px;padding:14px 14px 20px;border-radius:28px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.dph{aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line)}
+.dph video{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.dtx{display:flex;flex-direction:column;gap:8px;padding:0 6px;flex:1}
+.dtx h3{font:600 22px/1.1 var(--d);letter-spacing:-.02em}
+.dtx p{color:var(--mu);font-size:14.5px;line-height:1.5;flex:1}
+.dtx .btn{margin-top:8px;align-self:flex-start}
+@media (hover:hover){.demo:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1px var(--line2),0 30px 60px -30px rgba(255,90,31,.35)}.demo:hover .dph video{transform:scale(1.03)}}
+@media (max-width:1100px){.demos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.demos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}.demos::-webkit-scrollbar{display:none}.demo{flex:0 0 78%;scroll-snap-align:center}}
+/* testimonials */
+.voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.voice{margin:0;padding:28px;border-radius:28px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.voice blockquote{margin:0;font:500 clamp(19px,1.8vw,23px)/1.4 var(--d);letter-spacing:-.01em}
+.voice figcaption{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.voice figcaption img{height:34px;width:auto;max-width:110px;object-fit:contain}
+.voice figcaption span{display:flex;flex-direction:column;flex:1;min-width:120px}
+.voice figcaption small{color:var(--mu);font-size:13px}
+.offer .big small{font:500 clamp(16px,1.6vw,22px)/1 var(--t);letter-spacing:0;margin-inline-start:6px;opacity:.85}
+@media (prefers-reduced-motion:reduce){.demo,.dph video{transition:none}}

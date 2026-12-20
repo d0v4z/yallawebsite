@@ -61,3 +61,7 @@ window.SPECIAL = [
     d: ['Scroll through the drop and the hoodie switches between navy, wine and ash, each with its price and its own “Get it” button.', 'بتنزل بالدروب والهودي بيتبدّل بين الكحلي، الخمري والرمادي، كل لون مع سعره وزر «اطلبه» تبعه.'],
     why: ['Every colour is one tap from ordering.', 'كل لون على بعد كبسة من الطلب.'] }
 ];
+
+/* Client testimonials (real words only). Each: { name: 'Person', biz: ['Business · role', 'بالعربي'], quote: ['English quote', 'بالعربي'], logo: 'assets/logos/x.png', url: 'https://…' }.
+   The "From our clients" section on the home page stays hidden until this list has at least one entry. */
+window.TESTI = [];
