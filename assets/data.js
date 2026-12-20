@@ -64,4 +64,6 @@ window.SPECIAL = [
 
 /* Client testimonials (real words only). Each: { name: 'Person', biz: ['Business · role', 'بالعربي'], quote: ['English quote', 'بالعربي'], logo: 'assets/logos/x.png', url: 'https://…' }.
    The "From our clients" section on the home page stays hidden until this list has at least one entry. */
-window.TESTI = [];
+window.TESTI = [
+  { name: 'Hadi', biz: ['Karim Lel Tamween · Supermarket, Tariq el Jdideh', 'كريم للتموين · سوبرماركت، طريق الجديدة'], quote: ['It’s perfect.', 'بيرفكت.'], logo: 'assets/logos/karim.png', url: 'https://karimleltamween.vercel.app' }
+];
