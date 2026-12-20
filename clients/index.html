@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Our clients · Yalla Website</title>
-<meta name="description" content="Businesses that work with Yalla Website: Sottile Tigra, Darresni AI, TechLab, Karim Catering and HM Forex. Websites, web apps and videos made in Lebanon.">
+<meta name="description" content="Businesses that work with Yalla Website: Sottile Tigra, Darresni AI, TechLab, Karim Catering and HM Forex. Websites, web apps, promo reels and videos made in Lebanon.">
 <meta name="theme-color" content="#0a0a0b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yalla Website">
@@ -118,7 +118,7 @@ html[lang=ar] .cv h4{font-family:"IBM Plex Sans Arabic"}
 
 <div id="ui-foot"></div>
 
-<script src="../assets/ui.js?v=7" data-base="../"></script>
+<script src="../assets/ui.js?v=8" data-base="../"></script>
 <script src="../assets/contact.js?v=5"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -161,16 +161,16 @@ const CASES = [
       ['Booked in 30 seconds', 'حجز بـ٣٠ ثانية', 'Three taps (model, size, area) open WhatsApp with the message already written. A sticky “Book now” bar follows on phones.', 'تلات كبسات (الموديل، الحجم، المنطقة) بتفتح واتساب والرسالة جاهزة. وزر «احجز» ثابت عالتلفون.']
     ],
     media: () => site('techlab', 'TechLab'), link: 'https://d0v4z.github.io/techlab/', wa: 'web' },
-  { id: 'karim', name: 'Karim Catering', type: ['Supermarket · Website', 'سوبرماركت · موقع'],
+  { id: 'karim', name: 'Karim Catering', type: ['Supermarket · Website & promo videos', 'سوبرماركت · موقع وفيديوهات إعلانية'],
     d: ['A neighbourhood supermarket in Tariq el Jdideh, wholesale and retail. Built Arabic-first for its customers, with one-tap ordering by call or WhatsApp.', 'سوبرماركت بطريق الجديدة، جملة ومفرّق. معمول بالعربي أولاً لزباينه، وطلب بكبسة وحدة بالتلفون أو الواتساب.'],
-    did: [['One-tap delivery orders, call or WhatsApp', 'طلب ديليفري بكبسة، اتصال أو واتساب'], ['Weekly offer videos page', 'صفحة فيديوهات العروض الأسبوعية'], ['Page for their chicken shop, Tatbileh Karim', 'صفحة لمحل الدجاج، تتبيلة كريم'], ['Live customer reviews', 'آراء الزباين مباشرة'], ['Admin panel for offers', 'لوحة تحكم للعروض']],
+    did: [['On-location promo reel with Hadi, filmed and edited by us', 'ريل إعلاني مع هادي، صوّرناه وعملنا له مونتاج'], ['One-tap delivery orders, call or WhatsApp', 'طلب ديليفري بكبسة، اتصال أو واتساب'], ['Weekly offer videos page', 'صفحة فيديوهات العروض الأسبوعية'], ['Page for their chicken shop, Tatbileh Karim', 'صفحة لمحل الدجاج، تتبيلة كريم'], ['Live customer reviews', 'آراء الزباين مباشرة'], ['Admin panel for offers', 'لوحة تحكم للعروض']],
     conv: [
       ['Built for how his customers buy', 'معمول متل ما زباينه بيشتروا', 'Arabic first, big call and WhatsApp buttons, and a bar that stays at the bottom of the phone.', 'بالعربي أولاً، أزرار اتصال وواتساب كبار، وشريط ثابت تحت عالتلفون.'],
       ['Two customers, two paths', 'نوعين زباين، طريقين', 'Families order for home, shops ask for wholesale prices. Each gets its own button and its own ready message.', 'العيلة بتطلب للبيت، والمحلات بتسأل عن الجملة. كل واحد إلو زرّه ورسالته الجاهزة.'],
       ['Offers that bring people back', 'عروض بترجّع الناس', 'A weekly offers video page the owner updates himself from his admin panel.', 'صفحة فيديوهات عروض أسبوعية، صاحب المحل بيحدّثها بنفسه من لوحة التحكم.'],
       ['Reviews that build trust', 'آراء بتبني ثقة', 'Customers rate the shop on the site, and their reviews show up live.', 'الزباين بيقيّموا المحل عالموقع، وآراءهن بتطلع مباشرة.']
     ],
-    media: () => site('karim', 'Karim Catering'), link: 'https://d0v4z.github.io/karimcatering/', wa: 'web' },
+    media: () => `<div class="dmix"><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>Karim Catering</span></div>${v('karim-desktop')}</div><div class="vv" data-par="-70">${v('karim-shoot')}</div></div>`, link: 'https://karimleltamween.vercel.app', wa: 'web' },
   { id: 'hmforex', name: 'HM Forex', type: ['Forex & gold trading · Reel', 'تداول فوركس وذهب · ريل'],
     d: ['A talking-head reel for a trading company, edited to hold attention from the first second: Arabic captions, trading UI on screen and clean sound.', 'ريل لشركة تداول، مونتاجه بيشدّ من أول ثانية: ترجمة عربي، واجهات تداول عالشاشة وصوت نضيف.'],
     did: [['Hook in the first 2 seconds', 'جذب بأول ثانيتين'], ['Animated Arabic captions', 'ترجمة عربي متحركة'], ['Motion graphics: live charts and trade cards', 'موشن غرافيكس: رسوم وأسعار تداول'], ['Before / after edit of the same clip', 'قبل وبعد المونتاج لنفس الكليب']],
