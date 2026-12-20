@@ -595,3 +595,5 @@ html[dir=rtl] .vs .bad{transform:translateX(40px)}html[dir=rtl] .vs .good{transf
 .sndb .w{display:none}.sndb.on .w{display:block}.sndb.on .x{display:none}.sndb.on{background:var(--or)}
 @media (hover:hover){.sndb:hover{transform:scale(1.08)}}
 .sndb:active{transform:scale(.94)}
+
+@media (min-width:901px){.trio{grid-template-columns:repeat(4,minmax(0,1fr))}}
