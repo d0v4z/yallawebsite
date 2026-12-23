@@ -566,7 +566,7 @@ html[dir=rtl] .vs .bad{transform:translateX(40px)}html[dir=rtl] .vs .good{transf
 }
 
 /* live demo gallery */
-.demos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .demo{display:flex;flex-direction:column;gap:16px;padding:14px 14px 20px;border-radius:28px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .dph{aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line)}
 .dph video{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -575,8 +575,7 @@ html[dir=rtl] .vs .bad{transform:translateX(40px)}html[dir=rtl] .vs .good{transf
 .dtx p{color:var(--mu);font-size:14.5px;line-height:1.5;flex:1}
 .dtx .btn{margin-top:8px;align-self:flex-start}
 @media (hover:hover){.demo:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1px var(--line2),0 30px 60px -30px rgba(255,90,31,.35)}.demo:hover .dph video{transform:scale(1.03)}}
-@media (max-width:1100px){.demos{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.demos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}.demos::-webkit-scrollbar{display:none}.demo{flex:0 0 78%;scroll-snap-align:center}}
+@media (max-width:760px){.demos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}.demos::-webkit-scrollbar{display:none}.demo{flex:0 0 78%;scroll-snap-align:center}}
 /* testimonials */
 .voices{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,460px));gap:18px}
 .voice{margin:0;padding:28px;border-radius:28px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
@@ -596,3 +595,10 @@ html[dir=rtl] .vs .bad{transform:translateX(40px)}html[dir=rtl] .vs .good{transf
 @media (hover:hover){.sndb:hover{transform:scale(1.08)}}
 .sndb:active{transform:scale(.94)}
 
+
+.card .vw.top video{object-position:50% 0}
+.clink{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;font-weight:500;font-size:15px;color:var(--tx)}
+.clink span{background:linear-gradient(var(--or),var(--or)) 0 100%/0 1.5px no-repeat;padding-bottom:3px;transition:background-size .45s var(--e)}
+.clink svg{width:16px;height:16px;color:var(--or);transition:transform .35s var(--e)}
+.clink:active svg{transform:translate(3px,-3px)}
+@media (hover:hover){.clink:hover span,.card:hover .clink span{background-size:100% 1.5px}.clink:hover svg{transform:translate(3px,-3px)}}

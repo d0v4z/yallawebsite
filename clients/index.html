@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Our clients · Yalla Website</title>
-<meta name="description" content="Businesses that work with Yalla Website: Sottile Tigra, Darresni AI, TechLab, Karim Catering and HM Forex. Websites, web apps, promo reels and videos made in Lebanon.">
+<meta name="description" content="Businesses that work with Yalla Website: Al Khawaja, Pulse, Sottile Tigra, Darresni AI, TechLab, Karim Catering and HM Forex. Websites, web apps, promo reels and videos made in Lebanon.">
 <meta name="theme-color" content="#0a0a0b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yalla Website">
@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" href="../assets/fonts/disp-sb.woff" as="font" type="font/woff" crossorigin>
 <script>(function(h){try{var l=localStorage.getItem('yw-lang');if(l){h.lang=l;h.dir=l==='ar'?'rtl':'ltr'}var t=localStorage.getItem('yw-theme');if(t)h.dataset.theme=t;if(!sessionStorage.getItem('yw-ld'))h.classList.add('ld')}catch(e){h.classList.add('ld')}})(document.documentElement)</script>
-<link rel="stylesheet" href="../assets/site.css?v=5">
+<link rel="stylesheet" href="../assets/site.css?v=11">
 <style>
 .chero{position:relative;padding:clamp(140px,19vh,200px) 0 clamp(40px,6vw,70px);overflow:hidden}
 .chero:before{content:"";position:absolute;inset:-10% -20% auto;height:90%;background:radial-gradient(45% 55% at 50% 20%,rgba(255,90,31,.24),transparent 70%);pointer-events:none;animation:breathe 9s ease-in-out infinite alternate}
@@ -33,7 +33,7 @@ html[data-theme=light] .clogo{filter:invert(1) hue-rotate(180deg) contrast(1.1)}
 @media (hover:hover){.jump a:hover{color:var(--tx);background:rgba(255,90,31,.1);box-shadow:inset 0 0 0 1px rgba(255,90,31,.5)}}
 .case{padding:clamp(60px,8vw,110px) 0;border-top:1px solid var(--line)}
 .cgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:center}
-.case.flip .cinfo{order:2}
+.case.swap .cinfo{order:2}
 .cnum{font:500 14px/1 var(--d);color:var(--or);display:flex;gap:12px;align-items:center}
 .cnum:after{content:"";flex:1;max-width:60px;height:1px;background:var(--or);opacity:.5}
 .cinfo h2{font-size:clamp(40px,5vw,76px);margin:18px 0 10px}
@@ -78,7 +78,7 @@ html[lang=ar] .cv h4{font-family:"IBM Plex Sans Arabic"}
 .gets{border-top:1px solid var(--line)}
 @media (max-width:1000px){.cv4,.g8{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.cv4,.g8{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}.case.flip .cinfo{order:0}.cmed .phone{width:25%;padding:5px;border-radius:22px}.cmed .phone video{border-radius:18px}.cmed .browser,.dmix .browser{width:92%}}
+@media (max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}.case.swap .cinfo{order:0}.cmed .phone{width:25%;padding:5px;border-radius:22px}.cmed .phone video{border-radius:18px}.cmed .browser,.dmix .browser{width:92%}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -120,7 +120,7 @@ html[lang=ar] .cv h4{font-family:"IBM Plex Sans Arabic"}
 
 <div id="ui-foot"></div>
 
-<script src="../assets/ui.js?v=10" data-base="../"></script>
+<script src="../assets/ui.js?v=11" data-base="../"></script>
 <script src="../assets/contact.js?v=5"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -131,8 +131,28 @@ const v = (f, p) => `<video data-src="${W}${f}.mp4" poster="${W}${p || f}.jpg" m
 const site = (f, name) => `<div class="cmed"><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>${name}</span></div>${v(f + '-desktop')}</div><div class="phone" data-par="-60">${v(f + '-phone')}</div></div>`;
 
 /* the clients: only real work */
-const LOGO = { sottile: 46, darresni: 36, techlab: 38, karim: 62, hmforex: 42 };
+const LOGO = { khawaja: 84, pulse: 44, sottile: 46, darresni: 36, techlab: 38, karim: 62, hmforex: 42 };
 const CASES = [
+  { id: 'khawaja', name: 'Al Khawaja', type: ['Crêpes & mini pancakes · Website & launch video', 'كريب وميني بانكيك · موقع وفيديو إطلاق'],
+    d: ['A dessert shop with three branches: Bir el Abed, Burj Hammoud and Hamra. We built the site people order from, on their own domain, and the video that launched it.', 'محل حلو عنده تلات فروع: بئر العبد، برج حمود والحمرا. عملنا الموقع اللي الناس بتطلب منه، على دومين خاص فيهن، والفيديو اللي أطلقه.'],
+    did: [['Launch video for Instagram, made by us', 'فيديو إطلاق لإنستغرام من شغلنا'], ['Full menu with a photo and price for every item', 'المنيو كامل مع صورة وسعر لكل صنف'], ['Order from the branch closest to you', 'اطلب من الفرع الأقرب إلك'], ['QR menu for the tables', 'منيو QR للطاولات'], ['Admin panel for prices, photos and offers', 'لوحة تحكم للأسعار والصور والعروض'], ['English + Arabic', 'عربي + إنكليزي']],
+    conv: [
+      ['Photo, price, add', 'صورة، سعر، زيد', 'Every item has its own photo and its price in pounds and dollars, with the add button right under it.', 'كل صنف مع صورته وسعره بالليرة والدولار، وزر الإضافة تحته مباشرة.'],
+      ['The right branch gets it', 'الطلب بيوصل للفرع الصح', 'Pick a branch and the order opens on that branch’s own WhatsApp, already written.', 'بتختار الفرع والطلب بيفتح عالواتساب تبع هالفرع، مكتوب وجاهز.'],
+      ['One tap to Arabic', 'كبسة وحدة للعربي', 'The whole menu flips to Arabic, so everyone orders in the language they’re comfortable with.', 'المنيو كله بيقلب عربي، وكل واحد بيطلب باللغة اللي بترتّحه.'],
+      ['A video that shows how', 'فيديو بيفرجي كيف', 'The launch video walks through a real order on the site, from picking the box to pressing send.', 'فيديو الإطلاق بيمشّيك بطلب حقيقي عالموقع، من اختيار العلبة لكبسة الإرسال.']
+    ],
+    media: () => `<div class="dmix"><div class="browser"><div class="bbar"><i></i><i></i><i></i><span>alkhawaja.me</span></div>${v('khawaja-desktop')}</div><div class="vv" data-par="-70">${v('khawaja-promo')}</div></div>`, link: 'https://alkhawaja.me', wa: 'web' },
+  { id: 'pulse', name: 'Pulse', type: ['iPhone battery case · Shopify store', 'كفر آيفون مع بطارية · متجر Shopify'],
+    d: ['A slim iPhone case with a power bank built in. We redesigned their Shopify store around that one product, so buying takes a few taps.', 'كفر آيفون نحيف وفيه باور بانك. عدنا صمّمنا متجرهن على Shopify حوالين هالمنتج، ليصير الشراء بكم كبسة.'],
+    did: [['Redesigned on the Shopify store they already had', 'إعادة تصميم على متجر Shopify الموجود عندهن'], ['Pick your iPhone, then your colour', 'بتختار الآيفون وبعدها اللون'], ['Buy bar that stays on the phone screen', 'شريط شراء ثابت عشاشة التلفون'], ['Side by side with a power bank and a normal case', 'مقارنة مع الباور بانك والكفر العادي'], ['WhatsApp help for people who aren’t sure', 'مساعدة عالواتساب للي مش متأكد']],
+    conv: [
+      ['One product, one story', 'منتج واحد، قصة وحدة', 'The page follows the questions people ask: what it does, how it works, how it feels, then buy.', 'الصفحة بتمشي مع أسئلة الناس: شو بيعمل، كيف بيشتغل، كيف ملمسه، وبعدها الشراء.'],
+      ['The wrong model, avoided', 'بلا غلط بالموديل', 'The button asks for your iPhone first, so nobody pays for a case that doesn’t fit.', 'الزر بيطلب موديل الآيفون بالأول، فما حدا بيدفع حق كفر ما بيظبط.'],
+      ['The price is never hidden', 'السعر مش مخبّى', 'The old and new price sit next to the button, and both follow you as you scroll on a phone.', 'السعر القديم والجديد حدّ الزر، وبيضلّوا معك وإنت عم تنزل عالتلفون.'],
+      ['Doubts answered on the page', 'الشكوك محلولة بالصفحة', 'How to charge it, how to check the battery, which phones fit: answered before anyone has to ask.', 'كيف بتشحنه، كيف بتشوف البطارية، على أي تلفون بيركب: الجواب موجود قبل ما حدا يسأل.']
+    ],
+    media: () => site('pulse', 'pulseleb.com'), link: 'https://pulseleb.com', wa: 'store' },
   { id: 'sottile', name: 'Sottile Tigra', type: ['Shoe brand · Website & online store', 'براند أحذية · موقع ومتجر أونلاين'],
     d: ['A luxury shoe brand’s Fall–Winter 26 store, built to feel premium without slowing anyone down on the way to ordering.', 'متجر مجموعة خريف وشتاء ٢٦ لبراند أحذية فاخرة، بإحساس فخم بس بلا ما يبطّئ حدا عن الطلب.'],
     did: [['Cinematic 3D views of every shoe', 'عرض ثلاثي الأبعاد لكل حذاء'], ['Size helper so people order the right fit', 'مساعد مقاسات ليطلب الزبون المقاس الصح'], ['Cart that sends the order to WhatsApp', 'سلة بتبعت الطلب على واتساب'], ['Admin panel for products, prices and stock', 'لوحة تحكم للمنتجات والأسعار والمخزون'], ['English + Arabic', 'عربي + إنكليزي']],
@@ -203,7 +223,7 @@ let vio;
 function render() {
   const i = AR() ? 1 : 0;
   $('#jump').innerHTML = CASES.map((c, k) => `<a href="#${c.id}"><small>0${k + 1}</small>${c.name}</a>`).join('');
-  $('#cases').innerHTML = CASES.map((c, k) => `<section class="case${k % 2 ? ' flip' : ''}" id="${c.id}"><div class="wrap cgrid">
+  $('#cases').innerHTML = CASES.map((c, k) => `<section class="case${k % 2 ? ' swap' : ''}" id="${c.id}"><div class="wrap cgrid">
     <div class="cinfo rv"><span class="cnum">0${k + 1} / 0${CASES.length}</span><img class="clogo" src="../assets/logos/${c.id}.png" alt="${c.name} logo" style="height:${LOGO[c.id]}px"><h2>${c.name}</h2><span class="type">${L(c.type[0], c.type[1])}</span><p class="d">${L(c.d[0], c.d[1])}</p>
       <ul class="did">${c.did.map((x, j) => `<li style="--i:${j}"><svg><use href="#ck"/></svg>${L(x[0], x[1])}</li>`).join('')}</ul>
       <div class="cbtns">${c.link ? `<a class="btn gh mag visit" data-c="${c.id}" href="${c.link}" target="_blank" rel="noopener"><span>${L('Visit the site', 'زور الموقع')}</span><svg class="ar flip"><use href="#ar"/></svg></a>` : ''}<a class="btn or mag" data-wa="${c.wa}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>${L('I want one like this', 'بدّي متله')}</span></a></div>
