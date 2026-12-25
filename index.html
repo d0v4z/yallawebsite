@@ -21,7 +21,7 @@
 <link rel="preload" href="assets/fonts/disp-sb.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/in-r.woff" as="font" type="font/woff" crossorigin>
 <script>(function(h){try{var l=localStorage.getItem('yw-lang');if(l){h.lang=l;h.dir=l==='ar'?'rtl':'ltr'}var t=localStorage.getItem('yw-theme');if(t)h.dataset.theme=t;if(!sessionStorage.getItem('yw-ld'))h.classList.add('ld')}catch(e){h.classList.add('ld')}})(document.documentElement)</script>
-<link rel="stylesheet" href="assets/site.css?v=13">
+<link rel="stylesheet" href="assets/site.css?v=14">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -340,7 +340,10 @@ function render() {
 /* scroll-linked motion */
 const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 let vh = innerHeight, trackW = 0;
-function layout() { vh = innerHeight; trackW = $('#track').scrollWidth; $('#story').style.height = (vh + Math.max(0, trackW - innerWidth)) + 'px'; }
+function layout() { vh = innerHeight; trackW = $('#track').scrollWidth; $('#story').style.height = (vh + Math.max(0, trackW - innerWidth)) + 'px';
+  /* service cards always stack; a card taller than the screen sticks a little higher so its button stays visible */
+  const sh = document.documentElement.clientHeight;
+  $$('.sc').forEach(c => { c.style.top = ''; const t = parseFloat(getComputedStyle(c).top), m = sh - c.offsetHeight - 10; if (m < t) c.style.top = m + 'px'; }); }
 function tick() {
   const st = $('#story'), sr = st.getBoundingClientRect(), dist = st.offsetHeight - vh, sp = cl(-sr.top / (dist || 1));
   const move = Math.max(0, trackW - innerWidth) * sp;
@@ -354,7 +357,7 @@ function tick() {
   $$('.slide img').forEach(im => { const r = im.parentElement.getBoundingClientRect(), c = (r.left + r.width / 2) / innerWidth - .5; im.style.transform = `scale(1.12) translateX(${c * -40}px)`; });
   const cards = $$('.sc');
   cards.forEach((c, k) => { const nx = cards[k + 1]; let q = 0;
-    if (nx && getComputedStyle(nx).position === 'sticky') { const a = nx.getBoundingClientRect().top, top = parseFloat(getComputedStyle(nx).top); q = cl((vh - a) / (vh - top)); }
+    if (nx) { const a = nx.getBoundingClientRect().top, top = parseFloat(getComputedStyle(nx).top); q = cl((vh - a) / (vh - top)); }
     c.style.transform = `scale(${1 - q * .05})`; c.querySelector('.dim').style.opacity = q * .4; });
 }
 let raf = 0; const req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; tick(); }); };
