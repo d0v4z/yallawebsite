@@ -602,3 +602,29 @@ html[dir=rtl] .vs .bad{transform:translateX(40px)}html[dir=rtl] .vs .good{transf
 .clink svg{width:16px;height:16px;color:var(--or);transition:transform .35s var(--e)}
 .clink:active svg{transform:translate(3px,-3px)}
 @media (hover:hover){.clink:hover span,.card:hover .clink span{background-size:100% 1.5px}.clink:hover svg{transform:translate(3px,-3px)}}
+
+/* filmed reel feature + branding board */
+.freel{display:grid;place-items:center;position:relative;z-index:1}
+.freel .vw{width:min(300px,78%);aspect-ratio:9/16;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line2),0 40px 90px -40px rgba(0,0,0,.8);transition:transform .6s var(--e)}
+.freel .vw video{width:100%;height:100%;object-fit:cover}
+@media (hover:hover){.freel:hover .vw{transform:translateY(-6px)}}
+.feat.film .btn{margin-top:4px}
+@media (min-width:901px){.feat.film{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.sc .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.brd{position:absolute;inset:0;display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:1.25fr 1fr;gap:8px;padding:8px;background:#0e0e10}
+.brd>div{border-radius:14px;overflow:hidden;position:relative;transition:transform .7s var(--e)}
+.brd .bl{background:#ff5a1f;display:grid;place-items:center}
+.brd .bl img{position:static;width:min(46%,120px);height:auto;object-fit:contain}
+.brd .bc{display:grid;grid-template-columns:1fr 1fr;gap:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.brd .bt{background:#f3f1ee;color:#0a0a0b;display:flex;align-items:center;justify-content:space-evenly;font-size:clamp(28px,3.4vw,48px);line-height:1}
+.brd .bt b{font-family:"Disp";font-weight:600;letter-spacing:-.05em}
+.brd .bt em{font-family:"Ser";color:#ff5a1f}
+.brd .bt span{font:600 .72em/1.4 "IBM Plex Sans Arabic"}
+.brd .bp{background:#19191c;color:#f3f1ee;display:flex;align-items:center;gap:10px;padding:0 14px}
+.brd .bp img{position:static;width:38px;height:38px;border-radius:50%;flex:none}
+.brd .bp b{display:block;font:600 14px/1.2 "Disp";white-space:nowrap}
+.brd .bp small{font-size:12px;color:rgba(243,241,238,.6)}
+@media (hover:hover){.sc:hover .brd img{transform:none!important}.sc:hover .brd .bl{transform:scale(.97)}.sc:hover .brd .bt{transform:scale(1.02)}}
+@media (max-width:860px){.sc{top:calc(72px + var(--i)*6px)}}
+@media (max-width:860px) and (max-height:730px){.sc{position:relative;top:0}}
+@media (max-width:860px){.brd .bp{padding:0 10px;gap:8px}.brd .bp img{width:28px;height:28px}.brd .bp b{font-size:11px}.brd .bp small{font-size:10px}}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Start a project · Yalla Website</title>
-<meta name="description" content="Tell Yalla Website what you need in about a minute: website, online store, Shopify, menu, ordering system or admin panel. We come back with an idea, a price and a time to talk.">
+<meta name="description" content="Tell Yalla Website what you need in about a minute: website, online store, Shopify, menu, ordering system, branding, filming or video editing. We come back with an idea, a price and a time to talk.">
 <meta name="theme-color" content="#0a0a0b">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Yalla Website">
 <meta property="og:title" content="Start a project · Yalla Website">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <script>(function(h){try{var l=localStorage.getItem('yw-lang');if(l){h.lang=l;h.dir=l==='ar'?'rtl':'ltr'}var t=localStorage.getItem('yw-theme');if(t)h.dataset.theme=t;sessionStorage.setItem('yw-ld','1')}catch(e){}})(document.documentElement)</script>
-<link rel="stylesheet" href="../assets/site.css?v=12">
+<link rel="stylesheet" href="../assets/site.css?v=13">
 <style>
 body{min-height:100svh;display:flex;flex-direction:column}
 .bkh{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px var(--pad);background:var(--bg)}
@@ -110,7 +110,7 @@ html[dir=rtl] .rng{background:linear-gradient(270deg,var(--or) var(--p,0%),var(-
 <div class="bkbar"><i id="bkbar"></i></div>
 <main class="bk" id="bk"></main>
 <div class="bkn" id="bkn"><button class="back" id="back" type="button"></button><button class="btn or next" id="next" type="button"></button></div>
-<script src="../assets/ui.js?v=12" data-base="../"></script>
+<script src="../assets/ui.js?v=13" data-base="../"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const IC = {
@@ -118,11 +118,12 @@ const IC = {
   order: '<path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>', store: '<path d="M4 9l1.5-5h13L20 9M4 9h16v2a2.7 2.7 0 0 1-5.3.6 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 11zM5.5 13v7h13v-7"/>',
   shopify: '<path d="M7 7l1-3 8 1 2 15H5z"/><path d="M9 7a3 3 0 0 1 6 0"/>', redesign: '<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/>',
   admin: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M8 15v-3M12 15V9M16 15v-5"/>', book: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  brand: '<circle cx="9" cy="9.5" r="5.5"/><circle cx="15" cy="9.5" r="5.5"/><circle cx="12" cy="15" r="5.5"/>', film: '<rect x="3" y="7" width="12.5" height="11" rx="2.5"/><path d="M15.5 11.2 21 8v9l-5.5-3.2M6.5 4.2h5.5"/>',
   video: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5v5l4.5-2.5z"/>', promo: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
   else: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'
 };
 const CKS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-const NEED = [['web', 'Build a website', 'بناء موقع'], ['menu', 'Build a menu (QR)', 'منيو QR'], ['order', 'Build an ordering system', 'نظام طلبات'], ['store', 'Build an online store', 'متجر أونلاين'], ['shopify', 'Build a Shopify store', 'متجر Shopify'], ['redesign', 'Redesign my store or site', 'إعادة تصميم متجري أو موقعي'], ['admin', 'Build an admin panel', 'لوحة تحكم'], ['book', 'Bookings & appointments', 'حجوزات ومواعيد'], ['video', 'Reels & video editing', 'ريلز ومونتاج'], ['promo', 'A promo or launch video', 'فيديو إعلاني أو إطلاق']];
+const NEED = [['web', 'Build a website', 'بناء موقع'], ['menu', 'Build a menu (QR)', 'منيو QR'], ['order', 'Build an ordering system', 'نظام طلبات'], ['store', 'Build an online store', 'متجر أونلاين'], ['shopify', 'Build a Shopify store', 'متجر Shopify'], ['redesign', 'Redesign my store or site', 'إعادة تصميم متجري أو موقعي'], ['admin', 'Build an admin panel', 'لوحة تحكم'], ['book', 'Bookings & appointments', 'حجوزات ومواعيد'], ['video', 'Video editing', 'مونتاج فيديو'], ['promo', 'A promo or launch video', 'فيديو إعلاني أو إطلاق'], ['brand', 'Branding (logo, colours, fonts)', 'هوية (لوغو، ألوان، خطوط)'], ['film', 'Film a video at my place', 'تصوير فيديو بمحلّي']];
 const GOAL = [['More orders', 'طلبات أكتر', 'Sell more, straight to WhatsApp or online', 'بيع أكتر، على واتساب أو أونلاين'], ['More bookings', 'حجوزات أكتر', 'Fill your tables or appointments', 'عبّي الطاولات أو المواعيد'], ['Look more professional', 'شكل احترافي أكتر', 'A brand people trust at first sight', 'براند بيثقوا فيه الناس من أول نظرة'], ['Sell online for the first time', 'بيع أونلاين لأول مرة', 'Go from DMs to a real store', 'من الرسائل لمتجر حقيقي'], ['Launch something new', 'إطلاق شي جديد', 'A new brand, product or branch', 'براند، منتج أو فرع جديد'], ['Not sure yet', 'مش متأكد بعد', 'Help me figure it out', 'ساعدوني أعرف']];
 const WHEN = [['As soon as possible', 'بأسرع وقت'], ['Within 2 weeks', 'خلال أسبوعين'], ['This month', 'هالشهر'], ['In 1–3 months', 'خلال ١–٣ أشهر'], ['Just exploring', 'عم استكشف بس']];
 const BUD = [['Under $300', 'أقل من \u200E$300'], ['$300 to $500', 'من \u200E$300 لـ\u200E$500'], ['$500 to $1,000', 'من \u200E$500 لـ\u200E$1,000'], ['$1,000+', '\u200E$1,000+'], ['Not sure yet', 'مش متأكد بعد']];

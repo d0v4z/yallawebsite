@@ -39,7 +39,7 @@
   window.L = t;
   window.AR = () => lang === 'ar';
   const loadDict = l => new Promise(r => { if (l === 'en' || l === 'ar' || window.YWI18N[l]) return r();
-    const s = document.createElement('script'); s.src = B + 'assets/i18n/' + l + '.js?v=11'; s.onload = s.onerror = () => r(); document.head.appendChild(s); });
+    const s = document.createElement('script'); s.src = B + 'assets/i18n/' + l + '.js?v=12'; s.onload = s.onerror = () => r(); document.head.appendChild(s); });
 
   function applyStatic() {
     H.lang = lang; H.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -131,7 +131,7 @@
       <path class="gt" d="M47 12 27 53"/><circle class="gd" cx="46" cy="49" r="5.5"/></svg></div>
     <nav class="fcols">
       <div><b data-ar="صفحات">Pages</b>${['work', 'clients', 'special', 'services', 'contact', 'booking'].map(k => { const m = MENU.find(x => x[0] === k) || ['booking', 'Book a call', 'احجز مكالمة']; return `<a href="${P[k]}" data-ar="${m[2]}">${m[1]}</a>`; }).join('')}</div>
-      <div><b data-ar="منعمل">We build</b><a href="${P.services}" data-ar="مواقع">Websites</a><a href="${P.services}" data-ar="متاجر أونلاين">Online stores</a><a href="${P.services}" data-ar="متاجر Shopify">Shopify stores</a><a href="${P.services}" data-ar="أنظمة طلبات">Ordering systems</a><a href="${P.services}" data-ar="ريلز وفيديو">Reels & video</a></div>
+      <div><b data-ar="شو منعمل">What we do</b><a href="${P.services}" data-ar="مواقع">Websites</a><a href="${P.services}" data-ar="متاجر أونلاين">Online stores</a><a href="${P.services}" data-ar="متاجر Shopify">Shopify stores</a><a href="${P.services}" data-ar="أنظمة طلبات">Ordering systems</a><a href="${P.services}" data-ar="هوية وبراندينغ">Branding</a><a href="${P.services}" data-ar="تصوير فيديو">Filming</a><a href="${P.services}" data-ar="مونتاج فيديو">Video editing</a></div>
       <div><b data-ar="تابعنا">Follow us</b><div class="fsoc"><a data-ig="footer" target="_blank" rel="noopener" aria-label="Instagram">${IG}</a><a data-wa="footer" target="_blank" rel="noopener" aria-label="WhatsApp">${WA}</a><a href="tel:+${Y.wa}" aria-label="Call">${PH}</a><a href="${Y.discord}" data-dc="footer" target="_blank" rel="noopener" aria-label="Discord">${DC}</a></div></div>
     </nav>
   </div>
@@ -142,7 +142,7 @@
   }
 
   /* ---------- WhatsApp / tracking ---------- */
-  const TOPIC = { web: ['a website', 'موقع'], store: ['an online store', 'متجر أونلاين'], shopify: ['a Shopify store', 'متجر Shopify'], video: ['video editing', 'مونتاج فيديو'], promo: ['a promo video', 'فيديو إعلاني'], menu: ['a QR menu', 'منيو QR'], order: ['an ordering system', 'نظام طلبات'], admin: ['an admin panel', 'لوحة تحكم'] };
+  const TOPIC = { web: ['a website', 'موقع'], store: ['an online store', 'متجر أونلاين'], shopify: ['a Shopify store', 'متجر Shopify'], video: ['video editing', 'مونتاج فيديو'], promo: ['a promo video', 'فيديو إعلاني'], brand: ['branding', 'هوية وبراندينغ'], film: ['filming a video', 'تصوير فيديو'], menu: ['a QR menu', 'منيو QR'], order: ['an ordering system', 'نظام طلبات'], admin: ['an admin panel', 'لوحة تحكم'] };
   function waMsg(k) { const tp = TOPIC[k];
     if (!tp) return t('Hi Yalla Website! I want to talk about a project for my business.\nBusiness name: \nInstagram: ', 'مرحبا يالا وبسايت! بدي احكي عن مشروع لشغلي.\nاسم الشغل: \nحساب إنستغرام: ');
     return lang === 'ar' ? `مرحبا يالا وبسايت! مهتم بـ${tp[1]} لشغلي.\nاسم الشغل: \nنوع الشغل: \nحساب إنستغرام: ` : t('Hi Yalla Website! I’m interested in {x} for my business.\nBusiness name: \nType of business: \nInstagram: ').replace('{x}', t(tp[0])); }
