@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>Admin · IDEA Wearhouse</title>
+<link rel="icon" href="/idea/img/icon.png">
+<link rel="stylesheet" href="/idea/admin/admin.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="/idea/js/data.js"></script>
+<script>
+/* IDEA Wearhouse admin settings. Prices are in US dollars. */
+window.ADMIN = {
+  site: 'idea', name: 'IDEA Wearhouse', color: '#111111', logo: '/idea/img/icon.png', base: '/idea/', siteUrl: '/idea/', sizes: true,
+  badges: [['', 'None'], ['new', 'New']],
+  seed: function () { return JSON.parse(JSON.stringify(window.IDEA)); }
+};
+</script>
+<script src="/idea/admin/admin.js"></script>
+</body>
+</html>
