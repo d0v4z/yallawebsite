@@ -26,3 +26,5 @@ Object.assign(window.YWI18N.es,{"Concept · Burger and wings restaurant": "Conce
 Object.assign(window.YWI18N.es,{"Concept · Architecture and construction company": "Concepto · Empresa de arquitectura y construcción", "Visitors say what they want to build and it arrives on WhatsApp. The team adds and sells properties from a phone.": "El visitante dice qué quiere construir y la solicitud llega por WhatsApp. El equipo añade y vende propiedades desde el móvil."});
 
 Object.assign(window.YWI18N.es,{"Concept · Crêpe and waffle shop": "Concepto · Crepes y gofres", "Tap a sauce and the page turns that colour, with every crêpe, mini and waffle that comes in it. The order lands on WhatsApp.": "Tocas una salsa y la página toma su color, con cada crepe, mini y gofre que la lleva. El pedido llega por WhatsApp."});
+
+Object.assign(window.YWI18N.es,{"Concept · Motorcycle shop": "Concepto · Taller de motos", "Pick a vinyl colour and see it on a real NMAX, look through the showroom by bike model, then book the day. It lands on WhatsApp.": "Elige un color de vinilo y míralo en una NMAX real, recorre el showroom por modelo y reserva el día. Llega por WhatsApp."});
