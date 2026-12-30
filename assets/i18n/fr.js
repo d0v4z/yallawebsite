@@ -31,3 +31,5 @@ Object.assign(window.YWI18N.fr,{"Concept · Motorcycle shop": "Concept · Atelie
 
 
 Object.assign(window.YWI18N.fr,{"Concept · Buys and sells motorcycles": "Concept · Achat et vente de motos", "New and used bikes with photos, and a form to sell yours that lands on WhatsApp. The shop adds a bike or marks it sold from a phone.": "Des motos neuves et d’occasion avec photos, et un formulaire pour vendre la vôtre qui arrive sur WhatsApp. Le magasin ajoute une moto ou la marque vendue depuis un téléphone."});
+
+Object.assign(window.YWI18N.fr,{"Concept · Video game store": "Concept · Magasin de jeux vidéo", "1,900 products in 19 categories. Type a game and its cover shows up, or slide a budget and get three games that fit. The order lands on WhatsApp.": "1 900 produits dans 19 catégories. On tape un jeu et sa jaquette apparaît, ou on règle un budget et trois jeux sont proposés. La commande arrive sur WhatsApp."});
