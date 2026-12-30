@@ -28,3 +28,6 @@ Object.assign(window.YWI18N.fr,{"Concept · Architecture and construction compan
 Object.assign(window.YWI18N.fr,{"Concept · Crêpe and waffle shop": "Concept · Crêpes et gaufres", "Tap a sauce and the page turns that colour, with every crêpe, mini and waffle that comes in it. The order lands on WhatsApp.": "On touche une sauce et la page prend sa couleur, avec chaque crêpe, mini et gaufre qui va avec. La commande arrive sur WhatsApp."});
 
 Object.assign(window.YWI18N.fr,{"Concept · Motorcycle shop": "Concept · Atelier moto", "Pick a vinyl colour and see it on a real NMAX, look through the showroom by bike model, then book the day. It lands on WhatsApp.": "Choisissez une couleur de vinyle et voyez-la sur un vrai NMAX, parcourez le showroom par modèle, puis réservez le jour. Tout arrive sur WhatsApp."});
+
+
+Object.assign(window.YWI18N.fr,{"Concept · Buys and sells motorcycles": "Concept · Achat et vente de motos", "New and used bikes with photos, and a form to sell yours that lands on WhatsApp. The shop adds a bike or marks it sold from a phone.": "Des motos neuves et d’occasion avec photos, et un formulaire pour vendre la vôtre qui arrive sur WhatsApp. Le magasin ajoute une moto ou la marque vendue depuis un téléphone."});
